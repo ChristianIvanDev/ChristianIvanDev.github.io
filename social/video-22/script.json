@@ -1,0 +1,65 @@
+{
+  "title": "¿En qué se programó Minecraft?",
+  "voice": false,
+  "worldIdle": "city",
+  "musicOptions": {
+    "style": "funk"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "world",
+      "action": "city",
+      "duration": 3.2,
+      "headline": "¿En qué se<br>programó<br>Minecraft?",
+      "headlineAt": 0.1
+    },
+    {
+      "id": "java",
+      "type": "world",
+      "action": "city",
+      "from": 2,
+      "duration": 4.2,
+      "headline": "Primero<br>en Java",
+      "headlineAt": 0.1,
+      "sub": "Hoy también en C++",
+      "subAt": 1.6,
+      "source": "Minecraft Wiki · Java y Bedrock Edition"
+    },
+    {
+      "id": "python",
+      "type": "world",
+      "action": "city",
+      "from": 5,
+      "duration": 3.2,
+      "headline": "Y tú puedes<br>programar en él<br>con Python",
+      "headlineAt": 0.1,
+      "source": "Minecraft Education · Code Builder"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "duration": 3.8,
+      "title": "Toma tu clase gratis",
+      "button": "Clase gratis",
+      "buttonAt": 0.6,
+      "link": "👆 Link en mi perfil"
+    }
+  ],
+  "post": {
+    "hook": "¿En qué se programó Minecraft? ⛏️",
+    "body": "Minecraft nació en Java (Java Edition) y su versión Bedrock está hecha en C++. Y con Minecraft Education puedes programar dentro del juego con Python.",
+    "youtubeTitle": "¿En qué se programó Minecraft? Java, C++… y Python",
+    "hashtags": [
+      "minecraft",
+      "python",
+      "java",
+      "programacion",
+      "aprenderaprogramar",
+      "gamer",
+      "enqueseprogramo"
+    ],
+    "comment": "¿Juegas Java o Bedrock? 👇",
+    "coverAt": 1.4
+  }
+}

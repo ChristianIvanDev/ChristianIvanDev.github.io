@@ -1,0 +1,72 @@
+{
+  "title": "¿A qué edad puede empezar a programar?",
+  "voice": false,
+  "worldIdle": "crowd",
+  "world": {
+    "crowdMax": 60,
+    "crowdFrom": 0,
+    "crowdDur": 2.4
+  },
+  "musicOptions": {
+    "style": "lofi"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "world",
+      "action": "crowd",
+      "duration": 3.4,
+      "headline": "¿A qué edad<br>puede empezar<br>a programar?",
+      "headlineAt": 0.1
+    },
+    {
+      "id": "scratch",
+      "type": "counter",
+      "duration": 4.4,
+      "pre": "Scratch, del MIT, está<br>pensado para niños de",
+      "prefix": "",
+      "from": 0,
+      "to": 8,
+      "label": "a 16 años",
+      "countAt": 0.2,
+      "countEndAt": 1.2,
+      "stamp": "¡Desde los 8!",
+      "stampAt": 1.8,
+      "source": "scratch.mit.edu"
+    },
+    {
+      "id": "zero",
+      "type": "world",
+      "action": "crowd",
+      "from": 3,
+      "duration": 3.0,
+      "headline": "Y no necesita<br>saber nada antes",
+      "headlineAt": 0.1
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "duration": 3.8,
+      "title": "Puede empezar hoy",
+      "button": "1ª clase gratis",
+      "buttonAt": 0.6,
+      "link": "👆 Agenda en el link de mi perfil"
+    }
+  ],
+  "post": {
+    "hook": "¿A qué edad puede empezar a programar tu hijo? 👧👦",
+    "body": "Scratch, el lenguaje del MIT para aprender a programar, está pensado especialmente para niños de 8 a 16 años. No necesita saber nada antes: en mis clases empezamos desde cero, a su ritmo.",
+    "youtubeTitle": "¿A qué edad puede empezar a programar un niño?",
+    "hashtags": [
+      "programacionparaniños",
+      "scratch",
+      "padres",
+      "educacion",
+      "python",
+      "roblox",
+      "aprenderaprogramar"
+    ],
+    "comment": "¿Cuántos años tiene tu hijo? 👇",
+    "coverAt": 1.4
+  }
+}

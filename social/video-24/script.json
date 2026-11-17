@@ -1,0 +1,68 @@
+{
+  "title": "Roblox tenía otro nombre",
+  "voice": false,
+  "worldIdle": "orbit",
+  "musicOptions": {
+    "style": "chiptune"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "world",
+      "action": "launch",
+      "duration": 3.4,
+      "headline": "¿Sabías que<br>Roblox tenía<br>otro nombre?",
+      "headlineAt": 0.1
+    },
+    {
+      "id": "name",
+      "type": "world",
+      "action": "wave",
+      "duration": 3.8,
+      "headline": "Se llamaba<br>DynaBlocks",
+      "headlineAt": 0.1,
+      "sub": "¡En 2004!",
+      "subAt": 1.5,
+      "source": "Historia de Roblox · Sportskeeda / ExitLag"
+    },
+    {
+      "id": "launch",
+      "type": "counter",
+      "duration": 3.6,
+      "pre": "Y salió al público en",
+      "prefix": "",
+      "from": 2000,
+      "to": 2006,
+      "grouping": false,
+      "label": "1 de septiembre",
+      "countAt": 0.2,
+      "countEndAt": 1.2,
+      "source": "Historia de Roblox · Sportskeeda / ExitLag"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "duration": 3.8,
+      "title": "Toma tu clase gratis",
+      "button": "Clase gratis",
+      "buttonAt": 0.6,
+      "link": "👆 Link en mi perfil"
+    }
+  ],
+  "post": {
+    "hook": "¿Sabías que Roblox tenía otro nombre? 🧱",
+    "body": "Antes de llamarse Roblox, el proyecto de sus creadores se llamaba DynaBlocks (2004). Cambió de nombre y salió al público el 1 de septiembre de 2006. Hoy cualquiera puede crear juegos en Roblox Studio.",
+    "youtubeTitle": "Roblox antes se llamaba DynaBlocks (datos de Roblox)",
+    "hashtags": [
+      "roblox",
+      "datosderoblox",
+      "robloxstudio",
+      "gamer",
+      "programacion",
+      "aprenderaprogramar",
+      "datoscuriosos"
+    ],
+    "comment": "¿Desde qué año juegas Roblox? 👇",
+    "coverAt": 1.4
+  }
+}
