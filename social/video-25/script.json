@@ -1,0 +1,65 @@
+{
+  "title": "¿En qué se programó Fortnite?",
+  "voice": false,
+  "worldIdle": "gamepad",
+  "musicOptions": {
+    "style": "trap"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "world",
+      "action": "gamepad",
+      "duration": 3.2,
+      "headline": "¿En qué se<br>programó<br>Fortnite?",
+      "headlineAt": 0.1
+    },
+    {
+      "id": "unreal",
+      "type": "world",
+      "action": "gamepad",
+      "from": 3,
+      "duration": 3.8,
+      "headline": "Con C++, en<br>Unreal Engine",
+      "headlineAt": 0.1,
+      "source": "Epic Games"
+    },
+    {
+      "id": "verse",
+      "type": "world",
+      "action": "gamepad",
+      "from": 6,
+      "duration": 3.6,
+      "headline": "Y los creadores<br>usan Verse",
+      "headlineAt": 0.1,
+      "sub": "¡Desde 2023!",
+      "subAt": 1.5,
+      "source": "Epic Games · GDC 2023"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "duration": 3.8,
+      "title": "¿Quieres aprender?",
+      "button": "Comenta CLASE",
+      "buttonAt": 0.6,
+      "link": "💬 y te escribo con la info"
+    }
+  ],
+  "post": {
+    "hook": "¿En qué se programó Fortnite? 🎮",
+    "body": "Fortnite está hecho con Unreal Engine, el motor de Epic Games escrito en C++. Y desde 2023, los creadores de islas usan Verse, un lenguaje que Epic hizo para el editor de Fortnite (UEFN). Comenta CLASE y te escribo con la info de tu clase gratis.",
+    "youtubeTitle": "¿En qué se programó Fortnite? C++, Unreal Engine y Verse",
+    "hashtags": [
+      "fortnite",
+      "unrealengine",
+      "uefn",
+      "programacion",
+      "gamedev",
+      "aprenderaprogramar",
+      "enqueseprogramo"
+    ],
+    "comment": "Comenta CLASE y te escribo 👇",
+    "coverAt": 1.4
+  }
+}

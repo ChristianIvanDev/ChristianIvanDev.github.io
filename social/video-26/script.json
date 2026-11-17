@@ -1,0 +1,41 @@
+{
+  "title": "¿Qué aprende tu hijo en su primera clase?",
+  "gapMs": 180,
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "say": "¿Qué aprende tu hijo en su primera clase conmigo?",
+      "tone": "mirando a cámara, pregunta directa y cálida",
+      "image": "assets/photo/christian.webp",
+      "text": "¿Clase 1?"
+    },
+    {
+      "id": "method",
+      "type": "list",
+      "say": "Primero conozco qué le gusta. Veo su nivel. Y crea algo que funciona.",
+      "tone": "enumerando con calma, una idea tras otra",
+      "items": ["Qué le gusta", "Su nivel", "Crea algo"],
+      "at": ["conozco", "veo", "crea"],
+      "badge": "Desde cero",
+      "badgeAt": "funciona"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "say": "Es gratis, y si no te convence, no pagas nada. Agenda en el link de mi perfil.",
+      "tone": "invitando, con una sonrisa",
+      "title": "Primera clase gratis",
+      "button": "Agendar clase",
+      "buttonAt": "agenda"
+    }
+  ],
+  "post": {
+    "hook": "¿Qué aprende tu hijo en su primera clase conmigo? 👋",
+    "body": "Primero conozco qué le gusta, veo su nivel y crea algo que funciona, desde cero. La primera clase es gratis: si no te convence, no pagas nada.",
+    "youtubeTitle": "¿Qué aprende tu hijo en su primera clase de programación?",
+    "hashtags": ["programacionparaniños", "clasesenlinea", "padres", "roblox", "python", "aprenderaprogramar", "tutorprivado"],
+    "comment": "¿Qué le gustaría crear a tu hijo? 👇",
+    "coverAt": 1.0
+  }
+}
