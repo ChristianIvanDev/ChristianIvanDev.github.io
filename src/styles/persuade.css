@@ -242,3 +242,27 @@
 .social__link:hover, .social__link:focus-visible { background: var(--c-pink); color: var(--c-ink); }
 .social--compact .social__link { min-height: 34px; padding: 4px 12px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .social__link { transition: none; } }
+
+/* Pruébalo ahora (Patio) */
+.play__grid { list-style: none; margin: 0; padding: 0; }
+.play__grid > li { display: flex; }
+.play__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.play__card p { color: var(--c-text-soft); }
+.play__icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--c-pink);
+  font-size: 28px;
+}
+.play__go { margin-top: auto; padding-top: 8px; font-weight: 800; color: var(--c-pink); }
+.play__card:focus-visible { outline: 3px solid var(--c-pink); outline-offset: 3px; }
