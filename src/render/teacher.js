@@ -6,6 +6,7 @@ import { renderNeed, renderPath, renderFaq } from './persuade.js';
 import { renderPricing } from './pricing.js';
 import { renderPlayground } from './playground.js';
 import { renderQuiz } from './quiz.js';
+import { renderClassFlow, renderCompare, renderAvailability, renderRobloxSafety } from './trust.js';
 import { renderStudentGallery } from './students.js';
 import { STUDENT_PROJECTS } from '../content/students.js';
 import { renderReviews, renderVideos } from './proof.js';
@@ -74,6 +75,8 @@ export function renderTeacher(lang, now = new Date(), students = STUDENT_PROJECT
 
     renderPath(lang),
 
+    renderClassFlow(lang),
+
     renderVideos(lang),
 
     // Proyectos
@@ -84,7 +87,13 @@ export function renderTeacher(lang, now = new Date(), students = STUDENT_PROJECT
       students.length === 0 ? h('div', { class: 'bento note-row' }, studentsNote(lang, 'teacher')) : null,
     ),
 
+    renderCompare(lang),
+
     renderPricing(lang),
+
+    renderAvailability(lang),
+
+    renderRobloxSafety(lang),
 
     renderFaq(lang, { booking: Boolean(CONTACT.booking) }),
 
