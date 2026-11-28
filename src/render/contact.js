@@ -19,10 +19,23 @@ export function whatsappHref(lang, text = t(lang, 'contact.whatsappMessage')) {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-/** Llamada a la acción principal: reservar en Google Calendar o, si no hay enlace, WhatsApp. */
-export function primaryCta(lang, { booking = CONTACT.booking } = {}) {
+/** Id de la sección con la agenda dentro de la página (render/trust.js). */
+export const AVAILABILITY_ID = 'availability';
+
+/**
+ * Llamada a la acción principal. Con la agenda insertada en la página, baja a «Horarios
+ * disponibles»; si solo hay enlace de reservas, lo abre; si no hay ninguno, WhatsApp.
+ */
+export function primaryCta(lang, { booking = CONTACT.booking, embed = CONTACT.bookingEmbed } = {}) {
+  if (booking && embed) return { kind: 'booking', href: `#${AVAILABILITY_ID}`, label: t(lang, 'cta.book'), internal: true };
   if (booking) return { kind: 'booking', href: booking, label: t(lang, 'cta.book') };
   return { kind: 'whatsapp', href: whatsappHref(lang), label: t(lang, 'cta.whatsapp') };
+}
+
+/** El enlace de la llamada principal: interno sin pestaña nueva, externo con ella. */
+export function ctaLink(lang, cta, attrs = {}) {
+  if (cta.internal) return h('a', { href: cta.href, ...attrs }, cta.label);
+  return externalLink(cta.href, cta.label, t(lang, 'project.link.newtab'), attrs);
 }
 
 /**
@@ -34,7 +47,7 @@ export function contactButtons(lang, { size = 'lg', primary = false } = {}) {
   const cta = primary ? primaryCta(lang) : null;
   const buttons = [];
   if (cta?.kind === 'booking') {
-    buttons.push(externalLink(cta.href, cta.label, newTab, { class: 'btn btn--primary', 'data-cta': 'booking' }));
+    buttons.push(ctaLink(lang, cta, { class: 'btn btn--primary', 'data-cta': 'booking' }));
     buttons.push(externalLink(whatsappHref(lang), t(lang, 'cta.whatsapp'), newTab, { class: 'btn btn--secondary' }));
   } else {
     buttons.push(externalLink(whatsappHref(lang), t(lang, 'cta.whatsapp'), newTab, { class: 'btn btn--primary' }));

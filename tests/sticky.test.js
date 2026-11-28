@@ -22,12 +22,16 @@ describe('stickyVisible', () => {
     expect(stickyVisible({ heroVisible: true, contactVisible: true })).toBe(false);
     expect(stickyVisible({ heroVisible: false, contactVisible: false })).toBe(true);
   });
+
+  test('también se esconde sobre la agenda', () => {
+    expect(stickyVisible({ heroVisible: false, contactVisible: false, bookingVisible: true })).toBe(false);
+  });
 });
 
-test('la barra lleva el texto del idioma y el enlace de reserva', () => {
+test('la barra lleva el texto del idioma y baja a la agenda', () => {
   const el = renderStickyBar('en');
   expect(el.textContent).toContain(en['sticky.text']);
-  expect(el.querySelector('a').getAttribute('href')).toBe('https://calendar.app.google/kydiVgoRNTarLdCv6');
+  expect(el.querySelector('a').getAttribute('href')).toBe('#availability');
 });
 
 describe('initSticky', () => {

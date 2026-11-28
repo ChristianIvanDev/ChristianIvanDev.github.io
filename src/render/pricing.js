@@ -1,7 +1,7 @@
 import { h, externalLink } from './dom.js';
 import { t } from '../i18n.js';
 import { PRICING, packageMath, money } from '../content/pricing.js';
-import { primaryCta, whatsappHref } from './contact.js';
+import { primaryCta, ctaLink, whatsappHref } from './contact.js';
 import { sectionHead } from './shared.js';
 
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
@@ -16,7 +16,7 @@ export function renderPricing(lang) {
     h('h3', { class: 'card__title' }, t(lang, 'pricing.free.title')),
     h('p', { class: 'price__big' }, t(lang, 'pricing.free.price')),
     h('p', { class: 'price__text' }, t(lang, 'pricing.free.text')),
-    externalLink(cta.href, cta.label, newTab, { class: 'btn btn--primary price__btn' }),
+    ctaLink(lang, cta, { class: 'btn btn--primary price__btn' }),
   );
 
   const single = h('article', { class: 'card span-4 price price--single', 'data-reveal-item': '' },
