@@ -4,6 +4,7 @@ import { TEACHING } from '../content/experience.js';
 import { contactButtons, renderContact, guaranteeLine, CONTACT } from './contact.js';
 import { renderNeed, renderPath, renderFaq } from './persuade.js';
 import { renderPricing } from './pricing.js';
+import { renderPlayground } from './playground.js';
 import { renderReviews, renderVideos } from './proof.js';
 import { cvButton } from '../cv-render.js';
 import { sectionHead, photoCard, sceneCard, studentsNote, projectsGrid } from './shared.js';
@@ -18,7 +19,7 @@ function teachingCard(job, lang, size) {
   );
 }
 
-export function renderTeacher(lang) {
+export function renderTeacher(lang, now = new Date()) {
   const [highlight, ...others] = TEACHING;
   const otherSizes = ['span-2', 'span-2', 'span-3', 'span-3'];
 
@@ -49,6 +50,8 @@ export function renderTeacher(lang) {
     ),
 
     renderNeed(lang),
+
+    renderPlayground(lang, now),
 
     renderReviews(lang),
 

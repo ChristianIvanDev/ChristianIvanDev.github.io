@@ -50,8 +50,8 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card[data-tilt] { will-change: transform; }
   .card[data-tilt]:hover { box-shadow: 0 8px 0 var(--c-shadow); }
-  .need__card, .faq__item, .path__area { transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out); }
-  .need__card:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--c-shadow); }
+  .need__card, .play__card, .faq__item, .path__area { transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out); }
+  .need__card:hover, .play__card:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--c-shadow); }
 }
 
 /* Barra fija de reserva (móvil, vista Profesor) */

@@ -41,6 +41,11 @@ export default {
 
   'projects.teacher.title': 'What your child can learn to build',
   'projects.teacher.lead': 'Real projects I have made. This is what the goal looks like.',
+
+  'play.title': 'Try it now',
+  'play.lead': 'Six activities I made so your child, and you, can see what coding is for. They run in the browser, nothing to install.',
+  'play.go': 'Play →',
+  'play.all': 'See them all on Patio',
   'projects.developer.title': 'Projects',
   'projects.developer.lead': 'Web apps, games, mods, tools and professional work.',
   'projects.group.roblox': 'Roblox',

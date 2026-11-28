@@ -41,6 +41,11 @@ export default {
 
   'projects.teacher.title': 'Lo que tu hijo puede aprender a construir',
   'projects.teacher.lead': 'Proyectos reales que he hecho yo. Así se ve la meta.',
+
+  'play.title': 'Pruébalo ahora',
+  'play.lead': 'Seis actividades que hice para que tu hijo, y tú, vean para qué sirve programar. Se juegan en el navegador, sin instalar nada.',
+  'play.go': 'Jugar →',
+  'play.all': 'Ver todas en Patio',
   'projects.developer.title': 'Proyectos',
   'projects.developer.lead': 'Apps web, juegos, mods, herramientas y trabajo profesional.',
   'projects.group.roblox': 'Roblox',
