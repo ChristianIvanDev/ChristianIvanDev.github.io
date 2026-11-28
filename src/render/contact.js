@@ -12,8 +12,8 @@ export const CONTACT = {
   booking: 'https://calendar.app.google/kydiVgoRNTarLdCv6',
 };
 
-export function whatsappHref(lang) {
-  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(t(lang, 'contact.whatsappMessage'))}`;
+export function whatsappHref(lang, text = t(lang, 'contact.whatsappMessage')) {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 /** Llamada a la acción principal: reservar en Google Calendar o, si no hay enlace, WhatsApp. */

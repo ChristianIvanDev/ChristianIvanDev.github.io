@@ -5,6 +5,9 @@ import { contactButtons, renderContact, guaranteeLine, CONTACT } from './contact
 import { renderNeed, renderPath, renderFaq } from './persuade.js';
 import { renderPricing } from './pricing.js';
 import { renderPlayground } from './playground.js';
+import { renderQuiz } from './quiz.js';
+import { renderStudentGallery } from './students.js';
+import { STUDENT_PROJECTS } from '../content/students.js';
 import { renderReviews, renderVideos } from './proof.js';
 import { cvButton } from '../cv-render.js';
 import { sectionHead, photoCard, sceneCard, studentsNote, projectsGrid } from './shared.js';
@@ -19,7 +22,7 @@ function teachingCard(job, lang, size) {
   );
 }
 
-export function renderTeacher(lang, now = new Date()) {
+export function renderTeacher(lang, now = new Date(), students = STUDENT_PROJECTS) {
   const [highlight, ...others] = TEACHING;
   const otherSizes = ['span-2', 'span-2', 'span-3', 'span-3'];
 
@@ -49,11 +52,15 @@ export function renderTeacher(lang, now = new Date()) {
       ),
     ),
 
+    renderQuiz(lang),
+
     renderNeed(lang),
 
     renderPlayground(lang, now),
 
     renderReviews(lang),
+
+    renderStudentGallery(lang, students),
 
     // Experiencia docente
     h('section', { class: 'section', 'data-section': 'teach', 'data-reveal': '', 'aria-labelledby': 'teach-title' },
@@ -73,7 +80,8 @@ export function renderTeacher(lang, now = new Date()) {
     h('section', { class: 'section', id: 'projects-teacher', 'data-section': 'projects', 'data-reveal': '', 'aria-labelledby': 'projects-teacher-title' },
       sectionHead(lang, { id: 'projects-teacher-title', titleKey: 'projects.teacher.title', leadKey: 'projects.teacher.lead' }),
       projectsGrid(lang, { detailed: false }),
-      h('div', { class: 'bento note-row' }, studentsNote(lang, 'teacher')),
+      // Con galería de alumnos, la nota de privacidad ya no aplica.
+      students.length === 0 ? h('div', { class: 'bento note-row' }, studentsNote(lang, 'teacher')) : null,
     ),
 
     renderPricing(lang),
