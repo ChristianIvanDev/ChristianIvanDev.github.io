@@ -3,7 +3,7 @@ import { t, pick } from '../i18n.js';
 import { QUESTIONS, RESULTS, recommend } from '../content/quiz.js';
 import { STAGES } from '../content/learning.js';
 import { PATIO, activityUrl } from '../content/playground.js';
-import { CONTACT, whatsappHref } from './contact.js';
+import { primaryCta, ctaLink, whatsappHref } from './contact.js';
 import { sectionHead } from './shared.js';
 import { prefersReduced } from '../motion.js';
 
@@ -75,6 +75,7 @@ export function renderQuiz(lang) {
     const r = RESULTS[stageId];
     const activity = PATIO.activities.find((a) => a.id === r.tryId);
     const newTab = t(lang, 'project.link.newtab');
+    const bookCta = primaryCta(lang);
     const parts = [
       h('p', { class: 'card__label' }, t(lang, 'quiz.result.label')),
       h('h3', { class: 'quiz__stage', tabindex: '-1' }, pick(stage.title, lang)),
@@ -83,7 +84,7 @@ export function renderQuiz(lang) {
       h('ol', { class: 'quiz__month' }, pick(r.month, lang).map((m) => h('li', {}, m))),
       h('div', { class: 'cta-row quiz__actions' },
         externalLink(whatsappHref(lang, quizMessage(lang, answers, stageId)), t(lang, 'quiz.whatsapp'), newTab, { class: 'btn btn--primary', 'data-cta': 'quiz' }),
-        CONTACT.booking ? externalLink(CONTACT.booking, t(lang, 'cta.book'), newTab, { class: 'btn btn--secondary' }) : null,
+        bookCta.kind === 'booking' ? ctaLink(lang, bookCta, { class: 'btn btn--secondary' }) : null,
         externalLink(activityUrl(activity.id), `${t(lang, 'quiz.try')} ${pick(activity.title, lang)}`, newTab, { class: 'btn btn--light' }),
       ),
       h('button', { type: 'button', class: 'quiz__restart', onclick: restart }, t(lang, 'quiz.restart')),

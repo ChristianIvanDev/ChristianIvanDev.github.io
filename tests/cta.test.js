@@ -10,8 +10,12 @@ const BOOKING = 'https://calendar.app.google/kydiVgoRNTarLdCv6';
 describe('primaryCta', () => {
   test('con enlace de reservas, el botón principal es agendar', () => {
     expect(CONTACT.booking).toBe(BOOKING);
-    expect(primaryCta('es')).toEqual({ kind: 'booking', href: BOOKING, label: es['cta.book'] });
+    expect(primaryCta('es')).toEqual({ kind: 'booking', href: '#availability', label: es['cta.book'], internal: true });
     expect(primaryCta('en').label).toBe(en['cta.book']);
+  });
+
+  test('sin agenda en la página, abre la reserva en Google Calendar', () => {
+    expect(primaryCta('es', { embed: '' })).toEqual({ kind: 'booking', href: BOOKING, label: es['cta.book'] });
   });
 
   test('sin enlace de reservas, vuelve a WhatsApp', () => {
@@ -24,11 +28,19 @@ describe('primaryCta', () => {
 describe('portada de la vista Profesor', () => {
   const el = renderTeacher('es');
 
-  test('el primer botón de la portada abre la reserva en pestaña nueva', () => {
+  test('el primer botón de la portada baja a la agenda de la misma página', () => {
     const first = el.querySelector('.hero__main .btn');
-    expect(first.getAttribute('href')).toBe(BOOKING);
-    expect(first.getAttribute('target')).toBe('_blank');
-    expect(first.getAttribute('rel')).toBe('noopener');
+    expect(first.getAttribute('href')).toBe('#availability');
+    expect(first.getAttribute('target')).toBeNull();
+    expect(el.querySelector('#availability iframe')).not.toBeNull();
+  });
+
+  test('todos los botones de agendar llevan a la agenda de la página', () => {
+    const agendar = [...el.querySelectorAll('a')].filter((a) => a.textContent === es['cta.book']);
+    expect(agendar.length).toBeGreaterThanOrEqual(2);
+    for (const a of agendar) expect(a.getAttribute('href')).toBe('#availability');
+    // La única salida a Google Calendar es el enlace de respaldo bajo la agenda.
+    expect(el.querySelectorAll('a[href^="https://calendar"]')).toHaveLength(1);
   });
 
   test('muestra la garantía exacta', () => {

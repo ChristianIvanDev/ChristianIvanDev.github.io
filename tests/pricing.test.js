@@ -51,8 +51,8 @@ describe('sección de precios', () => {
     expect(cards[1].textContent).toContain('$120');
   });
 
-  test('el botón de la primera clase abre la reserva', () => {
-    expect(el.querySelector('a[href="https://calendar.app.google/kydiVgoRNTarLdCv6"]')).not.toBeNull();
+  test('el botón de la primera clase baja a la agenda', () => {
+    expect(el.querySelector('.price--free a[href="#availability"]')).not.toBeNull();
   });
 
   test('existe en inglés', () => {
