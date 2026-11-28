@@ -10,6 +10,9 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/christianieg/',
   /** Página de reservas de Google Calendar. Vacía = se usa WhatsApp como llamada principal. */
   booking: 'https://calendar.app.google/kydiVgoRNTarLdCv6',
+  // La misma agenda de Google Calendar, en su versión para insertar en la página. Solo muestra
+  // los horarios libres: lo que ya está ocupado en el calendario no aparece.
+  bookingEmbed: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2BgaDrd92fnfbZeHAozXIbJAgLYnJwn9T_G4_Ta2DRApcSEY_Z1H5NgRnOrKEyRnV-A1EcA4Hb?gv=true',
 };
 
 export function whatsappHref(lang, text = t(lang, 'contact.whatsappMessage')) {
