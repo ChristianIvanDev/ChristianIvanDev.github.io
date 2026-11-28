@@ -79,7 +79,7 @@ describe('vista Desarrollador', () => {
     expect(el.textContent).toContain('Utel Universidad');
     expect(el.textContent).toContain('Python Essentials 1');
     // Los 8 de la vista de profesor más las 4 apps web.
-    expect(el.querySelectorAll('[data-project]').length).toBe(12);
+    expect(el.querySelectorAll('[data-project]').length).toBe(PROJECTS.length);
     expect(el.textContent).toContain(en['students.note']);
   });
 });
