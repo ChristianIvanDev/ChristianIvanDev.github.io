@@ -33,12 +33,12 @@ Aplícalas en cada video nuevo:
 - **Dos públicos:**
   - *Niños* (TikTok, Instagram): temas que ya conocen (Roblox, Minecraft, GTA) y CTA "Toma tu clase gratis".
   - *Papás* (Facebook, YouTube): CTA tipo "Tu hijo puede crear esto en su primera clase".
-- **Cara de Christian en 1 de cada 4 videos:** su voz grabada, unos 15 s (un dato o "esto aprende tu hijo en la clase 1").
+- **Sin voz:** Christian ya no quiere usar su voz en los videos (16 nov 2026). La cercanía se logra con su foto real en la escena final y texto en pantalla.
 - **Series con nombre**, por ejemplo "¿En qué se programó…?" o "Datos de Roblox".
 - **Palabra clave en 1 de cada 3 videos:** "Comenta ROBLOX y te mando…", para abrir conversaciones privadas.
 - **Fuentes:** todo dato lleva su fuente y fecha en pantalla. Nada inventado ni inflado.
-- **Publicación en Metricool** (marca `7932409`, hora de Guatemala/CDMX): 3 publicaciones por video.
-  - *Instagram Reel:* texto largo y primer comentario.
-  - *TikTok + Threads:* texto corto; TikTok exige título.
-  - *Facebook Reel + YouTube Short:* con el enlace de reserva; YouTube con "No es para niños".
-  - *Videos:* Metricool los toma de una release pública de GitHub.
+- **Publicación en Metricool** (marca `7932409`, hora de Guatemala/CDMX): el plan gratis publica **20 publicaciones al mes**; se cuentan por publicación, no por red, y el contador se reinicia el día 1.
+  - Cada video es **1 sola publicación** para las 5 redes (Instagram Reel, TikTok, Threads, Facebook Reel y YouTube Short).
+  - El texto mide menos de 500 caracteres (el límite de Threads) e incluye el enlace de reserva.
+  - TikTok exige título; YouTube va con "No es para niños".
+  - Los videos se toman de una release pública de GitHub.
