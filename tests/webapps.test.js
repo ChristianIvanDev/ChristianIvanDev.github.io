@@ -9,8 +9,8 @@ const web = PROJECTS.filter((p) => p.group === 'web');
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 
 describe('apps web', () => {
-  test('son 13, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
-    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza']);
+  test('son 14, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
+    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana']);
     for (const p of web) {
       expect(p.code).toBe(`https://github.com/ChristianIvanDev/${p.id}`);
       expect(p.link.href).toBe(`https://christianivandev.github.io/${p.id}/`);
@@ -24,14 +24,14 @@ describe('apps web', () => {
   });
 
   test('antes de su fecha se muestra en desarrollo y sin enlaces', () => {
-    const card = renderProjectCard(byId('malla'), 'es', { now: new Date('2026-12-09T12:00:00') });
+    const card = renderProjectCard(byId('malla'), 'es', { now: new Date('2026-12-10T12:00:00') });
     expect(card.querySelector('a.project__link')).toBeNull();
     expect(card.textContent).toContain(es['project.status.indev']);
-    expect(card.textContent).toContain(`${es['project.release']} 10 de diciembre`);
+    expect(card.textContent).toContain(`${es['project.release']} 11 de diciembre`);
   });
 
   test('desde su fecha muestra la demo y el código', () => {
-    const card = renderProjectCard(byId('malla'), 'en', { now: new Date('2026-12-10T09:00:00') });
+    const card = renderProjectCard(byId('malla'), 'en', { now: new Date('2026-12-11T09:00:00') });
     const links = [...card.querySelectorAll('a.project__link')];
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['https://christianivandev.github.io/malla/', 'https://github.com/ChristianIvanDev/malla']);
     expect(links[0].textContent).toContain(en['project.view.demo']);
