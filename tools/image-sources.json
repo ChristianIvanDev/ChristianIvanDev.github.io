@@ -12,6 +12,7 @@
   { "from": "_material/apps-web/quincena.png", "to": "public/assets/projects/quincena/1.webp" },
   { "from": "_material/apps-web/grano.png", "to": "public/assets/projects/grano/1.webp" },
   { "from": "_material/apps-web/traza.png", "to": "public/assets/projects/traza/1.webp" },
+  { "from": "_material/apps-web/campana.png", "to": "public/assets/projects/campana/1.webp" },
 
   { "from": "_material/capturas-sesiones/083.jpg", "to": "public/assets/projects/caza-de-monstruos/1.webp" },
   { "from": "_material/capturas-sesiones/056.jpg", "to": "public/assets/projects/caza-de-monstruos/2.webp" },
