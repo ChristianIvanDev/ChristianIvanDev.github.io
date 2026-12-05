@@ -9,8 +9,8 @@ const web = PROJECTS.filter((p) => p.group === 'web');
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 
 describe('apps web', () => {
-  test('son 14, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
-    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana']);
+  test('son 15, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
+    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa']);
     for (const p of web) {
       expect(p.code).toBe(`https://github.com/ChristianIvanDev/${p.id}`);
       expect(p.link.href).toBe(`https://christianivandev.github.io/${p.id}/`);

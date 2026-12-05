@@ -413,6 +413,35 @@ export const PROJECTS = [
     images: [img('campana', 1, 'El horario de 1° A sin choques, con el resumen de horas libres arriba', 'The timetable for class 1A with no clashes and the free period summary on top')],
   },
   {
+    id: 'chispa',
+    group: 'web',
+    featured: false,
+    release: '2027-03-08',
+    link: { href: `${PAGES}/chispa/`, kind: 'demo' },
+    code: `${GH}/chispa`,
+    stack: ['React', 'TypeScript', 'SVG', 'Vitest'],
+    title: { es: 'Chispa', en: 'Chispa' },
+    summary: {
+      es: 'Juego de lógica: conecta compuertas hasta cumplir la tabla de verdad, de un cable a una calculadora de dos bits.',
+      en: 'A logic game: wire up gates until the truth table checks out, from a single wire to a two-bit calculator.',
+    },
+    features: {
+      es: [
+        'Catorce niveles, de NOT, AND y OR a un sumador completo',
+        'Lo que construyes se vuelve un chip para los niveles siguientes',
+        'Cables que se iluminan con la señal y tabla de verdad en vivo',
+        'Se juega con mouse o con el dedo, y guarda tu progreso',
+      ],
+      en: [
+        'Fourteen levels, from NOT, AND and OR to a full adder',
+        'What you build becomes a chip for later levels',
+        'Wires that light up with the signal and a live truth table',
+        'Plays with a mouse or a finger, and saves your progress',
+      ],
+    },
+    images: [img('chispa', 1, 'El nivel XOR resuelto con cuatro compuertas y los cables encendidos', 'The XOR level solved with four gates and the wires lit up')],
+  },
+  {
     id: 'caza-de-monstruos',
     group: 'roblox',
     featured: true,
