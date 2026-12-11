@@ -442,6 +442,35 @@ export const PROJECTS = [
     images: [img('chispa', 1, 'El nivel XOR resuelto con cuatro compuertas y los cables encendidos', 'The XOR level solved with four gates and the wires lit up')],
   },
   {
+    id: 'criba',
+    group: 'web',
+    featured: false,
+    release: '2027-03-13',
+    link: { href: `${PAGES}/criba/`, kind: 'demo' },
+    code: `${GH}/criba`,
+    stack: ['React', 'TypeScript', 'Web Workers', 'Vitest'],
+    title: { es: 'Criba', en: 'Criba' },
+    summary: {
+      es: 'Probador de expresiones regulares que explica cada parte del patrón en español, con patrones mexicanos listos.',
+      en: 'A regular expression tester that explains every part of the pattern in plain Spanish, with ready-made Mexican patterns.',
+    },
+    features: {
+      es: [
+        'Explicación del patrón parte por parte, señalada al pasar el mouse',
+        'Errores en su lugar exacto, con mensajes claros',
+        'CURP, RFC, CLABE y NSS con revisión del dígito verificador',
+        'Un patrón que se traba se detiene sin congelar la página',
+      ],
+      en: [
+        'A part-by-part explanation of the pattern, highlighted on hover',
+        'Errors pointed out in their exact spot, with clear messages',
+        'CURP, RFC, CLABE and NSS with check digit validation',
+        'A runaway pattern is stopped without freezing the page',
+      ],
+    },
+    images: [img('criba', 1, 'El patrón de CURP sobre cuatro claves: dos válidas con su desglose y dos con errores', 'The CURP pattern on four IDs: two valid ones broken down and two with errors')],
+  },
+  {
     id: 'caza-de-monstruos',
     group: 'roblox',
     featured: true,
