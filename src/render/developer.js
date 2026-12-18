@@ -4,7 +4,7 @@ import { DEV_JOBS, EDUCATION, CERTIFICATIONS, STACK } from '../content/experienc
 import { renderContact } from './contact.js';
 import { cvButton } from '../cv-render.js';
 import { renderTimeline } from './timeline.js';
-import { sectionHead, photoCard, sceneCard, studentsNote, projectsGrid } from './shared.js';
+import { sectionHead, photoCard, sceneCard, studentsNote, projectsByCategory } from './shared.js';
 
 export function renderDeveloper(lang) {
   return h('section', { class: 'page view', 'data-view': 'developer' },
@@ -28,7 +28,7 @@ export function renderDeveloper(lang) {
 
     h('section', { class: 'section', id: 'projects-developer', 'aria-labelledby': 'projects-developer-title' },
       sectionHead(lang, { id: 'projects-developer-title', titleKey: 'projects.developer.title', leadKey: 'projects.developer.lead' }),
-      projectsGrid(lang, { detailed: true }),
+      projectsByCategory(lang),
       h('div', { class: 'bento note-row' }, studentsNote(lang, 'developer')),
     ),
 

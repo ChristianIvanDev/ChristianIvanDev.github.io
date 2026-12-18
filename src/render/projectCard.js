@@ -35,7 +35,8 @@ export function renderProjectCard(project, lang, { detailed = false, className =
   // Una app web que aún se está publicando se muestra en desarrollo y sin enlaces.
   const released = isReleased(project, now);
   const badges = h('div', { class: 'project__badges' },
-    h('span', { class: 'chip' }, t(lang, `projects.group.${project.group}`)),
+    // En la vista por temas, «Otros proyectos» ya no dice nada: la categoría lo ubica.
+    detailed && project.group === 'other' ? null : h('span', { class: 'chip' }, t(lang, `projects.group.${project.group}`)),
     project.status === 'in-dev' || !released ? h('span', { class: 'chip chip--warn' }, t(lang, 'project.status.indev')) : null,
     !released ? h('span', { class: 'chip' }, `${t(lang, 'project.release')} ${releaseDate(project.release, lang)}`) : null,
   );

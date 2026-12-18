@@ -220,3 +220,61 @@
   color: var(--c-ink-soft);
 }
 .guarantee::before { content: "✓ "; color: #1f8a52; font-weight: 800; }
+
+/* Proyectos por tema, con filtro por tecnología */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-5);
+}
+.filters__label { font-weight: 800; color: var(--c-text-soft); margin-right: var(--space-1); }
+.filter {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--c-border);
+  background: var(--c-card);
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--c-shadow);
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.filter:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-shadow); }
+.filter[aria-pressed="true"] {
+  background: var(--c-pink);
+  color: var(--c-ink);
+  border-color: var(--c-pink);
+  box-shadow: 0 4px 0 var(--c-pink-shadow);
+}
+.filter:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) {
+  .filter:not([aria-pressed="true"]):hover { background: var(--c-card-hover); }
+}
+
+.category + .category { margin-top: var(--space-6); }
+.category[hidden], .projects > [hidden] { display: none; }
+.category__head { margin-bottom: var(--space-4); max-width: 70ch; }
+.category__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+.category__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--c-pink);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+}
+.category__lead { margin-top: var(--space-2); color: var(--c-text-soft); font-size: 17px; }

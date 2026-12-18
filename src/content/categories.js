@@ -1,0 +1,82 @@
+/**
+ * Categorías por tema para la vista de desarrollador. Cada proyecto va en una sola categoría y,
+ * dentro de ella, el orden pone primero lo de mayor impacto. Los proyectos que aún no están en
+ * PROJECTS (siguen en la cola de publicación) se listan aquí desde ya y aparecen solos al agregarse.
+ */
+export const CATEGORIES = [
+  {
+    id: 'aduanas',
+    title: { es: 'Aduanas y comercio exterior', en: 'Customs and foreign trade' },
+    lead: {
+      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y un simulador de pedimentos con las reglas reales.',
+      en: 'Professional work for customs brokers and port services, plus a customs declaration simulator built on the real rules.',
+    },
+    projects: ['plataforma-aduanera', 'arancel'],
+  },
+  {
+    id: 'finanzas',
+    title: { es: 'Finanzas, nómina y negocio', en: 'Finance, payroll and business' },
+    lead: {
+      es: 'Nómina, plazos legales e inventario para negocios en México, cada resultado con su fundamento.',
+      en: 'Payroll, legal deadlines and inventory for businesses in Mexico, every result backed by the law it comes from.',
+    },
+    projects: ['quincena', 'habil', 'anaquel'],
+  },
+  {
+    id: 'educacion',
+    title: { es: 'Educación', en: 'Education' },
+    lead: {
+      es: 'Herramientas para el salón y para aprender a programar: corrección al instante, quizzes en vivo, pizarra compartida y horarios sin choques.',
+      en: 'Tools for the classroom and for learning to code: instant grading, live quizzes, a shared whiteboard and clash-free timetables.',
+    },
+    projects: ['palomita', 'pupitre', 'gis', 'campana', 'agenda-docente', 'traza', 'tronco', 'chispa'],
+  },
+  {
+    id: 'programadores',
+    title: { es: 'Herramientas para programadores', en: 'Developer tools' },
+    lead: {
+      es: 'Analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
+      en: 'Analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
+    },
+    projects: ['lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+  },
+  {
+    id: 'productividad',
+    title: { es: 'Productividad, privacidad y datos públicos', en: 'Productivity, privacy and public data' },
+    lead: {
+      es: 'Utilidades del día a día que no suben tus archivos a ningún servidor, y datos de INEGI fáciles de leer.',
+      en: 'Everyday tools that never upload your files to a server, and Mexican census data made easy to read.',
+    },
+    projects: ['sinnube', 'franja', 'retrato'],
+  },
+  {
+    id: 'graficos',
+    title: { es: 'Gráficos 3D y simulación', en: '3D graphics and simulation' },
+    lead: {
+      es: 'Modelos 3D, física de partículas y automatización de Blender.',
+      en: '3D models, particle physics and Blender automation.',
+    },
+    projects: ['malla', 'grano', 'armero-blender'],
+  },
+  {
+    id: 'juegos',
+    title: { es: 'Juegos, Roblox y mods', en: 'Games, Roblox and mods' },
+    lead: {
+      es: 'Juegos publicados en Roblox, herramientas para crear en Roblox Studio, un shooter 3D en el navegador y un mod para Project Zomboid.',
+      en: 'Games published on Roblox, tools for building in Roblox Studio, a 3D browser shooter and a Project Zomboid mod.',
+    },
+    projects: ['caza-de-monstruos', 'build-a-pipe', 'peldano', 'relieve', 'aguante', 'haunted-obby', 'mecha-apex', 'culto-del-juicio'],
+  },
+];
+
+/** Filtros por tecnología: cada uno agrupa las tecnologías de la misma familia. */
+export const TECH_FILTERS = [
+  { id: 'js', label: 'TypeScript / JavaScript', match: ['TypeScript', 'JavaScript', 'React'] },
+  { id: 'python', label: 'Python', match: ['Python', 'FastAPI', 'Django', 'Pyodide'] },
+  { id: '3d', label: '3D', match: ['three.js', 'glTF', 'Blender'] },
+  { id: 'lua', label: 'Luau / Lua', match: ['Luau', 'Lua'] },
+  { id: 'graficos2d', label: 'Canvas / SVG', match: ['Canvas', 'SVG'] },
+];
+
+export const techIds = (project) =>
+  TECH_FILTERS.filter((f) => project.stack.some((s) => f.match.includes(s))).map((f) => f.id);
