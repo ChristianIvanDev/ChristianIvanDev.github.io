@@ -471,6 +471,35 @@ export const PROJECTS = [
     images: [img('concilia', 1, 'Movimientos del banco con la factura que corresponde a cada uno y los motivos del par', 'Bank transactions with the matching invoice for each one and the reasons for the match')],
   },
   {
+    id: 'activo',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/activo/`, kind: 'demo' },
+    code: `${GH}/activo`,
+    stack: ['React', 'TypeScript', 'Vitest'],
+    title: { es: 'Activo', en: 'Activo' },
+    summary: {
+      es: 'Calcula la deducción fiscal de activos fijos con los por cientos de la Ley del ISR y la actualización con el INPC, junto a la depreciación contable y el ISR diferido.',
+      en: 'Works out the tax deduction for fixed assets with the Mexican income tax law rates and INPC inflation adjustment, next to book depreciation and deferred tax.',
+    },
+    features: {
+      es: [
+        'Los 29 por cientos de los artículos 34 y 35, con su fracción',
+        'Factor de actualización a la vista: qué INPC y de qué mes, truncado al diezmilésimo',
+        'Meses completos al empezar y al terminar, topes de automóviles y baja de activos',
+        'Diferencia temporal y permanente, calendario en CSV y proyecto en JSON',
+      ],
+      en: [
+        'All 29 rates from articles 34 and 35, each with its clause',
+        'Adjustment factor in view: which INPC from which month, truncated to four decimals',
+        'Whole months in the first and last year, car caps and asset disposals',
+        'Temporary and permanent differences, schedule as CSV and project as JSON',
+      ],
+    },
+    images: [img('activo', 1, 'Ejercicio 2026: deducción actualizada, depreciación contable e ISR diferido, con el factor de cada activo', 'Fiscal year 2026: adjusted deduction, book depreciation and deferred tax, with each asset factor')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
