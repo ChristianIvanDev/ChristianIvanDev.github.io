@@ -60,13 +60,13 @@ describe('proyectos', () => {
     'culto-del-juicio', 'armero-blender', 'agenda-docente', 'plataforma-aduanera',
   ];
 
-  const web = ['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba'];
+  const web = ['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba'];
 
-  test('están los 33 proyectos en orden, con las apps web primero', () => {
+  test('están los 34 proyectos en orden, con las apps web primero', () => {
     expect(PROJECTS.map((p) => p.id)).toEqual([...web, ...ids]);
   });
 
-  test('29 tienen enlace público, con sus URL', () => {
+  test('30 tienen enlace público, con sus URL', () => {
     const links = PROJECTS.filter((p) => p.link).map((p) => [p.id, p.link.href, p.link.kind]);
     expect(links).toEqual([
       ...web.map((id) => [id, `https://christianivandev.github.io/${id}/`, 'demo']),

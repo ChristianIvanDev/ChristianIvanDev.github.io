@@ -442,6 +442,35 @@ export const PROJECTS = [
     images: [img('retorno', 1, 'Saldos de cinco pedimentos de importación temporal con su plazo de retorno y lo que ya venció', 'Balances of five temporary import entries with their return deadlines and what has already expired')],
   },
   {
+    id: 'concilia',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/concilia/`, kind: 'demo' },
+    code: `${GH}/concilia`,
+    stack: ['React', 'TypeScript', 'Vitest'],
+    title: { es: 'Concilia', en: 'Concilia' },
+    summary: {
+      es: 'Cruza el estado de cuenta bancario con las facturas CFDI: propone qué factura corresponde a cada movimiento y avisa de PUE sin cobro, PPD sin complemento de pago y depósitos sin factura.',
+      en: 'Matches a bank statement against CFDI invoices: proposes which invoice goes with each transaction and flags unpaid PUE invoices, PPD payments without a payment complement and deposits without an invoice.',
+    },
+    features: {
+      es: [
+        'Lee estados de cuenta en CSV de cualquier banco u OFX, y CFDI en XML o ZIP',
+        'Pares con puntos por monto, fecha y nombre, tolerando errores de captura',
+        'Depósitos que pagan varias facturas o una factura menos su nota de crédito',
+        'Confirmar, descartar o emparejar a mano, y descarga de la conciliación en CSV',
+      ],
+      en: [
+        'Reads bank statements as CSV from any bank or OFX, and CFDI as XML or ZIP',
+        'Scored matches by amount, date and name, tolerant of typos',
+        'Deposits that pay several invoices or an invoice minus its credit note',
+        'Confirm, dismiss or match by hand, and download the reconciliation as CSV',
+      ],
+    },
+    images: [img('concilia', 1, 'Movimientos del banco con la factura que corresponde a cada uno y los motivos del par', 'Bank transactions with the matching invoice for each one and the reasons for the match')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
