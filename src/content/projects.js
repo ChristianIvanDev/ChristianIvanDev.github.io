@@ -413,6 +413,35 @@ export const PROJECTS = [
     images: [img('costeo', 1, 'Tres cotizaciones FOB, CIF y DDP comparadas por su costo puesto en bodega', 'FOB, CIF and DDP quotes compared by their landed cost')],
   },
   {
+    id: 'retorno',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/retorno/`, kind: 'demo' },
+    code: `${GH}/retorno`,
+    stack: ['React', 'TypeScript', 'Vitest'],
+    title: { es: 'Retorno', en: 'Retorno' },
+    summary: {
+      es: 'Control de inventarios IMMEX al estilo del Anexo 24: descarga por PEPS lo exportado contra los pedimentos de importación temporal y avisa qué saldos están por vencer según el artículo 108.',
+      en: 'IMMEX inventory control in the style of Annex 24: discharges exports against temporary import entries on a FIFO basis and flags balances about to exceed the article 108 deadlines.',
+    },
+    features: {
+      es: [
+        'Descargos por PEPS con lista de materiales, desperdicio y destrucciones',
+        'Plazos de 18 meses y dos años del artículo 108, con lo vencido y lo que vence en 90 días',
+        'Saldos por pedimento y por fracción arancelaria, y cada descargo con su pedimento de origen',
+        'Carga y descarga en CSV con validación por línea; todo se procesa en el navegador',
+      ],
+      en: [
+        'FIFO discharges using bills of materials, scrap and destructions',
+        'Article 108 deadlines of 18 months and two years, with expired and 90-day warnings',
+        'Balances by entry and by tariff code, and each discharge traced to its import entry',
+        'CSV import and export with line-by-line validation; everything runs in the browser',
+      ],
+    },
+    images: [img('retorno', 1, 'Saldos de cinco pedimentos de importación temporal con su plazo de retorno y lo que ya venció', 'Balances of five temporary import entries with their return deadlines and what has already expired')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

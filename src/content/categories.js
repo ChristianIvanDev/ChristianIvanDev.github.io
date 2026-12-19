@@ -11,7 +11,7 @@ export const CATEGORIES = [
       es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y herramientas con los datos oficiales: la Tarifa, el archivo de pedimentos, las reglas de origen, el costo puesto en destino y el acomodo de contenedores.',
       en: 'Professional work for customs brokers and port services, plus tools built on official data: the customs tariff, declaration files, rules of origin, landed cost and container loading.',
     },
-    projects: ['plataforma-aduanera', 'fraccion', 'glosa', 'origen', 'costeo', 'estiba', 'arancel'],
+    projects: ['plataforma-aduanera', 'fraccion', 'glosa', 'origen', 'costeo', 'retorno', 'estiba', 'arancel'],
   },
   {
     id: 'finanzas',
