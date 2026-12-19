@@ -558,6 +558,35 @@ export const PROJECTS = [
     images: [img('porte', 1, 'Tres cartas porte revisadas: dos sin errores y un flete con diez errores, su recorrido y los primeros hallazgos con su código CP', 'Three Carta Porte files checked: two clean and one freight invoice with ten errors, its route and the first findings with their CP codes')],
   },
   {
+    id: 'demora',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/demora/`, kind: 'demo' },
+    code: `${GH}/demora`,
+    stack: ['React', 'TypeScript', 'SVG', 'Vitest'],
+    title: { es: 'Demora', en: 'Demora' },
+    summary: {
+      es: 'Calcula cuánto cuesta cada día que el contenedor sigue en el puerto: almacenaje del recinto, demora y detención de la naviera, y el último día para retirar antes del abandono según la Ley Aduanera y el CFF.',
+      en: 'Works out what each extra day in port costs: terminal storage, carrier demurrage and detention, and the last day to pick up the cargo before it is deemed abandoned under Mexican customs law.',
+    },
+    features: {
+      es: [
+        'Almacenaje gratuito del artículo 15 y plazos de abandono de los artículos 29 y 30, con su fundamento paso por paso',
+        'Días hábiles del artículo 12 del CFF, plazos en meses y prórroga al siguiente día hábil',
+        'Demora y detención con días libres separados o combinados y tarifas por tramo y tipo de contenedor',
+        'Gráfica del costo según el día de retiro, calendario .ics con las fechas límite y reporte en CSV',
+      ],
+      en: [
+        'Free storage under article 15 and abandonment deadlines under articles 29 and 30, explained step by step',
+        'Business days per the Federal Tax Code, month-based deadlines and roll-over to the next business day',
+        'Demurrage and detention with split or combined free time and tiered rates by container type',
+        'Cost chart by pickup date, an .ics calendar with the deadlines and a CSV report',
+      ],
+    },
+    images: [img('demora', 1, 'Dos contenedores de 40 pies en importación marítima: costo al retirar, límite antes del abandono y fechas clave', 'Two 40-foot containers in a sea import: cost at pickup, the abandonment deadline and the key dates')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
