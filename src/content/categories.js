@@ -35,10 +35,10 @@ export const CATEGORIES = [
     id: 'programadores',
     title: { es: 'Herramientas para programadores', en: 'Developer tools' },
     lead: {
-      es: 'Analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
-      en: 'Analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
+      es: 'Diseñar y migrar esquemas SQL, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
+      en: 'Design and migrate SQL schemas, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
-    projects: ['esquema', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+    projects: ['esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
   {
     id: 'productividad',

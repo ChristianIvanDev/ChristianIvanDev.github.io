@@ -587,6 +587,35 @@ export const PROJECTS = [
     images: [img('demora', 1, 'Dos contenedores de 40 pies en importación marítima: costo al retirar, límite antes del abandono y fechas clave', 'Two 40-foot containers in a sea import: cost at pickup, the abandonment deadline and the key dates')],
   },
   {
+    id: 'migra',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/migra/`, kind: 'demo' },
+    code: `${GH}/migra`,
+    stack: ['React', 'TypeScript', 'SQL', 'Vitest'],
+    title: { es: 'Migra', en: 'Migra' },
+    summary: {
+      es: 'Compara dos versiones de un esquema SQL y escribe la migración para PostgreSQL, MySQL o SQLite, con cada paso marcado como seguro, con cuidado o destructivo, y lo que borra datos comentado hasta revisarlo.',
+      en: 'Compares two versions of a SQL schema and writes the migration for PostgreSQL, MySQL or SQLite, with each step marked safe, careful or destructive, and anything that deletes data commented out until reviewed.',
+    },
+    features: {
+      es: [
+        'Propone los cambios de nombre de tablas y columnas para usar RENAME en vez de borrar y crear',
+        'SQL propio de cada motor: ALTER COLUMN … USING, MODIFY COLUMN o la reconstrucción de tablas de SQLite',
+        'Pasos ordenados para no chocar, con lo que puede fallar por nulos, repetidos o huérfanos',
+        'Migración de vuelta, y pruebas que corren el SQL de SQLite sobre una base real con filas',
+      ],
+      en: [
+        'Suggests table and column renames so it uses RENAME instead of drop and create',
+        'Engine-specific SQL: ALTER COLUMN … USING, MODIFY COLUMN or SQLite’s table rebuild',
+        'Steps ordered so they don’t collide, flagging what may fail on nulls, duplicates or orphans',
+        'Down migration, plus tests that run the SQLite SQL against a real database with rows',
+      ],
+    },
+    images: [img('migra', 1, 'Pasos de una migración con su nivel de riesgo junto al SQL para PostgreSQL', 'Migration steps with their risk level next to the PostgreSQL SQL')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
