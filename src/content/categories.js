@@ -8,10 +8,10 @@ export const CATEGORIES = [
     id: 'aduanas',
     title: { es: 'Aduanas y comercio exterior', en: 'Customs and foreign trade' },
     lead: {
-      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y herramientas con los datos oficiales: la Tarifa, el acomodo de contenedores y un simulador de pedimentos.',
-      en: 'Professional work for customs brokers and port services, plus tools built on official data: the customs tariff, container loading and a customs declaration simulator.',
+      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y herramientas con los datos oficiales: la Tarifa, el archivo de pedimentos, las reglas de origen, el costo puesto en destino y el acomodo de contenedores.',
+      en: 'Professional work for customs brokers and port services, plus tools built on official data: the customs tariff, declaration files, rules of origin, landed cost and container loading.',
     },
-    projects: ['plataforma-aduanera', 'fraccion', 'glosa', 'origen', 'estiba', 'arancel'],
+    projects: ['plataforma-aduanera', 'fraccion', 'glosa', 'origen', 'costeo', 'estiba', 'arancel'],
   },
   {
     id: 'finanzas',

@@ -384,6 +384,35 @@ export const PROJECTS = [
     images: [img('origen', 1, 'Dictamen de origen de una mercancía con el salto arancelario y el valor de contenido regional', 'Origin analysis of a product with the tariff shift and regional value content')],
   },
   {
+    id: 'costeo',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/costeo/`, kind: 'demo' },
+    code: `${GH}/costeo`,
+    stack: ['React', 'TypeScript', 'Vitest'],
+    title: { es: 'Costeo', en: 'Costeo' },
+    summary: {
+      es: 'Compara cotizaciones de importación con distintos Incoterms 2020: qué ya viene en el precio, qué pagas tú, el valor en aduana, los impuestos en México y el costo por pieza puesta en tu bodega.',
+      en: 'Compares import quotes under different Incoterms 2020: what is already in the price, what you pay, the customs value, Mexican import taxes and the landed cost per unit.',
+    },
+    features: {
+      es: [
+        'Matriz de los diez tramos del viaje: quién paga cada uno en cada cotización',
+        'Valor en aduana con los artículos 56, 65 y 66 de la Ley Aduanera',
+        'Pedimento estimado con IGI, DTA, IVA y prevalidación, y el IVA que recuperas',
+        'Avisos de uso: reglas marítimas con contenedor o avión, EXW y facturas sin desglose',
+      ],
+      en: [
+        'Matrix of the ten legs of the journey: who pays each one in every quote',
+        'Customs value under articles 56, 65 and 66 of the Mexican Customs Law',
+        'Estimated customs declaration with duty, fees, VAT and how much VAT you recover',
+        'Usage warnings: sea-only rules with containers or air, EXW and invoices without breakdown',
+      ],
+    },
+    images: [img('costeo', 1, 'Tres cotizaciones FOB, CIF y DDP comparadas por su costo puesto en bodega', 'FOB, CIF and DDP quotes compared by their landed cost')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
