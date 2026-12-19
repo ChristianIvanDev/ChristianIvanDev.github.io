@@ -529,6 +529,35 @@ export const PROJECTS = [
     images: [img('esquema', 1, 'Diagrama de una tienda con cinco tablas y relaciones, junto al SQL para PostgreSQL', 'Diagram of a shop with five tables and relationships, next to the PostgreSQL SQL')],
   },
   {
+    id: 'porte',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/porte/`, kind: 'demo' },
+    code: `${GH}/porte`,
+    stack: ['React', 'TypeScript', 'Python', 'Vitest'],
+    title: { es: 'Porte', en: 'Porte' },
+    summary: {
+      es: 'Revisa CFDI con complemento Carta Porte 3.1 contra el esquema, los catálogos y la matriz de errores del SAT, y dice qué falla, en qué nodo y con qué código de regla, antes de que lo rechace el PAC.',
+      en: 'Checks CFDI invoices with the Carta Porte 3.1 complement against the SAT schema, catalogs and error matrix, and reports what fails, in which node and under which rule code, before the certification provider rejects it.',
+    },
+    features: {
+      es: [
+        'Reglas CP101 a CP204 de la matriz del SAT: distancias, pesos, remolques, material peligroso, COFEPRIS y pedimentos',
+        'Esquema XSD completo: nodos, orden, atributos obligatorios, patrones, decimales y catálogos oficiales',
+        'Un ZIP con cientos de XML a la vez, con los errores que más se repiten y reporte en CSV',
+        'Catálogos del SAT convertidos con un script en Python; todo se revisa en el navegador',
+      ],
+      en: [
+        'Rules CP101 to CP204 from the SAT error matrix: distances, weights, trailers, hazardous goods, health permits and customs entries',
+        'Full XSD schema: nodes, order, required attributes, patterns, decimals and official catalogs',
+        'A ZIP with hundreds of XML files at once, with the most repeated errors and a CSV report',
+        'SAT catalogs converted by a Python script; everything is checked in the browser',
+      ],
+    },
+    images: [img('porte', 1, 'Tres cartas porte revisadas: dos sin errores y un flete con diez errores, su recorrido y los primeros hallazgos con su código CP', 'Three Carta Porte files checked: two clean and one freight invoice with ten errors, its route and the first findings with their CP codes')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
