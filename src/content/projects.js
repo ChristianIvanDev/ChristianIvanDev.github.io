@@ -500,6 +500,35 @@ export const PROJECTS = [
     images: [img('activo', 1, 'Ejercicio 2026: deducción actualizada, depreciación contable e ISR diferido, con el factor de cada activo', 'Fiscal year 2026: adjusted deduction, book depreciation and deferred tax, with each asset factor')],
   },
   {
+    id: 'esquema',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/esquema/`, kind: 'demo' },
+    code: `${GH}/esquema`,
+    stack: ['React', 'TypeScript', 'SVG', 'Vitest'],
+    title: { es: 'Esquema', en: 'Esquema' },
+    summary: {
+      es: 'Diseñador visual de tablas y relaciones que escribe el SQL para PostgreSQL, MySQL y SQLite, y lee SQL o respaldos de pg_dump y mysqldump para dibujar el diagrama.',
+      en: 'Visual table and relationship designer that writes SQL for PostgreSQL, MySQL and SQLite, and reads SQL or pg_dump and mysqldump backups to draw the diagram.',
+    },
+    features: {
+      es: [
+        'Lienzo con tablas que se arrastran y relaciones en notación de pata de gallo',
+        'SQL por motor: autoincremental, comillas, orden de creación y ciclos con ALTER TABLE',
+        'Revisión antes de correrlo: llaves, tipos, nulos y límites de cada motor',
+        'Lector de SQL propio, sin librerías, probado con ida y vuelta en los tres motores',
+      ],
+      en: [
+        'Canvas with draggable tables and crow’s foot relationships',
+        'SQL per engine: auto-increment, quoting, creation order and cycles via ALTER TABLE',
+        'Checks before you run it: keys, types, nulls and each engine’s limits',
+        'Hand-written SQL parser, no libraries, round-trip tested on all three engines',
+      ],
+    },
+    images: [img('esquema', 1, 'Diagrama de una tienda con cinco tablas y relaciones, junto al SQL para PostgreSQL', 'Diagram of a shop with five tables and relationships, next to the PostgreSQL SQL')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

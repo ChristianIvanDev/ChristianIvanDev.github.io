@@ -38,7 +38,7 @@ export const CATEGORIES = [
       es: 'Analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
       en: 'Analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
-    projects: ['lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+    projects: ['esquema', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
   {
     id: 'productividad',
