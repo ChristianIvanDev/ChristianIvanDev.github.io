@@ -8,19 +8,19 @@ export const CATEGORIES = [
     id: 'aduanas',
     title: { es: 'Aduanas y comercio exterior', en: 'Customs and foreign trade' },
     lead: {
-      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y un simulador de pedimentos con las reglas reales.',
-      en: 'Professional work for customs brokers and port services, plus a customs declaration simulator built on the real rules.',
+      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y herramientas con los datos oficiales: la Tarifa, el acomodo de contenedores y un simulador de pedimentos.',
+      en: 'Professional work for customs brokers and port services, plus tools built on official data: the customs tariff, container loading and a customs declaration simulator.',
     },
-    projects: ['plataforma-aduanera', 'arancel'],
+    projects: ['plataforma-aduanera', 'fraccion', 'glosa', 'origen', 'estiba', 'arancel'],
   },
   {
     id: 'finanzas',
     title: { es: 'Finanzas, nómina y negocio', en: 'Finance, payroll and business' },
     lead: {
-      es: 'Nómina, plazos legales e inventario para negocios en México, cada resultado con su fundamento.',
-      en: 'Payroll, legal deadlines and inventory for businesses in Mexico, every result backed by the law it comes from.',
+      es: 'Facturas, créditos, nómina, plazos legales e inventario para México, cada resultado con su fundamento.',
+      en: 'Invoices, loans, payroll, legal deadlines and inventory for Mexico, every result backed by the rule it comes from.',
     },
-    projects: ['quincena', 'habil', 'anaquel'],
+    projects: ['folio', 'tasa', 'anual', 'quincena', 'habil', 'anaquel'],
   },
   {
     id: 'educacion',
