@@ -297,6 +297,35 @@ export const PROJECTS = [
     images: [img('estiba', 1, 'Contenedor en 3D con tarimas acomodadas y el porcentaje de volumen y peso usado', 'A 3D container with packed pallets and the share of volume and payload used')],
   },
   {
+    id: 'anual',
+    group: 'web',
+    featured: false,
+    release: '2026-12-18',
+    link: { href: `${PAGES}/anual/`, kind: 'demo' },
+    code: `${GH}/anual`,
+    stack: ['React', 'TypeScript', 'Vitest'],
+    title: { es: 'Anual', en: 'Anual' },
+    summary: {
+      es: 'Simula la declaración anual 2026 de personas físicas en México: ISR con la tarifa del artículo 152, deducciones personales con sus topes y saldo a favor o a cargo.',
+      en: 'Simulates the 2026 Mexican individual annual tax return: income tax with the article 152 table, personal deductions with their caps, and the refund or balance due.',
+    },
+    features: {
+      es: [
+        'Varios patrones con ingresos gravados, exentos e ISR retenido',
+        'Tope global en vivo: 5 UMA o 15 % de los ingresos, con lo que queda fuera explicado',
+        'Colegiaturas por alumno y nivel, donativos, retiro y funerales con sus límites propios',
+        'Revisa si estás obligado a declarar según el artículo 98 de la Ley del ISR',
+      ],
+      en: [
+        'Several employers with taxable and exempt income and tax withheld',
+        'Live overall cap: 5 UMA or 15% of income, explaining what is left out',
+        'Tuition per student and level, donations, retirement and funeral costs with their own limits',
+        'Checks whether you must file under article 98 of the Income Tax Law',
+      ],
+    },
+    images: [img('anual', 1, 'Simulación con dos patrones y saldo a favor, con la base, el ISR del año y lo retenido', 'Simulation with two employers and a refund, showing the tax base, the year’s tax and the amount withheld')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
