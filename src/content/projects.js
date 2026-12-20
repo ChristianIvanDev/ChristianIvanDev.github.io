@@ -616,6 +616,35 @@ export const PROJECTS = [
     images: [img('migra', 1, 'Pasos de una migración con su nivel de riesgo junto al SQL para PostgreSQL', 'Migration steps with their risk level next to the PostgreSQL SQL')],
   },
   {
+    id: 'finiquito',
+    group: 'web',
+    featured: false,
+    release: '2026-12-19',
+    link: { href: `${PAGES}/finiquito/`, kind: 'demo' },
+    code: `${GH}/finiquito`,
+    stack: ['React', 'TypeScript', 'Vitest'],
+    title: { es: 'Finiquito', en: 'Finiquito' },
+    summary: {
+      es: 'Compara lo que te ofrece la empresa al salir con lo que marca la Ley Federal del Trabajo y con lo que podrías reclamar si demandas, concepto por concepto, con el ISR y la fecha límite para reclamar.',
+      en: 'Compares what your employer offers when you leave with what Mexican labor law requires and with what you could claim in a lawsuit, item by item, with income tax and the deadline to file a claim.',
+    },
+    features: {
+      es: [
+        'Separa lo ya ganado, que no se puede renunciar, de lo que se negocia por la separación',
+        'Oferta en una cantidad o por concepto, con lo que falta y qué parte de la indemnización cubre',
+        'Salarios vencidos e intereses del art. 48 según cuánto tarde el juicio',
+        'Plazo de dos meses del art. 518 con los días de descanso obligatorio, y lista para revisar el convenio',
+      ],
+      en: [
+        'Separates earned pay, which can’t be waived, from what is negotiated for the separation',
+        'Offer as a lump sum or item by item, showing the shortfall and how much of the severance it covers',
+        'Back pay and interest under article 48 depending on how long the lawsuit takes',
+        'Two-month filing deadline under article 518 with official rest days, plus a checklist for the settlement',
+      ],
+    },
+    images: [img('finiquito', 1, 'Comparación de lo que marca la ley, la oferta y una demanda, con barras y cifras', 'Comparison of what the law requires, the offer and a lawsuit, with bars and figures')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

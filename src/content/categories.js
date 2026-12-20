@@ -20,7 +20,7 @@ export const CATEGORIES = [
       es: 'Facturas, créditos, nómina, plazos legales e inventario para México, cada resultado con su fundamento.',
       en: 'Invoices, loans, payroll, legal deadlines and inventory for Mexico, every result backed by the rule it comes from.',
     },
-    projects: ['folio', 'concilia', 'activo', 'tasa', 'anual', 'quincena', 'habil', 'anaquel'],
+    projects: ['folio', 'concilia', 'activo', 'tasa', 'anual', 'quincena', 'finiquito', 'habil', 'anaquel'],
   },
   {
     id: 'educacion',
