@@ -94,4 +94,4 @@ export const CERTIFICATIONS = [
   'Remote Work Foundations',
 ];
 
-export const STACK = ['Python', 'FastAPI', 'Django', 'JavaScript', 'Tailwind', 'Blender', 'Luau', 'Lua', 'Roblox Studio'];
+export const STACK = ['Python', 'FastAPI', 'Django', 'PostgreSQL', 'TypeScript', 'JavaScript', 'React', 'Tailwind', 'Go', 'Docker', 'Blender', 'Luau', 'Lua', 'Roblox Studio'];

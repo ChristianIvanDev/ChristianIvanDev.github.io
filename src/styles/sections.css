@@ -221,6 +221,14 @@
 }
 .guarantee::before { content: "✓ "; color: #1f8a52; font-weight: 800; }
 
+/* «Lo mejor»: problema, decisión y comprobación */
+.case { margin: 4px 0 6px; display: grid; gap: 12px; }
+.case dt { font-weight: 800; font-size: 15px; }
+.case dd { margin: 2px 0 0; color: var(--c-text-soft); }
+
+.category__more { margin-top: var(--space-4); }
+.category__more[hidden] { display: none; }
+
 /* Proyectos por tema, con filtro por tecnología */
 .filters {
   display: flex;

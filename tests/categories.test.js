@@ -1,7 +1,8 @@
 import { describe, test, expect } from 'vitest';
 import { PROJECTS } from '../src/content/projects.js';
 import { CATEGORIES, TECH_FILTERS, techIds } from '../src/content/categories.js';
-import { projectsByCategory } from '../src/render/shared.js';
+import { BEST, BEST_IDS } from '../src/content/best.js';
+import { firstOnes, projectsByCategory } from '../src/render/shared.js';
 import { renderDeveloper } from '../src/render/developer.js';
 import es from '../src/content/es.js';
 import en from '../src/content/en.js';
@@ -42,8 +43,54 @@ describe('proyectos por tema', () => {
     expect(el.querySelector('[role="status"]').textContent).toBe(en['projects.filter.count'].replace('{n}', String(visibles.length)));
 
     el.querySelector('[data-filter="todas"]').click();
-    expect(el.querySelectorAll('[data-project][hidden]')).toHaveLength(0);
+    expect(el.querySelectorAll('[data-project]:not([data-extra])[hidden]')).toHaveLength(0);
+    expect(el.querySelectorAll('[data-extra]:not([hidden])')).toHaveLength(0);
     expect(TECH_FILTERS.length + 1).toBe(el.querySelectorAll('.filter').length);
+  });
+
+  test('cada tema enseña dos que no están en «Lo mejor», y el botón abre y cierra los demás', () => {
+    const el = projectsByCategory('es');
+    const cat = el.querySelector('[data-category="programadores"]');
+    const ver = () => [...cat.querySelectorAll('[data-project]:not([hidden])')].map((n) => n.dataset.project);
+    const todos = [...cat.querySelectorAll('[data-project]')].length;
+    expect(ver()).toHaveLength(2);
+    for (const id of ver()) expect(BEST_IDS).not.toContain(id);
+    const boton = cat.querySelector('[data-more]');
+    expect(boton.textContent).toBe(`Ver ${todos - 2} más`);
+    expect(boton.getAttribute('aria-expanded')).toBe('false');
+    boton.click();
+    expect(ver()).toHaveLength(todos);
+    expect(boton.getAttribute('aria-expanded')).toBe('true');
+
+    // Con un filtro no hay nada escondido, y al quitarlo el tema sigue abierto
+    el.querySelector('[data-filter="sql"]').click();
+    expect(boton.hidden).toBe(true);
+    expect(ver()).toContain('rastro');
+    el.querySelector('[data-filter="todas"]').click();
+    expect(ver()).toHaveLength(todos);
+    boton.click();
+    expect(ver()).toHaveLength(2);
+  });
+
+  test('un tema con tres proyectos o menos no esconde nada', () => {
+    expect(firstOnes([{ id: 'a' }, { id: 'b' }, { id: 'c' }])).toHaveLength(3);
+    // Si casi todos son de «Lo mejor», se enseñan los primeros
+    expect(firstOnes(['turno', 'folio', 'glosa', 'a'].map((id) => ({ id }))).map((p) => p.id)).toEqual(['turno', 'folio']);
+  });
+
+  test('«Lo mejor» trae seis proyectos completos en los dos idiomas', () => {
+    expect(BEST).toHaveLength(6);
+    for (const lang of ['es', 'en']) {
+      const el = renderDeveloper(lang);
+      const cards = [...el.querySelectorAll('[data-best]')];
+      expect(cards.map((c) => c.dataset.best)).toEqual(BEST_IDS);
+      for (const c of cards) {
+        expect(c.querySelectorAll('dt')).toHaveLength(3);
+        for (const n of c.querySelectorAll('dt, dd, h3')) expect(n.textContent.trim()).not.toMatch(/^$|^best\./);
+      }
+      expect(el.querySelector('.hero a[href="#best-developer"]')).not.toBeNull();
+      expect(el.querySelector('#best-developer')).not.toBeNull();
+    }
   });
 
   test('los textos del filtro existen en los dos idiomas', () => {

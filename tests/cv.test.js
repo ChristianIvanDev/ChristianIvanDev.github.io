@@ -13,6 +13,7 @@ describe('CV', () => {
     expect(el.textContent).toContain('christianespinozagaytan@gmail.com');
     expect(el.textContent).toContain('+52 753 150 1861');
     expect(el.textContent).toContain('linkedin.com/in/christianieg');
+    expect(el.textContent).toContain('christianivandev.github.io');
   });
 
   test('tiene las secciones del CV', () => {
@@ -25,6 +26,7 @@ describe('CV', () => {
     const n = el.querySelectorAll('.cv-projects li').length;
     expect(n).toBeGreaterThan(0);
     expect(n).toBeLessThanOrEqual(6);
+    expect(el.querySelector('.cv-projects').textContent).toContain('Turno');
   });
 
   test('existe en inglés', () => {

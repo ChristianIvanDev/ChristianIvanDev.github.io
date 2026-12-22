@@ -2,10 +2,10 @@ import { h } from './render/dom.js';
 import { t, pick } from './i18n.js';
 import { TEACHING, DEV_JOBS, EDUCATION, CERTIFICATIONS, STACK } from './content/experience.js';
 import { PROJECTS } from './content/projects.js';
+import { BEST_IDS } from './content/best.js';
 import { CONTACT } from './render/contact.js';
 import { asset } from './paths.js';
 
-const CV_PROJECTS = ['caza-de-monstruos', 'build-a-pipe', 'haunted-obby', 'culto-del-juicio', 'agenda-docente', 'plataforma-aduanera'];
 
 export function cvHref(lang) {
   return asset(`cv/CV-Christian-Espinoza-${lang.toUpperCase()}.pdf`);
@@ -32,7 +32,7 @@ function jobs(list, lang) {
 }
 
 export function renderCV(lang) {
-  const projects = CV_PROJECTS.map((id) => PROJECTS.find((p) => p.id === id));
+  const projects = BEST_IDS.map((id) => PROJECTS.find((p) => p.id === id));
   return h('article', { class: 'cv' },
     h('header', { class: 'cv-head' },
       h('img', { src: asset('assets/photo/christian.webp'), alt: t(lang, 'hero.photo.alt'), width: 900, height: 1125 }),
@@ -44,6 +44,7 @@ export function renderCV(lang) {
           h('li', {}, CONTACT.email),
           h('li', {}, `WhatsApp ${CONTACT.phoneDisplay}`),
           h('li', {}, 'linkedin.com/in/christianieg'),
+          h('li', {}, 'christianivandev.github.io'),
         ),
       ),
     ),

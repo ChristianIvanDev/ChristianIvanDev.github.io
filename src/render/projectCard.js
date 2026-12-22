@@ -14,7 +14,7 @@ async def consultar(folio: str, db=Depends(get_db)):
         raise HTTPException(404)
     return PedimentoOut.from_orm(pedimento)`;
 
-function media(project, lang, { eager }) {
+export function media(project, lang, { eager }) {
   const [first] = project.images;
   if (!first) {
     return h('figure', { class: 'project__media project__media--code' },
@@ -28,6 +28,38 @@ function media(project, lang, { eager }) {
       loading: eager ? null : 'lazy',
       decoding: 'async',
     }),
+  );
+}
+
+function projectLinks(project, lang) {
+  if (!project.link) return null;
+  return h('div', { class: 'project__links' },
+    externalLink(project.link.href, t(lang, LINK_LABEL[project.link.kind]), t(lang, 'project.link.newtab'), {
+      class: `btn btn--light project__link project__link--${project.link.kind}`,
+    }),
+    project.code
+      ? externalLink(project.code, t(lang, 'project.view.code'), t(lang, 'project.link.newtab'), {
+          class: 'btn btn--light project__link project__link--code',
+        })
+      : null,
+  );
+}
+
+const stackList = (project, lang) =>
+  h('ul', { class: 'project__stack', 'aria-label': t(lang, 'project.stack') }, project.stack.map((s) => h('li', {}, s)));
+
+/** Tarjeta de «Lo mejor»: cuenta el problema, la decisión y la comprobación en vez de la lista de funciones. */
+export function renderBestCard(best, project, lang) {
+  const parts = [['problem', best.problem], ['decision', best.decision], [best.proof ?? 'result', best.result]];
+  return h('article', { class: 'card card--flush project span-3', 'data-best': project.id, 'data-tilt': '' },
+    media(project, lang, { eager: false }),
+    h('div', { class: 'project__body' },
+      h('h3', { class: 'project__title' }, pick(project.title, lang)),
+      h('dl', { class: 'case' }, parts.map(([key, text]) =>
+        h('div', {}, h('dt', {}, t(lang, `best.${key}`)), h('dd', {}, pick(text, lang))))),
+      stackList(project, lang),
+      projectLinks(project, lang),
+    ),
   );
 }
 
@@ -51,19 +83,8 @@ export function renderProjectCard(project, lang, { detailed = false, className =
           h('ul', { class: 'project__features' }, pick(project.features, lang).map((f) => h('li', {}, f))),
         ]
       : null,
-    h('ul', { class: 'project__stack', 'aria-label': t(lang, 'project.stack') }, project.stack.map((s) => h('li', {}, s))),
-    project.link && released
-      ? h('div', { class: 'project__links' },
-          externalLink(project.link.href, t(lang, LINK_LABEL[project.link.kind]), t(lang, 'project.link.newtab'), {
-            class: `btn btn--light project__link project__link--${project.link.kind}`,
-          }),
-          project.code
-            ? externalLink(project.code, t(lang, 'project.view.code'), t(lang, 'project.link.newtab'), {
-                class: 'btn btn--light project__link project__link--code',
-              })
-            : null,
-        )
-      : null,
+    stackList(project, lang),
+    released ? projectLinks(project, lang) : null,
   );
 
   return h('article', {

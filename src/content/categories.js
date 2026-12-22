@@ -35,8 +35,8 @@ export const CATEGORIES = [
     id: 'programadores',
     title: { es: 'Herramientas para programadores', en: 'Developer tools' },
     lead: {
-      es: 'Diseñar y migrar esquemas SQL, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
-      en: 'Design and migrate SQL schemas, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
+      es: 'Diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
+      en: 'Design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
     projects: ['rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
@@ -44,8 +44,8 @@ export const CATEGORIES = [
     id: 'productividad',
     title: { es: 'Productividad, privacidad y datos públicos', en: 'Productivity, privacy and public data' },
     lead: {
-      es: 'Utilidades del día a día que no suben tus archivos a ningún servidor, y datos de INEGI fáciles de leer.',
-      en: 'Everyday tools that never upload your files to a server, and Mexican census data made easy to read.',
+      es: 'Utilidades del día a día que no suben tus archivos a ningún servidor, y datos de INEGI fáciles de leer: el censo y el comercio exterior.',
+      en: 'Everyday tools that never upload your files to a server, and Mexican census and foreign trade data made easy to read.',
     },
     projects: ['balanza', 'sinnube', 'franja', 'retrato'],
   },

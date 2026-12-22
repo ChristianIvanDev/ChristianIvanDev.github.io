@@ -2,7 +2,8 @@ import { h } from './dom.js';
 import { asset } from '../paths.js';
 import { t, pick } from '../i18n.js';
 import { PROJECTS } from '../content/projects.js';
-import { renderProjectCard } from './projectCard.js';
+import { BEST, BEST_IDS } from '../content/best.js';
+import { renderBestCard, renderProjectCard } from './projectCard.js';
 import { CATEGORIES, TECH_FILTERS, techIds } from '../content/categories.js';
 
 export function sectionHead(lang, { id, titleKey, leadKey }) {
@@ -56,15 +57,47 @@ export function projectsGrid(lang, { detailed }) {
   );
 }
 
+/** Los seis proyectos que abren la vista de desarrollador. */
+export function bestProjects(lang) {
+  return h('div', { class: 'bento projects' }, BEST.map((b) => renderBestCard(b, PROJECTS.find((p) => p.id === b.id), lang)));
+}
+
+/** Cuántas tarjetas enseña cada tema antes de abrirlo. */
+const VISIBLE = 2;
+
+/**
+ * Las que se ven de entrada: las primeras que no están ya en «Lo mejor».
+ * Si quedaría una sola escondida, se enseñan todas.
+ */
+export function firstOnes(items) {
+  if (items.length <= VISIBLE + 1) return items;
+  const fresh = items.filter((p) => !BEST_IDS.includes(p.id));
+  return (fresh.length >= VISIBLE ? fresh : items).slice(0, VISIBLE);
+}
+
 /**
  * Vista de desarrollador: los proyectos agrupados por tema, con un filtro por tecnología arriba.
- * El filtro oculta las tarjetas que no usan esa tecnología y las categorías que se quedan vacías.
+ * Cada tema enseña dos y un botón abre los demás. El filtro enseña todas las que usan esa tecnología
+ * y oculta las categorías que se quedan vacías.
  */
 export function projectsByCategory(lang) {
   const byId = new Map(PROJECTS.map((p) => [p.id, p]));
   const sections = CATEGORIES
     .map((c) => ({ ...c, items: c.projects.map((id) => byId.get(id)).filter(Boolean) }))
     .filter((c) => c.items.length);
+
+  const opened = new Set();
+  let current = 'todas';
+  const moreButton = (c) => {
+    const extra = c.items.length - firstOnes(c.items).length;
+    if (!extra) return null;
+    return h('button', { type: 'button', class: 'btn btn--light category__more', 'data-more': c.id, 'aria-describedby': `cat-${c.id}`, onClick: (e) => {
+      if (!opened.delete(c.id)) opened.add(c.id);
+      choose(current);
+      // Al cerrar, el botón sube con la página: se lleva la vista para no dejar a nadie perdido
+      if (!opened.has(c.id)) e.currentTarget.scrollIntoView?.({ block: 'center' });
+    } });
+  };
 
   const groups = sections.map((c) => h('section', { class: 'category', 'data-category': c.id, 'aria-labelledby': `cat-${c.id}` },
     h('div', { class: 'category__head' },
@@ -75,26 +108,38 @@ export function projectsByCategory(lang) {
     h('div', { class: 'bento projects' }, c.items.map((p) => {
       const card = renderProjectCard(p, lang, { detailed: true, className: 'span-3' });
       card.dataset.tech = techIds(p).join(' ');
+      if (!firstOnes(c.items).includes(p)) card.dataset.extra = '';
       return card;
     })),
+    moreButton(c),
   ));
 
   const status = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const buttons = [];
-  const choose = (id) => {
+  const choose = (id, announce = true) => {
+    current = id;
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === id));
     let shown = 0;
     for (const g of groups) {
       let inGroup = 0;
       for (const card of g.querySelectorAll('[data-project]')) {
-        const ok = id === 'todas' || card.dataset.tech.split(' ').includes(id);
+        const ok = id === 'todas'
+          ? !('extra' in card.dataset) || opened.has(g.dataset.category)
+          : card.dataset.tech.split(' ').includes(id);
         card.hidden = !ok;
         if (ok) inGroup += 1;
       }
       g.hidden = inGroup === 0;
+      const more = g.querySelector('[data-more]');
+      if (more) {
+        const open = opened.has(g.dataset.category);
+        more.hidden = id !== 'todas';
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? t(lang, 'projects.less') : t(lang, 'projects.more').replace('{n}', String(g.querySelectorAll('[data-extra]').length));
+      }
       shown += inGroup;
     }
-    status.textContent = t(lang, 'projects.filter.count').replace('{n}', String(shown));
+    if (announce) status.textContent = t(lang, 'projects.filter.count').replace('{n}', String(shown));
   };
   const button = (id, label) => {
     const b = h('button', { type: 'button', class: 'filter', 'data-filter': id, 'aria-pressed': String(id === 'todas'), onClick: () => choose(id) }, label);
@@ -102,7 +147,7 @@ export function projectsByCategory(lang) {
     return b;
   };
 
-  return h('div', { class: 'categories' },
+  const root = h('div', { class: 'categories' },
     h('div', { class: 'filters', role: 'group', 'aria-label': t(lang, 'projects.filter.label') },
       h('span', { class: 'filters__label' }, t(lang, 'projects.filter.label')),
       button('todas', t(lang, 'projects.filter.all')),
@@ -111,4 +156,6 @@ export function projectsByCategory(lang) {
     status,
     groups,
   );
+  choose('todas', false);
+  return root;
 }
