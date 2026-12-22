@@ -645,6 +645,35 @@ export const PROJECTS = [
     images: [img('finiquito', 1, 'Comparación de lo que marca la ley, la oferta y una demanda, con barras y cifras', 'Comparison of what the law requires, the offer and a lawsuit, with bars and figures')],
   },
   {
+    id: 'turno',
+    group: 'web',
+    featured: false,
+    release: '2026-12-21',
+    link: { href: `${PAGES}/turno/`, kind: 'demo' },
+    code: `${GH}/turno`,
+    stack: ['FastAPI', 'Python', 'PostgreSQL', 'Docker'],
+    title: { es: 'Turno', en: 'Turno' },
+    summary: {
+      es: 'API de reservaciones que nunca aparta dos veces el mismo horario, aunque cincuenta personas lo pidan a la vez. La demostración corre las mismas reglas en un PostgreSQL dentro del navegador.',
+      en: 'Booking API that never gives the same slot to two people, even when fifty ask for it at once. The demo runs the same rules on a PostgreSQL inside the browser.',
+    },
+    features: {
+      es: [
+        'Restricción de exclusión sobre rangos de tiempo: la base rechaza los empalmes, venga de donde venga la petición',
+        '39 pruebas contra un PostgreSQL real, con hilos que apartan, mueven y cancelan al mismo tiempo',
+        'Reintentos seguros con Idempotency-Key, zonas horarias y margen entre citas',
+        'Docker, migraciones en SQL, límite de peticiones y CI que levanta la API completa',
+      ],
+      en: [
+        'Exclusion constraint over time ranges: the database rejects overlaps no matter where the request comes from',
+        '39 tests against a real PostgreSQL, with threads booking, moving and canceling at the same time',
+        'Safe retries with Idempotency-Key, time zones and buffer time between bookings',
+        'Docker, SQL migrations, rate limiting and a CI that starts the whole API',
+      ],
+    },
+    images: [img('turno', 1, 'Formulario para apartar una hora junto a la agenda del día de un consultorio', 'Booking form next to the daily schedule of a clinic')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
