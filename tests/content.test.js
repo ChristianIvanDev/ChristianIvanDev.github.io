@@ -60,7 +60,7 @@ describe('proyectos', () => {
     'culto-del-juicio', 'armero-blender', 'agenda-docente', 'plataforma-aduanera',
   ];
 
-  const web = ['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'rastro', 'buzon', 'dique', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba'];
+  const web = ['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'rastro', 'buzon', 'dique', 'llave', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba'];
 
   test('están los 44 proyectos en orden, con las apps web primero', () => {
     expect(PROJECTS.map((p) => p.id)).toEqual([...web, ...ids]);

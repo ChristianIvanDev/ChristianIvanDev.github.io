@@ -35,10 +35,10 @@ export const CATEGORIES = [
     id: 'programadores',
     title: { es: 'Herramientas para programadores', en: 'Developer tools' },
     lead: {
-      es: 'Proteger una API del exceso de tráfico, diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
-      en: 'Protect an API from excess traffic, design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
+      es: 'Proteger una API del exceso de tráfico, unir el inicio de sesión de varias aplicaciones, diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
+      en: 'Protect an API from excess traffic, share one sign-in across applications, design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
-    projects: ['dique', 'rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+    projects: ['dique', 'llave', 'rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
   {
     id: 'productividad',

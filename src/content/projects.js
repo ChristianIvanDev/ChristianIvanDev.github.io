@@ -819,6 +819,35 @@ export const PROJECTS = [
     images: [img('dique', 1, 'La presa llena: con 40 peticiones por segundo y un límite de 10, pasan 10 y las demás rebotan', 'The full reservoir: at 40 requests per second with a limit of 10, 10 get through and the rest bounce off')],
   },
   {
+    id: 'llave',
+    group: 'web',
+    featured: false,
+    release: '2026-12-22',
+    link: { href: `${PAGES}/llave/`, kind: 'demo' },
+    code: `${GH}/llave`,
+    stack: ['Python', 'FastAPI', 'OAuth 2.1', 'Redis'],
+    title: { es: 'Llave', en: 'Llave' },
+    summary: {
+      es: 'Una sola cuenta para entrar a varias aplicaciones. En la demostración lanzas seis ataques contra el código real y quitas cada defensa para ver qué evitaba. Es un proyecto de estudio.',
+      en: 'A single account for signing in to several applications. In the demo you launch six attacks against the real code and remove each defense to see what it prevented. It is a study project.',
+    },
+    features: {
+      es: [
+        'OAuth 2.1 y OpenID Connect con PKCE obligatorio: las aplicaciones nunca ven la contraseña',
+        'Passkeys, segundo factor, permisos por aplicación y sesiones que se cierran a distancia',
+        'Cada ficha de renovación sirve una vez: si aparece una copia, se anulan las dos',
+        '242 pruebas, parte de ellas con Redis real; quité 36 defensas, una por una, y las pruebas detectan las 36',
+      ],
+      en: [
+        'OAuth 2.1 and OpenID Connect with mandatory PKCE: applications never see the password',
+        'Passkeys, second factor, per-application permissions and sessions you can close remotely',
+        'Each refresh token works once: if a copy shows up, both are revoked',
+        '242 tests, some against a real Redis; I removed 36 defenses one at a time and the tests catch all 36',
+      ],
+    },
+    images: [img('llave', 1, 'Laboratorio de ataques: un perno de la cerradura detiene a quien copió el acceso de Ana', 'Attack lab: one pin of the lock stops whoever copied Ana’s access')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
