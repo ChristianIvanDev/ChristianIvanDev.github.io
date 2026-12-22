@@ -291,10 +291,8 @@
   .filter:not([aria-pressed="true"]):hover { background: var(--c-card-hover); }
 }
 
-.category + .category { margin-top: var(--space-6); }
 .category[hidden], .projects > [hidden] { display: none; }
 @media (max-width: 640px) {
-  .category + .category { margin-top: 36px; }
   /* Los filtros van en una sola fila que se desliza */
   .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; }
   .filters > * { flex: none; }

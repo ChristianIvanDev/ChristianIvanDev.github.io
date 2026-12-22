@@ -3,6 +3,7 @@ import { enableTilt } from './tilt.js';
 import { initReveal, animateCounter, fadeView } from './motion.js';
 import { initJourney } from './journey.js';
 import { initSticky } from './sticky.js';
+import { initPosters } from './posters.js';
 
 function defaultIdle(fn) {
   if ('requestIdleCallback' in window) window.requestIdleCallback(fn, { timeout: 1200 });
@@ -19,6 +20,7 @@ export function createEffects({ use3D = canUse3D(window), idle = defaultIdle, lo
   let generation = 0;
   let cleanupReveal = () => {};
   let cleanupSticky = () => {};
+  let cleanupPosters = () => {};
   let journey = null;
 
   function remountSticky(root, state) {
@@ -58,11 +60,13 @@ export function createEffects({ use3D = canUse3D(window), idle = defaultIdle, lo
       scenes.forEach((s) => s.dispose());
       scenes = [];
       cleanupReveal();
+      cleanupPosters();
       journey?.dispose();
       // Antes de observar las apariciones: cambia la altura de la página
       journey = initJourney(root, { use3D });
       cleanupReveal = initReveal(root);
       root.querySelectorAll('[data-count-to]').forEach((el) => animateCounter(el));
+      cleanupPosters = initPosters(root);
       enableTilt(root);
       mountVisible(root);
       remountSticky(root, state);

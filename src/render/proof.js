@@ -41,7 +41,7 @@ export function renderVideos(lang) {
     h('video', {
       class: 'short__video',
       src: asset(`assets/videos/${v.id}.mp4`),
-      poster: asset(`assets/videos/${v.id}.jpg`),
+      'data-poster': asset(`assets/videos/${v.id}.jpg`),
       controls: true,
       preload: 'none',
       playsinline: true,

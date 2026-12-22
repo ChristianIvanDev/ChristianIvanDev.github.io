@@ -6,6 +6,36 @@
 
 .section { margin-top: 56px; }
 
+/*
+ * El navegador acomoda cada sección hasta que se acerca a la pantalla; así el primer texto sale antes.
+ * --alto es su altura aproximada mientras tanto. El recorrido 3D queda fuera: mide posiciones al desplazarse.
+ * El relleno, compensado con el margen, evita que se recorten las sombras de las tarjetas.
+ */
+.view > .section:not(.journey), .category {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--alto, 700px);
+  padding: 16px;
+  margin: 0 -16px -16px;
+}
+.view > .section:not(.journey) { margin-top: 40px; }
+.category { margin-top: -16px; --alto: 1200px; }
+.category + .category { margin-top: calc(var(--space-6) - 16px); }
+#best-developer { --alto: 2960px; }
+#projects-developer { --alto: 10400px; }
+#projects-teacher { --alto: 2470px; }
+@media (max-width: 640px) {
+  .view > .section:not(.journey) { --alto: 1300px; }
+  .category { --alto: 950px; }
+  .category + .category { margin-top: 20px; }
+  .view > #best-developer.section { --alto: 3330px; }
+  .view > #projects-developer.section { --alto: 7150px; }
+  .view > #projects-teacher.section { --alto: 4750px; }
+  .view > #videos.section { --alto: 2420px; }
+}
+@media print {
+  .view > .section:not(.journey), .category { content-visibility: visible; }
+}
+
 .section__head { margin-bottom: var(--space-4); max-width: 62ch; }
 
 .section__title {
