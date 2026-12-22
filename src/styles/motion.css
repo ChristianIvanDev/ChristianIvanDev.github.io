@@ -78,6 +78,7 @@
 .sticky-cta.is-visible { transform: none; }
 .sticky-cta__text { font-weight: 800; font-size: 18px; }
 .sticky-cta__btn { flex: none; min-height: 44px; padding: 10px 16px; }
+.sticky-cta__pair { display: flex; gap: 8px; }
 body.has-sticky { padding-bottom: 76px; }
 
 @media (min-width: 641px) {

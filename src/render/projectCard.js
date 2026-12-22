@@ -50,16 +50,35 @@ function projectLinks(project, lang) {
   );
 }
 
+/**
+ * Encabezado con icono, nombre y botón de detalles. En celular la tarjeta sale resumida y el botón abre
+ * lo demás (clase is-open); en pantallas grandes todo está a la vista y el CSS esconde el botón.
+ */
+function foldableHead(project, lang) {
+  const title = pick(project.title, lang);
+  const label = (open) => t(lang, open ? 'project.details.close' : 'project.details.open').replace('{n}', title);
+  return h('div', { class: 'project__head' },
+    projectIcon(project.id),
+    h('h3', { class: 'project__title' }, title),
+    h('button', { type: 'button', class: 'project__toggle', 'aria-expanded': 'false', 'aria-label': label(false), onClick: (e) => {
+      const button = e.currentTarget;
+      const open = button.closest('.project').classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', label(open));
+    } }),
+  );
+}
+
 const stackList = (project, lang) =>
   h('ul', { class: 'project__stack', 'aria-label': t(lang, 'project.stack') }, project.stack.map((s) => h('li', {}, s)));
 
 /** Tarjeta de «Lo mejor»: cuenta el problema, la decisión y la comprobación en vez de la lista de funciones. */
 export function renderBestCard(best, project, lang) {
   const parts = [['problem', best.problem], ['decision', best.decision], [best.proof ?? 'result', best.result]];
-  return h('article', { class: 'card card--flush project span-3', 'data-best': project.id, 'data-reveal': '', 'data-tilt': '' },
+  return h('article', { class: 'card card--flush project project--fold span-3', 'data-best': project.id, 'data-reveal': '', 'data-tilt': '' },
     media(project, lang, { eager: false }),
     h('div', { class: 'project__body' },
-      h('div', { class: 'project__head' }, projectIcon(project.id), h('h3', { class: 'project__title' }, pick(project.title, lang))),
+      foldableHead(project, lang),
       h('dl', { class: 'case' }, parts.map(([key, text]) =>
         h('div', {}, h('dt', {}, t(lang, `best.${key}`)), h('dd', {}, pick(text, lang))))),
       stackList(project, lang),
@@ -80,7 +99,9 @@ export function renderProjectCard(project, lang, { detailed = false, className =
 
   const body = h('div', { class: 'project__body' },
     badges,
-    h('div', { class: 'project__head' }, projectIcon(project.id), h('h3', { class: 'project__title' }, pick(project.title, lang))),
+    detailed
+      ? foldableHead(project, lang)
+      : h('div', { class: 'project__head' }, projectIcon(project.id), h('h3', { class: 'project__title' }, pick(project.title, lang))),
     h('p', { class: 'project__summary' }, pick(project.summary, lang)),
     detailed
       ? [
@@ -93,7 +114,7 @@ export function renderProjectCard(project, lang, { detailed = false, className =
   );
 
   return h('article', {
-    class: `card card--flush project ${project.featured ? 'project--featured' : ''} ${className}`.trim(),
+    class: `card card--flush project ${detailed ? 'project--fold' : ''} ${project.featured ? 'project--featured' : ''} ${className}`.trim(),
     'data-project': project.id,
     'data-reveal': detailed ? '' : null,
     'data-tilt': '',

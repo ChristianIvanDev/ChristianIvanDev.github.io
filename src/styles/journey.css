@@ -55,8 +55,11 @@ a.tool:active { transform: scale(0.98); }
 .route__fill { display: block; height: 100%; background: var(--c-pink); transform: scaleY(0); transform-origin: top; }
 
 @media (max-width: 860px) {
-  .journey.is-live .tramo { align-items: flex-end; padding-bottom: calc(7.5svh + 14px); }
-  .journey.is-live .tramo__card { width: 100%; gap: 8px; padding: 14px 16px; }
+  .journey.is-live .tramo { min-height: 85vh; min-height: 85svh; align-items: flex-end; }
+  .journey.is-live .tramo__card { width: 100%; margin-bottom: calc(14px - 7.5svh); gap: 8px; padding: 14px 16px; }
+  /* El primero y el último llenan la pantalla para que la escena quede fija al llegar */
+  .journey.is-live .tramo:is(:first-child, :last-child) { min-height: 100vh; min-height: 100svh; }
+  .journey.is-live .tramo:is(:first-child, :last-child) .tramo__card { margin-bottom: 14px; }
   .journey.is-live .tramo__text { font-size: 17px; line-height: 1.4; }
   .journey.is-live .tramo__title { font-size: 27px; }
   .route { display: none; }

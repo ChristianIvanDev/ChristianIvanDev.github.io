@@ -25,6 +25,7 @@ describe('stickyVisible', () => {
 
   test('también se esconde sobre la agenda', () => {
     expect(stickyVisible({ heroVisible: false, contactVisible: false, bookingVisible: true })).toBe(false);
+    expect(stickyVisible({ heroVisible: false, contactVisible: false, journeyVisible: true })).toBe(false);
   });
 });
 
@@ -62,8 +63,12 @@ describe('initSticky', () => {
     expect(document.querySelector('.sticky-cta')).toBeNull();
   });
 
-  test('en la vista Desarrollador no se monta', () => {
+  test('en la vista Desarrollador lleva correo y WhatsApp', () => {
     initSticky(app('developer'), 'es', { IO, matchMedia: mq(true) });
-    expect(document.querySelector('.sticky-cta')).toBeNull();
+    const links = [...document.querySelectorAll('.sticky-cta a')].map((a) => a.getAttribute('href'));
+    expect(links).toHaveLength(2);
+    expect(links[0]).toMatch(/^mailto:/);
+    expect(links[1]).toMatch(/^https:\/\/wa\.me\//);
+    expect(decodeURIComponent(links[1])).not.toContain('clases');
   });
 });

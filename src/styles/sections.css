@@ -159,6 +159,29 @@
 .note { border-style: dashed; box-shadow: none; background: transparent; }
 .note__title { font-size: 24px; margin-bottom: 6px; }
 
+/* Tarjetas resumidas en celular: icono, nombre y lo esencial; el botón abre lo demás */
+.project__toggle { display: none; }
+@media (max-width: 640px) {
+  .project--fold .project__toggle {
+    display: grid; place-items: center; flex: none;
+    width: 44px; height: 44px; margin-left: auto; padding: 0;
+    border: 0; border-radius: 12px; background: var(--c-shadow); color: var(--c-text); cursor: pointer;
+  }
+  .project__toggle::before { content: "+"; font: 800 26px/1 var(--font-body); transition: transform 180ms var(--ease-out); }
+  .project.is-open .project__toggle::before { transform: rotate(45deg); }
+  .project__toggle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .project--fold:not(.is-open) :is(.project__features, .project__sub, .project__stack, .case > div:not(:first-child)) { display: none; }
+  .project--fold[data-project]:not(.is-open) .project__media { display: none; }
+  /* Resumida, la etiqueta del tipo sobra; la de «en desarrollo» se queda */
+  .project--fold:not(.is-open) .project__badges:not(:has(.chip--warn)) { display: none; }
+  .project--fold .project__body { padding: 14px 16px 16px; }
+  .project--fold .project__head { gap: 12px; }
+  .project--fold .project__icon { width: 52px; height: 52px; border-radius: 13px; }
+  .project--fold .project__title { font-size: 23px; line-height: 1.15; }
+  .project--fold .project__links { flex-wrap: nowrap; padding-top: 6px; }
+  .project--fold .project__link { flex: 1; padding: 10px 8px; min-height: 46px; font-size: 17px; text-align: center; }
+}
+
 /* Desarrollador */
 .stack__list {
   list-style: none;
@@ -267,6 +290,12 @@
 
 .category + .category { margin-top: var(--space-6); }
 .category[hidden], .projects > [hidden] { display: none; }
+@media (max-width: 640px) {
+  .category + .category { margin-top: 36px; }
+  /* Los filtros van en una sola fila que se desliza */
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; }
+  .filters > * { flex: none; }
+}
 .category__head { margin-bottom: var(--space-4); max-width: 70ch; }
 .category__title {
   display: flex;

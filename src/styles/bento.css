@@ -139,5 +139,7 @@
 @media (max-width: 640px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
   .span-2, .span-3, .span-4, .span-6 { grid-column: auto; }
-  .card { padding: 18px; }
+  .card:not(.card--flush) { padding: 18px; }
+  /* El recorrido 3D viene justo después: aquí la escena solo alarga la portada */
+  [data-view="developer"] .hero > .scene { display: none; }
 }

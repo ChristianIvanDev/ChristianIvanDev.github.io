@@ -42,7 +42,7 @@ export function ctaLink(lang, cta, attrs = {}) {
  * Botones de contacto. Con `primary`, el primero es la reserva (vista Profesor);
  * sin él, WhatsApp + correo (vista Desarrollador).
  */
-export function contactButtons(lang, { size = 'lg', primary = false } = {}) {
+export function contactButtons(lang, { size = 'lg', primary = false, message } = {}) {
   const newTab = t(lang, 'project.link.newtab');
   const cta = primary ? primaryCta(lang) : null;
   const buttons = [];
@@ -50,7 +50,7 @@ export function contactButtons(lang, { size = 'lg', primary = false } = {}) {
     buttons.push(ctaLink(lang, cta, { class: 'btn btn--primary', 'data-cta': 'booking' }));
     buttons.push(externalLink(whatsappHref(lang), t(lang, 'cta.whatsapp'), newTab, { class: 'btn btn--secondary' }));
   } else {
-    buttons.push(externalLink(whatsappHref(lang), t(lang, 'cta.whatsapp'), newTab, { class: 'btn btn--primary' }));
+    buttons.push(externalLink(whatsappHref(lang, message), t(lang, 'cta.whatsapp'), newTab, { class: 'btn btn--primary' }));
   }
   buttons.push(h('a', { class: 'btn btn--secondary', href: `mailto:${CONTACT.email}` }, t(lang, 'cta.email')));
   return h('div', { class: `cta-row cta-row--${size}` }, buttons);
@@ -66,7 +66,7 @@ export function renderContact(lang, view) {
       h('div', { class: 'card card--pink span-4 contact__main' },
         h('h2', { id: `contact-${view}`, class: 'contact__title' }, t(lang, `contact.${view}.title`)),
         h('p', { class: 'contact__lead' }, t(lang, `contact.${view}.lead`)),
-        contactButtons(lang, { primary: view === 'teacher' }),
+        contactButtons(lang, view === 'teacher' ? { primary: true } : { message: t(lang, 'contact.whatsappMessage.developer') }),
         view === 'teacher' ? guaranteeLine(lang) : null,
       ),
       h('div', { class: 'card span-2 contact__side' },
