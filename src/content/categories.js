@@ -29,7 +29,7 @@ export const CATEGORIES = [
       es: 'Herramientas para el salón y para aprender a programar: corrección al instante, quizzes en vivo, pizarra compartida y horarios sin choques.',
       en: 'Tools for the classroom and for learning to code: instant grading, live quizzes, a shared whiteboard and clash-free timetables.',
     },
-    projects: ['palomita', 'pupitre', 'gis', 'campana', 'agenda-docente', 'traza', 'tronco', 'chispa'],
+    projects: ['palomita', 'pupitre', 'gis', 'campana', 'tronco', 'agenda-docente', 'traza', 'chispa'],
   },
   {
     id: 'programadores',

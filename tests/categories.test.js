@@ -2,7 +2,7 @@ import { describe, test, expect } from 'vitest';
 import { PROJECTS } from '../src/content/projects.js';
 import { CATEGORIES, TECH_FILTERS, techIds } from '../src/content/categories.js';
 import { BEST, BEST_IDS } from '../src/content/best.js';
-import { firstOnes, projectsByCategory } from '../src/render/shared.js';
+import { firstOnes, projectsByCategory, readyFirst } from '../src/render/shared.js';
 import { renderDeveloper } from '../src/render/developer.js';
 import es from '../src/content/es.js';
 import en from '../src/content/en.js';
@@ -26,10 +26,11 @@ describe('proyectos por tema', () => {
     for (const p of PROJECTS) expect(techIds(p).length, p.id).toBeGreaterThan(0);
   });
 
-  test('la vista de desarrollador muestra todos los proyectos agrupados, en el orden de las categorías', () => {
+  test('la vista de desarrollador muestra todos los proyectos agrupados, en el orden de las categorías y con lo terminado primero', () => {
     const el = renderDeveloper('es');
     const ids = [...el.querySelectorAll('.category [data-project]')].map((n) => n.dataset.project);
-    expect(ids).toEqual(all.filter((id) => PROJECTS.some((p) => p.id === id)));
+    expect(ids).toEqual(CATEGORIES.flatMap((c) =>
+      readyFirst(c.projects.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean)).map((p) => p.id)));
     expect(el.querySelector('.category__title').textContent).toContain('Aduanas');
   });
 

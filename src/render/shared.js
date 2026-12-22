@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { asset } from '../paths.js';
 import { t, pick } from '../i18n.js';
-import { PROJECTS } from '../content/projects.js';
+import { PROJECTS, isReleased } from '../content/projects.js';
 import { BEST, BEST_IDS } from '../content/best.js';
 import { renderBestCard, renderProjectCard } from './projectCard.js';
 import { CATEGORIES, TECH_FILTERS, techIds } from '../content/categories.js';
@@ -75,15 +75,21 @@ export function firstOnes(items) {
   return (fresh.length >= VISIBLE ? fresh : items).slice(0, VISIBLE);
 }
 
+/** Lo terminado va antes que lo que sigue en desarrollo; dentro de cada grupo se respeta el orden del tema. */
+export function readyFirst(items, now = new Date()) {
+  const ready = (p) => p.status !== 'in-dev' && isReleased(p, now);
+  return [...items.filter(ready), ...items.filter((p) => !ready(p))];
+}
+
 /**
  * Vista de desarrollador: los proyectos agrupados por tema, con un filtro por tecnología arriba.
  * Cada tema enseña dos y un botón abre los demás. El filtro enseña todas las que usan esa tecnología
  * y oculta las categorías que se quedan vacías.
  */
-export function projectsByCategory(lang) {
+export function projectsByCategory(lang, now = new Date()) {
   const byId = new Map(PROJECTS.map((p) => [p.id, p]));
   const sections = CATEGORIES
-    .map((c) => ({ ...c, items: c.projects.map((id) => byId.get(id)).filter(Boolean) }))
+    .map((c) => ({ ...c, items: readyFirst(c.projects.map((id) => byId.get(id)).filter(Boolean), now) }))
     .filter((c) => c.items.length);
 
   const opened = new Set();
@@ -106,7 +112,7 @@ export function projectsByCategory(lang) {
       h('p', { class: 'category__lead' }, pick(c.lead, lang)),
     ),
     h('div', { class: 'bento projects' }, c.items.map((p) => {
-      const card = renderProjectCard(p, lang, { detailed: true, className: 'span-3' });
+      const card = renderProjectCard(p, lang, { detailed: true, className: 'span-3', now });
       card.dataset.tech = techIds(p).join(' ');
       if (!firstOnes(c.items).includes(p)) card.dataset.extra = '';
       return card;
