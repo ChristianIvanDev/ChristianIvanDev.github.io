@@ -51,7 +51,7 @@ const stackList = (project, lang) =>
 /** Tarjeta de «Lo mejor»: cuenta el problema, la decisión y la comprobación en vez de la lista de funciones. */
 export function renderBestCard(best, project, lang) {
   const parts = [['problem', best.problem], ['decision', best.decision], [best.proof ?? 'result', best.result]];
-  return h('article', { class: 'card card--flush project span-3', 'data-best': project.id, 'data-tilt': '' },
+  return h('article', { class: 'card card--flush project span-3', 'data-best': project.id, 'data-reveal': '', 'data-tilt': '' },
     media(project, lang, { eager: false }),
     h('div', { class: 'project__body' },
       h('h3', { class: 'project__title' }, pick(project.title, lang)),
@@ -90,6 +90,7 @@ export function renderProjectCard(project, lang, { detailed = false, className =
   return h('article', {
     class: `card card--flush project ${project.featured ? 'project--featured' : ''} ${className}`.trim(),
     'data-project': project.id,
+    'data-reveal': detailed ? '' : null,
     'data-tilt': '',
   }, media(project, lang, { eager: false }), body);
 }

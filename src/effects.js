@@ -1,6 +1,7 @@
 import { canUse3D, renderSceneFallback } from './three/canUse3D.js';
 import { enableTilt } from './tilt.js';
 import { initReveal, animateCounter, fadeView } from './motion.js';
+import { initJourney } from './journey.js';
 import { initSticky } from './sticky.js';
 
 function defaultIdle(fn) {
@@ -18,6 +19,7 @@ export function createEffects({ use3D = canUse3D(window), idle = defaultIdle, lo
   let generation = 0;
   let cleanupReveal = () => {};
   let cleanupSticky = () => {};
+  let journey = null;
 
   function remountSticky(root, state) {
     cleanupSticky();
@@ -56,6 +58,9 @@ export function createEffects({ use3D = canUse3D(window), idle = defaultIdle, lo
       scenes.forEach((s) => s.dispose());
       scenes = [];
       cleanupReveal();
+      journey?.dispose();
+      // Antes de observar las apariciones: cambia la altura de la página
+      journey = initJourney(root, { use3D });
       cleanupReveal = initReveal(root);
       root.querySelectorAll('[data-count-to]').forEach((el) => animateCounter(el));
       enableTilt(root);
@@ -66,6 +71,7 @@ export function createEffects({ use3D = canUse3D(window), idle = defaultIdle, lo
     onViewChange(root, state, { fromKeyboard = false } = {}) {
       fadeView(root.querySelector('[data-view]:not([hidden])'), { fromKeyboard });
       mountVisible(root);
+      journey?.update();
       remountSticky(root, state);
     },
   };

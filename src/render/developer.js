@@ -4,6 +4,7 @@ import { DEV_JOBS, EDUCATION, CERTIFICATIONS, STACK } from '../content/experienc
 import { renderContact } from './contact.js';
 import { cvButton } from '../cv-render.js';
 import { renderTimeline } from './timeline.js';
+import { renderJourney } from './journey.js';
 import { sectionHead, photoCard, sceneCard, studentsNote, bestProjects, projectsByCategory } from './shared.js';
 
 export function renderDeveloper(lang) {
@@ -14,7 +15,8 @@ export function renderDeveloper(lang) {
         h('h1', { class: 'hero__title', tabindex: '-1' }, t(lang, 'hero.developer.title')),
         h('p', { class: 'hero__lead' }, t(lang, 'hero.developer.lead')),
         h('div', { class: 'cta-row cta-row--lg', 'data-slot': 'developer-cta' },
-          h('a', { class: 'btn btn--primary', href: '#best-developer' }, t(lang, 'cta.projects')),
+          h('a', { class: 'btn btn--primary', href: '#journey' }, t(lang, 'cta.journey')),
+          h('a', { class: 'btn btn--secondary', href: '#best-developer' }, t(lang, 'cta.projects')),
           cvButton(lang),
         ),
       ),
@@ -25,6 +27,8 @@ export function renderDeveloper(lang) {
       ),
       sceneCard(lang, 'developer', 'span-2'),
     ),
+
+    renderJourney(lang),
 
     h('section', { class: 'section', id: 'best-developer', 'aria-labelledby': 'best-developer-title' },
       sectionHead(lang, { id: 'best-developer-title', titleKey: 'best.title', leadKey: 'best.lead' }),

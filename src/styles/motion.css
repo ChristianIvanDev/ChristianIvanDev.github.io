@@ -19,6 +19,10 @@
   transition-delay: calc(var(--i, 0) * 55ms + 80ms);
 }
 
+/* La imagen de cada proyecto se asienta mientras aparece su tarjeta */
+.project.is-pending .project__media img { transform: scale(1.1); }
+.project.is-revealed .project__media img { transition: transform 900ms var(--ease-out); }
+
 /* Entrada de la portada al cargar */
 @media (prefers-reduced-motion: no-preference) {
   [data-enter] > * {
@@ -50,6 +54,8 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card[data-tilt] { will-change: transform; }
   .card[data-tilt]:hover { box-shadow: 0 8px 0 var(--c-shadow); }
+  .project.reveal-done .project__media img { transition: transform 500ms var(--ease-out); }
+  .project.reveal-done:hover .project__media img { transform: scale(1.04); }
   .need__card, .play__card, .faq__item, .path__area { transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out); }
   .need__card:hover, .play__card:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--c-shadow); }
 }

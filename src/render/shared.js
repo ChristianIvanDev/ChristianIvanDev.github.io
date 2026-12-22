@@ -7,7 +7,7 @@ import { renderBestCard, renderProjectCard } from './projectCard.js';
 import { CATEGORIES, TECH_FILTERS, techIds } from '../content/categories.js';
 
 export function sectionHead(lang, { id, titleKey, leadKey }) {
-  return h('div', { class: 'section__head' },
+  return h('div', { class: 'section__head', 'data-reveal': id.endsWith('-developer-title') || id === 'journey-title' ? '' : null },
     h('h2', { class: 'section__title', id }, t(lang, titleKey)),
     leadKey ? h('p', { class: 'section__lead' }, t(lang, leadKey)) : null,
   );
@@ -100,7 +100,7 @@ export function projectsByCategory(lang) {
   };
 
   const groups = sections.map((c) => h('section', { class: 'category', 'data-category': c.id, 'aria-labelledby': `cat-${c.id}` },
-    h('div', { class: 'category__head' },
+    h('div', { class: 'category__head', 'data-reveal': '' },
       h('h3', { class: 'category__title', id: `cat-${c.id}` }, pick(c.title, lang),
         h('span', { class: 'category__count' }, String(c.items.length))),
       h('p', { class: 'category__lead' }, pick(c.lead, lang)),

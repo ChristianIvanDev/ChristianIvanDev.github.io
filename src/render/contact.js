@@ -61,7 +61,7 @@ export function guaranteeLine(lang) {
 }
 
 export function renderContact(lang, view) {
-  return h('section', { class: 'section contact', 'aria-labelledby': `contact-${view}` },
+  return h('section', { class: 'section contact', id: `contact-section-${view}`, 'aria-labelledby': `contact-${view}` },
     h('div', { class: 'bento' },
       h('div', { class: 'card card--pink span-4 contact__main' },
         h('h2', { id: `contact-${view}`, class: 'contact__title' }, t(lang, `contact.${view}.title`)),
