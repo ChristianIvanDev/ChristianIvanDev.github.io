@@ -60,13 +60,13 @@ describe('proyectos', () => {
     'culto-del-juicio', 'armero-blender', 'agenda-docente', 'plataforma-aduanera',
   ];
 
-  const web = ['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba'];
+  const web = ['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba'];
 
-  test('están los 42 proyectos en orden, con las apps web primero', () => {
+  test('están los 43 proyectos en orden, con las apps web primero', () => {
     expect(PROJECTS.map((p) => p.id)).toEqual([...web, ...ids]);
   });
 
-  test('38 tienen enlace público, con sus URL', () => {
+  test('39 tienen enlace público, con sus URL', () => {
     const links = PROJECTS.filter((p) => p.link).map((p) => [p.id, p.link.href, p.link.kind]);
     expect(links).toEqual([
       ...web.map((id) => [id, `https://christianivandev.github.io/${id}/`, 'demo']),

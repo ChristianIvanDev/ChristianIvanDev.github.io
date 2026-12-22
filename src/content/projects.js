@@ -703,6 +703,35 @@ export const PROJECTS = [
     images: [img('pacto', 1, 'Cinco cambios que rompen una API de pedidos, cada uno con su razón y las operaciones afectadas', 'Five breaking changes in an orders API, each with its reason and affected operations')],
   },
   {
+    id: 'balanza',
+    group: 'web',
+    featured: false,
+    release: '2026-12-21',
+    link: { href: `${PAGES}/balanza/`, kind: 'demo' },
+    code: `${GH}/balanza`,
+    stack: ['React', 'TypeScript', 'Python', 'SVG'],
+    title: { es: 'Balanza', en: 'Balanza' },
+    summary: {
+      es: 'Con quién comercia México, qué vende, qué compra y por qué aduana, mes por mes desde 2012. Usa los datos abiertos del INEGI y enseña la tabla detrás de cada gráfica.',
+      en: 'Who Mexico trades with, what it sells, what it buys and through which customs office, month by month since 2012. Built on INEGI open data, with the table behind every chart.',
+    },
+    features: {
+      es: [
+        '239 países y territorios, 97 capítulos de productos y 25 aduanas',
+        'La preparación de datos se detiene si las sumas no cuadran con el total oficial',
+        'Lo confidencial se queda sin valor y la página lo avisa, en vez de contarlo como cero',
+        'Gráficas propias que se recorren con teclado, con tabla y descarga en CSV',
+      ],
+      en: [
+        '239 countries and territories, 97 product chapters and 25 customs offices',
+        'Data preparation stops if the sums don’t match the official total',
+        'Confidential figures stay empty and the page says so, instead of counting them as zero',
+        'Custom charts you can explore by keyboard, with table view and CSV download',
+      ],
+    },
+    images: [img('balanza', 1, 'Exportaciones e importaciones de México con Estados Unidos mes por mes, y los productos que más se comercian', 'Mexico’s monthly exports and imports with the United States, and the most traded products')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

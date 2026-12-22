@@ -47,7 +47,7 @@ export const CATEGORIES = [
       es: 'Utilidades del día a día que no suben tus archivos a ningún servidor, y datos de INEGI fáciles de leer.',
       en: 'Everyday tools that never upload your files to a server, and Mexican census data made easy to read.',
     },
-    projects: ['sinnube', 'franja', 'retrato'],
+    projects: ['balanza', 'sinnube', 'franja', 'retrato'],
   },
   {
     id: 'graficos',
