@@ -761,6 +761,35 @@ export const PROJECTS = [
     images: [img('rastro', 1, 'El plan de una consulta de 742 ms y su diagnóstico: el tiempo se va en leer completa la tabla pedidos, 20 veces', 'The plan of a 742 ms query and its diagnosis: the time goes into reading the whole orders table, 20 times')],
   },
   {
+    id: 'buzon',
+    group: 'web',
+    featured: false,
+    release: '2026-12-22',
+    link: { href: `${PAGES}/buzon/`, kind: 'demo' },
+    code: `${GH}/buzon`,
+    stack: ['AWS', 'Python', 'Terraform', 'DynamoDB'],
+    title: { es: 'Buzón', en: 'Buzón' },
+    summary: {
+      es: 'Recibe facturas y documentos en AWS y guarda cada uno una sola vez, aunque el proceso muera a la mitad. En la demostración eliges dónde muere y ves cómo se recupera.',
+      en: 'Takes in invoices and documents on AWS and stores each one exactly once, even if the process dies halfway. In the demo you choose where it dies and watch it recover.',
+    },
+    features: {
+      es: [
+        'S3, SQS, Lambda y DynamoDB: los fallos se reintentan y, tras cinco, se apartan con una alarma',
+        '76 pruebas: matan el proceso en cada paso y recorren las 3,432 formas de intercalar dos a la vez',
+        'Infraestructura como código, aplicada en un AWS simulado y con los permisos justos por función',
+        'Valida facturas CFDI 4.0, rechaza XML peligroso y no deja datos fiscales en la bitácora',
+      ],
+      en: [
+        'S3, SQS, Lambda and DynamoDB: failures are retried and, after five, set aside with an alarm',
+        '76 tests: they kill the process at every step and run all 3,432 ways to interleave two at once',
+        'Infrastructure as code, applied to a simulated AWS, with least-privilege permissions per function',
+        'Validates Mexican CFDI 4.0 invoices, rejects dangerous XML and keeps tax data out of the logs',
+      ],
+    },
+    images: [img('buzon', 1, 'Un documento cuyo proceso murió después de anotarlo y el segundo intento que lo termina', 'A document whose process died after recording it, and the second attempt that finishes it')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

@@ -15,6 +15,8 @@ export default defineConfig({
       },
     },
   },
+  // Entornos de Python y material de trabajo, con miles de archivos: vigilarlos cuelga el modo de desarrollo.
+  server: { watch: { ignored: ['**/.venv*/**', '**/.superpowers/**', '**/_material/**', '**/social/**', '**/dist/**'] } },
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.js'],

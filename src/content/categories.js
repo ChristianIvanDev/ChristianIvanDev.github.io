@@ -17,10 +17,10 @@ export const CATEGORIES = [
     id: 'finanzas',
     title: { es: 'Finanzas, nómina y negocio', en: 'Finance, payroll and business' },
     lead: {
-      es: 'Facturas, reservaciones, créditos, nómina, plazos legales e inventario. Lo fiscal y lo laboral es para México, con el fundamento de cada resultado.',
-      en: 'Invoices, bookings, loans, payroll, legal deadlines and inventory. Tax and labor tools are for Mexico, every result backed by the rule it comes from.',
+      es: 'Facturas, documentos, reservaciones, créditos, nómina, plazos legales e inventario. Lo fiscal y lo laboral es para México, con el fundamento de cada resultado.',
+      en: 'Invoices, documents, bookings, loans, payroll, legal deadlines and inventory. Tax and labor tools are for Mexico, every result backed by the rule it comes from.',
     },
-    projects: ['folio', 'turno', 'concilia', 'activo', 'tasa', 'anual', 'quincena', 'finiquito', 'habil', 'anaquel'],
+    projects: ['buzon', 'folio', 'turno', 'concilia', 'activo', 'tasa', 'anual', 'quincena', 'finiquito', 'habil', 'anaquel'],
   },
   {
     id: 'educacion',
@@ -73,6 +73,7 @@ export const CATEGORIES = [
 export const TECH_FILTERS = [
   { id: 'js', label: 'TypeScript / JavaScript', match: ['TypeScript', 'JavaScript', 'React'] },
   { id: 'python', label: 'Python', match: ['Python', 'FastAPI', 'Django', 'Pyodide'] },
+  { id: 'nube', label: 'AWS', match: ['AWS'] },
   { id: 'sql', label: 'PostgreSQL', match: ['PostgreSQL'] },
   { id: '3d', label: '3D', match: ['three.js', 'glTF', 'Blender'] },
   { id: 'lua', label: 'Luau / Lua', match: ['Luau', 'Lua'] },
