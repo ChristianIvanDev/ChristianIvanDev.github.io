@@ -21,6 +21,7 @@ export const BEST = [
   },
   {
     id: 'turno',
+    page: 'caso-turno.html',
     problem: {
       es: 'Si dos personas piden la misma hora a la vez, preguntar «¿está libre?» y luego guardar deja dos citas encimadas.',
       en: 'When two people ask for the same slot at once, checking “is it free?” and then saving leaves two overlapping bookings.',

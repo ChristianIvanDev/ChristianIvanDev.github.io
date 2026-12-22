@@ -95,14 +95,16 @@ export default {
     title: { es: 'Cómo está armado', en: 'How it fits together' },
     lead: { es: 'Dos entradas, un motor y el mismo reporte.', en: 'Two ways in, one engine and the same report.' },
     here: { es: 'Todo esto pasa en la computadora de quien lo usa', en: 'All of this happens on the user’s computer' },
-    web: {
-      title: { es: 'Página web', en: 'Web page' },
-      text: { es: 'React manda el archivo a un Web Worker, para que la pantalla no se congele', en: 'React sends the file to a Web Worker, so the screen never freezes' },
-    },
-    cli: {
-      title: { es: 'Terminal', en: 'Terminal' },
-      text: { es: 'Un comando recibe la ruta del archivo', en: 'A command takes the path of the file' },
-    },
+    inputs: [
+      {
+        title: { es: 'Página web', en: 'Web page' },
+        text: { es: 'React manda el archivo a un Web Worker, para que la pantalla no se congele', en: 'React sends the file to a Web Worker, so the screen never freezes' },
+      },
+      {
+        title: { es: 'Terminal', en: 'Terminal' },
+        text: { es: 'Un comando recibe la ruta del archivo', en: 'A command takes the path of the file' },
+      },
+    ],
     engine: {
       title: { es: 'Motor de reglas en Go', en: 'Rules engine in Go' },
       text: { es: 'En la página corre como WebAssembly; en la terminal, como programa normal', en: 'On the page it runs as WebAssembly; in the terminal, as a regular program' },

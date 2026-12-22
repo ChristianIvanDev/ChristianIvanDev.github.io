@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import glosa from '../src/content/cases/glosa.js';
+import { CASES } from '../src/content/cases/index.js';
 import { renderCase } from '../src/render/case.js';
 import { renderDeveloper } from '../src/render/developer.js';
 import { BEST } from '../src/content/best.js';
@@ -12,12 +12,45 @@ function pairs(value, path = '') {
   return Object.entries(value).flatMap(([k, v]) => pairs(v, `${path}.${k}`));
 }
 
-describe('caso completo de Glosa', () => {
+const { glosa, turno } = CASES;
+
+describe.each(Object.values(CASES))('caso completo de $id', (c) => {
   test('cada texto está en español y en inglés', () => {
-    for (const [path, v] of pairs(glosa)) {
+    for (const [path, v] of pairs(c)) {
       expect(v.es, path).toBeTruthy();
       expect(v.en, path).toBeTruthy();
     }
+  });
+
+  test('un solo h1, títulos sin saltos de nivel y enlaces de regreso con su idioma', () => {
+    const el = renderCase(c, 'en');
+    expect(el.querySelectorAll('h1')).toHaveLength(1);
+    const levels = [...el.querySelectorAll('h1, h2, h3')].map((x) => Number(x.tagName[1]));
+    levels.reduce((a, b) => { expect(b - a).toBeLessThanOrEqual(1); return b; });
+    expect(el.querySelector('.case-back').getAttribute('href')).toBe('./?view=developer&lang=en#best-developer');
+  });
+
+  test('el html del caso lleva su título, su imagen y el caso correcto', () => {
+    const html = readFileSync(c.file, 'utf8');
+    expect(html).toContain(`<title>${c.title.es} ·`);
+    expect(html).toContain(c.description.es);
+    expect(html).toContain(`data-case="${c.id}"`);
+    expect(html).toContain(`og-${c.id}.png`);
+    expect(BEST.find((b) => b.id === c.id).page).toBe(c.file);
+  });
+});
+
+describe('casos completos', () => {
+  test('en Turno, el final de la historia sale al tocar el botón y se puede repetir', () => {
+    const el = renderCase(turno, 'es');
+    const button = el.querySelector('.spot button');
+    const visible = () => el.querySelectorAll('.race li:not([hidden])').length;
+    expect(visible()).toBe(2);
+    button.click();
+    expect(visible()).toBe(4);
+    expect(el.querySelector('.race__answer').hidden).toBe(false);
+    button.click();
+    expect(visible()).toBe(2);
   });
 
   test('los errores del renglón se descubren y se vuelven a esconder', () => {
@@ -31,14 +64,6 @@ describe('caso completo de Glosa', () => {
     expect(el.querySelectorAll('.spot mark')).toHaveLength(list.children.length);
     button.click();
     expect(list.hidden).toBe(true);
-  });
-
-  test('un solo h1, títulos sin saltos de nivel y enlaces de regreso con su idioma', () => {
-    const el = renderCase(glosa, 'en');
-    expect(el.querySelectorAll('h1')).toHaveLength(1);
-    const levels = [...el.querySelectorAll('h1, h2, h3')].map((x) => Number(x.tagName[1]));
-    levels.reduce((a, b) => { expect(b - a).toBeLessThanOrEqual(1); return b; });
-    expect(el.querySelector('.case-back').getAttribute('href')).toBe('./?view=developer&lang=en#best-developer');
   });
 
   test('la tarjeta de «Lo mejor» lleva a una página que existe y se publica', () => {

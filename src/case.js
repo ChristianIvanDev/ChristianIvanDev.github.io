@@ -4,13 +4,12 @@ import './styles/nav.css';
 import './styles/bento.css';
 import './styles/sections.css';
 import './styles/case.css';
-import glosa from './content/cases/glosa.js';
+import { CASES } from './content/cases/index.js';
 import { renderCase } from './render/case.js';
 import { resolveState, persistLang } from './state.js';
 import { pick } from './i18n.js';
 import { initAnalytics } from './analytics.js';
 
-const CASES = { glosa };
 const root = document.getElementById('case');
 const item = CASES[root.dataset.case];
 

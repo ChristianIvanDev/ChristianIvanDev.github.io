@@ -1,6 +1,7 @@
 import { h, externalLink } from './dom.js';
 import { t, pick } from '../i18n.js';
 import { PROJECTS } from '../content/projects.js';
+import { CASES } from '../content/cases/index.js';
 import { projectIcon, projectLinks } from './projectCard.js';
 import { contactButtons } from './contact.js';
 
@@ -11,24 +12,46 @@ function section(id, title, ...children) {
   return h('section', { class: 'section', 'aria-labelledby': id }, h('h2', { class: 'section__title', id }, title), children);
 }
 
+/** Botón que descubre y vuelve a esconder una respuesta. */
+function revealButton(p, lang, id, onToggle) {
+  let open = false;
+  const button = h('button', { type: 'button', class: 'btn btn--light', 'aria-expanded': 'false', 'aria-controls': id, onClick: () => {
+    open = !open;
+    onToggle(open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = pick(open ? p.hide : p.show, lang);
+  } }, pick(p.show, lang));
+  return button;
+}
+
 /** El renglón real del archivo: los errores se marcan hasta que la persona lo pide. */
 function puzzle(p, lang) {
   const list = h('ol', { class: 'spot__errors', id: 'spot-errors', hidden: true },
     p.errors.map((e) => h('li', {}, h('strong', {}, pick(e.title, lang)), h('span', {}, pick(e.text, lang)))));
-  const button = h('button', { type: 'button', class: 'btn btn--light', 'aria-expanded': 'false', 'aria-controls': 'spot-errors', onClick: () => {
-    const open = root.classList.toggle('is-open');
-    list.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = pick(open ? p.hide : p.show, lang);
-  } }, pick(p.show, lang));
   const root = h('div', { class: 'card spot' },
     h('code', { class: 'spot__line' }, p.line.map(([text, n]) => (n ? h('mark', { 'data-n': String(n), class: text.length < 12 ? 'is-short' : null }, text) : text))),
     h('p', { class: 'spot__ask' }, pick(p.ask, lang)),
     list,
-    button,
+    revealButton(p, lang, 'spot-errors', (open) => { root.classList.toggle('is-open', open); list.hidden = !open; }),
     h('p', { class: 'case-note' }, pick(p.note, lang)),
   );
   return root;
+}
+
+/** Dos personas y una hora: el final de la historia sale al tocar el botón. */
+function race(p, lang) {
+  const steps = p.steps.map((s) =>
+    h('li', { class: s.later ? 'race__save' : null, 'data-who': String(s.who), hidden: Boolean(s.later) }, h('strong', {}, s.name), ` ${pick(s.text, lang)}`));
+  const answer = h('p', { class: 'race__answer', id: 'race-answer', hidden: true }, pick(p.answer, lang));
+  return h('div', { class: 'card spot' },
+    h('ol', { class: 'race' }, steps),
+    h('p', { class: 'spot__ask' }, pick(p.ask, lang)),
+    answer,
+    revealButton(p, lang, 'race-answer', (open) => {
+      steps.forEach((el, i) => { el.hidden = Boolean(p.steps[i].later) && !open; });
+      answer.hidden = !open;
+    }),
+  );
 }
 
 const node = (item, lang, className = '') =>
@@ -42,7 +65,7 @@ function diagram(d, lang) {
     ),
     h('div', { class: 'flow-map__here' },
       h('p', { class: 'flow-map__label' }, pick(d.here, lang)),
-      h('div', { class: 'flow-map__in' }, node(d.web, lang), node(d.cli, lang)),
+      h('div', { class: 'flow-map__in' }, d.inputs.map((x) => node(x, lang))),
       h('div', { class: 'flow-map__engine' }, node(d.engine, lang, 'flow-node--main')),
       node(d.report, lang),
     ),
@@ -68,11 +91,11 @@ export function renderCase(c, lang, { onLang } = {}) {
         h('p', { class: 'hero__lead' }, pick(c.lead, lang)),
         projectLinks(project, lang),
       ),
-      h('dl', { class: 'case-facts' }, c.facts.map((f) => h('div', { class: 'card' }, h('dt', {}, pick(f.label, lang)), h('dd', {}, f.n)))),
+      h('dl', { class: 'case-facts' }, c.facts.map((f) => h('div', { class: 'card' }, h('dt', {}, pick(f.label, lang)), h('dd', {}, typeof f.n === 'string' ? f.n : pick(f.n, lang))))),
 
       section('case-problem', pick(c.problem.title, lang),
         h('div', { class: 'case-text' }, c.problem.text.map((x) => h('p', {}, pick(x, lang)))),
-        puzzle(c.problem, lang),
+        (c.problem.kind === 'race' ? race : puzzle)(c.problem, lang),
       ),
 
       section('case-decision', pick(c.decision.title, lang),
@@ -82,6 +105,9 @@ export function renderCase(c, lang, { onLang } = {}) {
             o.chosen ? h('p', { class: 'card__label' }, pick(c.decision.chosen, lang)) : null,
             h('h3', {}, pick(o.title, lang)),
             h('p', {}, pick(o.text, lang))))),
+        c.decision.code
+          ? h('figure', { class: 'case-code' }, h('pre', { tabindex: '0' }, h('code', {}, c.decision.code)), h('figcaption', {}, pick(c.decision.codeNote, lang)))
+          : null,
         h('p', { class: 'case-text' }, pick(c.decision.cost, lang)),
       ),
 
@@ -104,6 +130,7 @@ export function renderCase(c, lang, { onLang } = {}) {
       section('case-proof', pick(c.proof.title, lang),
         h('dl', { class: 'case-proof' }, c.proof.items.map((p) =>
           h('div', { class: 'card' }, h('dt', {}, pick(p.title, lang)), h('dd', {}, pick(p.text, lang))))),
+        c.proof.story ? [h('h3', { class: 'case-sub' }, pick(c.proof.storyTitle, lang)), h('p', { class: 'case-text' }, pick(c.proof.story, lang))] : null,
       ),
 
       section('case-limits', pick(c.limits.title, lang),
@@ -111,6 +138,11 @@ export function renderCase(c, lang, { onLang } = {}) {
         h('h3', { class: 'case-sub' }, pick(c.limits.doubtTitle, lang)),
         h('p', { class: 'case-text' }, pick(c.limits.doubt, lang)),
         h('p', { class: 'case-text case-note' }, pick(c.origin, lang)),
+      ),
+
+      section('case-more', t(lang, 'case.more'),
+        h('ul', { class: 'case-more' }, Object.values(CASES).filter((x) => x.id !== c.id).map((x) =>
+          h('li', {}, projectIcon(x.id), h('a', { class: 'text-link', href: `./${x.file}${lang === 'es' ? '' : `?lang=${lang}`}` }, pick(x.title, lang))))),
       ),
 
       h('section', { class: 'section contact', 'aria-labelledby': 'case-contact' },
