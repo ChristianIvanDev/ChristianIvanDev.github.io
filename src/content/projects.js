@@ -674,6 +674,35 @@ export const PROJECTS = [
     images: [img('turno', 1, 'Formulario para apartar una hora junto a la agenda del día de un consultorio', 'Booking form next to the daily schedule of a clinic')],
   },
   {
+    id: 'pacto',
+    group: 'web',
+    featured: false,
+    release: '2026-12-21',
+    link: { href: `${PAGES}/pacto/`, kind: 'demo' },
+    code: `${GH}/pacto`,
+    stack: ['TypeScript', 'Node.js', 'GitHub Actions', 'React'],
+    title: { es: 'Pacto', en: 'Pacto' },
+    summary: {
+      es: 'Compara dos versiones de una API y dice qué cambios rompen a quien ya la usa, por qué, y qué número de versión toca. Funciona en la web, en la terminal y en cada pull request.',
+      en: 'Compares two versions of an API and tells which changes break its current users, why, and what version number is due. Works on the web, in the terminal and on every pull request.',
+    },
+    features: {
+      es: [
+        'Distingue lo que manda el cliente de lo que devuelve la API: el mismo cambio puede romper de un lado y no del otro',
+        'Acción de GitHub de un solo archivo, sin permisos de escritura ni secretos',
+        'Cada componente se compara una vez: 1,000 operaciones en menos de un segundo',
+        '77 pruebas, y lo que no sabe comparar lo dice en vez de callarlo',
+      ],
+      en: [
+        'Tells what the client sends from what the API returns: the same change can break one side and not the other',
+        'Single-file GitHub Action, with no write permissions or secrets',
+        'Each component is compared once: 1,000 operations in under a second',
+        '77 tests, and it says so when it can’t compare something',
+      ],
+    },
+    images: [img('pacto', 1, 'Cinco cambios que rompen una API de pedidos, cada uno con su razón y las operaciones afectadas', 'Five breaking changes in an orders API, each with its reason and affected operations')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
