@@ -13,7 +13,15 @@ export function mountApp(root, { search, storage, history, renderers, onRender, 
     history?.replaceState(null, '', toSearch(state) || window.location.pathname);
   }
 
+  /** El título de la pestaña habla de la vista que se está leyendo. */
+  function syncMeta() {
+    const key = state.view === 'developer' ? 'meta.developer' : 'meta';
+    document.title = t(state.lang, `${key}.title`);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t(state.lang, `${key}.description`));
+  }
+
   function showView({ focus = false, focusTab = false } = {}) {
+    syncMeta();
     for (const view of VIEWS) {
       const section = root.querySelector(`[data-view="${view}"]`);
       if (section) section.hidden = view !== state.view;
@@ -47,8 +55,6 @@ export function mountApp(root, { search, storage, history, renderers, onRender, 
 
   function render() {
     document.documentElement.lang = state.lang;
-    document.title = t(state.lang, 'meta.title');
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t(state.lang, 'meta.description'));
 
     const nav = renderNav(state, {
       onView: (v, opts) => setView(v, opts),

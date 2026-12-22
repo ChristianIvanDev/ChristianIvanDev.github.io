@@ -1,5 +1,7 @@
 export default {
   'meta.title': 'Christian Espinoza · Programming, design and development tutor',
+  'meta.developer.title': 'Christian Espinoza · Web and backend developer',
+  'meta.developer.description': 'Web apps and APIs, with tools for customs, finance and developers. Projects with a demo, code and full case studies.',
   'meta.description': 'Online private lessons in programming, design and game and web development. 2,000+ lessons taught.',
 
   'nav.brand': 'Christian E.',

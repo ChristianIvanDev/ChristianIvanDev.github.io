@@ -44,6 +44,15 @@ describe('mountApp', () => {
     expect(document.querySelector('[role="tab"][data-target="developer"]').getAttribute('aria-selected')).toBe('true');
   });
 
+  test('el título de la pestaña corresponde a la vista y al idioma', () => {
+    const { app } = setup('');
+    expect(document.title).toBe(es['meta.title']);
+    app.setView('developer');
+    expect(document.title).toBe(es['meta.developer.title']);
+    app.setLang('en');
+    expect(document.title).toBe(en['meta.developer.title']);
+  });
+
   test('al pulsar el botón de idioma cambia a inglés y lo recuerda', () => {
     const { saved, history } = setup('');
     document.querySelector('[data-action="toggle-lang"]').click();

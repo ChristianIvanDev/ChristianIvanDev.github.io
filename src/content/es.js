@@ -1,5 +1,7 @@
 export default {
   'meta.title': 'Christian Espinoza · Tutor de programación, diseño y desarrollo',
+  'meta.developer.title': 'Christian Espinoza · Desarrollador web y backend',
+  'meta.developer.description': 'Aplicaciones web y APIs, con herramientas para aduanas, finanzas y programadores. Proyectos con demo, código y casos completos.',
   'meta.description': 'Clases particulares en línea de programación, diseño y desarrollo de videojuegos y webs. Más de 2,000 clases dadas.',
 
   'nav.brand': 'Christian E.',
