@@ -50,6 +50,19 @@
 .race .race__save strong { color: inherit; }
 .race__answer { max-width: 66ch; }
 
+/* El plan de una consulta: cada paso va más adentro que el anterior */
+.plan { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 10px; }
+.plan li { margin-left: calc(var(--depth) * 28px); padding: 14px 18px; border-radius: 12px; background: var(--c-shadow); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 24px; align-items: center; }
+.plan p strong, .plan p span { display: block; }
+.plan p span { color: var(--c-text-soft); }
+.plan dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.plan dt { font-size: 17px; color: var(--c-text-soft); }
+.plan dd { margin: 0; font-weight: 800; }
+.plan__real[hidden] { display: none; }
+.plan__real dd { color: var(--c-pink); }
+.plan__bar { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--c-card); overflow: hidden; }
+.plan__bar span { display: block; height: 100%; min-width: 3px; background: var(--c-pink); }
+
 .case-code { margin: 0 0 var(--space-5); }
 .case-code pre { margin: 0; padding: 18px 20px; border-radius: 12px; background: var(--c-shadow); overflow-x: auto; font: 17px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; }
 .case-code code { font: inherit; }
@@ -115,6 +128,7 @@
   .case-facts dd { flex: none; min-width: 96px; font-size: 36px; }
   .case-code pre { font-size: 15px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .race li { padding: 10px 12px; }
+  .plan li { grid-template-columns: minmax(0, 1fr); margin-left: calc(var(--depth) * 10px); padding: 12px 14px; }
   .spot__line { font-size: 16px; padding: 14px; }
   .flow-map__here { padding: 16px 14px; }
   .flow-node { padding: 14px 12px; }

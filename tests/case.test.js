@@ -12,7 +12,7 @@ function pairs(value, path = '') {
   return Object.entries(value).flatMap(([k, v]) => pairs(v, `${path}.${k}`));
 }
 
-const { glosa, turno } = CASES;
+const { glosa, turno, rastro } = CASES;
 
 describe.each(Object.values(CASES))('caso completo de $id', (c) => {
   test('cada texto está en español y en inglés', () => {
@@ -51,6 +51,17 @@ describe('casos completos', () => {
     expect(el.querySelector('.race__answer').hidden).toBe(false);
     button.click();
     expect(visible()).toBe(2);
+  });
+
+  test('en Rastro, el tiempo propio de cada paso sale al tocar el botón', () => {
+    const el = renderCase(rastro, 'es');
+    const button = el.querySelector('.spot button');
+    const visible = () => el.querySelectorAll('.plan__real:not([hidden])').length;
+    expect(visible()).toBe(0);
+    button.click();
+    expect(visible()).toBe(3);
+    button.click();
+    expect(visible()).toBe(0);
   });
 
   test('los errores del renglón se descubren y se vuelven a esconder', () => {

@@ -758,7 +758,7 @@ export const PROJECTS = [
         '99 tests on 17 plans taken from a real database, and healthy queries get no advice',
       ],
     },
-    images: [img('rastro', 1, 'Una consulta de 742 ms con una subconsulta que se repite 20 veces, y el índice que se podría probar', 'A 742 ms query with a subquery that runs 20 times, and an index worth trying')],
+    images: [img('rastro', 1, 'El plan de una consulta de 742 ms y su diagnóstico: el tiempo se va en leer completa la tabla pedidos, 20 veces', 'The plan of a 742 ms query and its diagnosis: the time goes into reading the whole orders table, 20 times')],
   },
   {
     id: 'ramaje',

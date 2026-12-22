@@ -97,7 +97,7 @@ export default {
   'best.context': 'The work',
   'case.read': 'Read the full case study',
   'case.back': '← Back to the portfolio',
-  'case.more': 'Another case study',
+  'case.more': 'More case studies',
   'projects.more': 'Show {n} more',
   'projects.less': 'Show less',
   'project.details.open': 'Show details for {n}',

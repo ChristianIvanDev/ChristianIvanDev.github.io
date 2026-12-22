@@ -9,6 +9,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         cv: resolve(__dirname, 'cv.html'),
         'caso-turno': resolve(__dirname, 'caso-turno.html'),
+        'caso-rastro': resolve(__dirname, 'caso-rastro.html'),
         'caso-glosa': resolve(__dirname, 'caso-glosa.html'),
       },
     },

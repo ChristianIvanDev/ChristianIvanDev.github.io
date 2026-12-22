@@ -54,6 +54,26 @@ function race(p, lang) {
   );
 }
 
+/** Un plan real: primero lo que dice, y al tocar el botón, lo que tardó cada paso por su cuenta. */
+function plan(p, lang) {
+  const real = p.steps.map((s) =>
+    h('div', { class: 'plan__real', hidden: true },
+      h('dt', {}, pick(p.real, lang)), h('dd', {}, s.real),
+      h('span', { class: 'plan__bar', 'aria-hidden': 'true' }, h('span', { style: `width: ${s.share}%` }))));
+  const answer = h('p', { class: 'race__answer', id: 'plan-answer', hidden: true }, pick(p.answer, lang));
+  return h('div', { class: 'card spot' },
+    h('ol', { class: 'plan' }, p.steps.map((s, i) =>
+      h('li', { style: `--depth: ${i}` },
+        h('p', {}, h('strong', {}, s.name), h('span', {}, pick(s.text, lang))),
+        h('dl', {}, h('div', {}, h('dt', {}, pick(p.says, lang)), h('dd', {}, pick(s.says, lang))), real[i])))),
+    h('p', { class: 'spot__ask' }, pick(p.ask, lang)),
+    answer,
+    revealButton(p, lang, 'plan-answer', (open) => { [...real, answer].forEach((el) => { el.hidden = !open; }); }),
+  );
+}
+
+const PROBLEMS = { race, plan };
+
 const node = (item, lang, className = '') =>
   h('div', { class: `flow-node ${className}`.trim() }, h('strong', {}, pick(item.title, lang)), h('span', {}, pick(item.text, lang)));
 
@@ -95,7 +115,7 @@ export function renderCase(c, lang, { onLang } = {}) {
 
       section('case-problem', pick(c.problem.title, lang),
         h('div', { class: 'case-text' }, c.problem.text.map((x) => h('p', {}, pick(x, lang)))),
-        (c.problem.kind === 'race' ? race : puzzle)(c.problem, lang),
+        (PROBLEMS[c.problem.kind] ?? puzzle)(c.problem, lang),
       ),
 
       section('case-decision', pick(c.decision.title, lang),

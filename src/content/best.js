@@ -83,6 +83,7 @@ export const BEST = [
   },
   {
     id: 'rastro',
+    page: 'caso-rastro.html',
     problem: {
       es: 'El plan de una consulta lenta trae promedios que engañan: el paso que parece caro muchas veces no lo es.',
       en: 'The plan of a slow query reports misleading averages: the step that looks expensive often isn’t.',
