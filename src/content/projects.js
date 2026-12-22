@@ -790,6 +790,35 @@ export const PROJECTS = [
     images: [img('buzon', 1, 'Un documento cuyo proceso murió después de anotarlo y el segundo intento que lo termina', 'A document whose process died after recording it, and the second attempt that finishes it')],
   },
   {
+    id: 'dique',
+    group: 'web',
+    featured: false,
+    release: '2026-12-22',
+    link: { href: `${PAGES}/dique/`, kind: 'demo' },
+    code: `${GH}/dique`,
+    stack: ['Go', 'gRPC', 'Redis', 'WebAssembly'],
+    title: { es: 'Dique', en: 'Dique' },
+    summary: {
+      es: 'Limita cuántas peticiones hace cada cliente a una API, aunque haya varios servidores. En la demostración abres la llave, agregas servidores y apagas Redis.',
+      en: 'Limits how many requests each client can make to an API, even across several servers. In the demo you open the tap, add servers and switch Redis off.',
+    },
+    features: {
+      es: [
+        'Cuenta exacta: con tres servidores y Redis real pasaron 1,199 de 1,200 peticiones posibles',
+        '52,502 respuestas por segundo a un cliente que insiste, medidas en una máquina de 4 procesadores',
+        'Si Redis se cae sigue respondiendo, y cada regla decide si cuenta aparte, permite o niega',
+        'Servicio gRPC con clave, TLS y métricas; las pruebas buscan choques entre hilos',
+      ],
+      en: [
+        'Exact count: with three servers and a real Redis, 1,199 of 1,200 possible requests got through',
+        '52,502 responses per second to a client that keeps insisting, measured on a 4-core machine',
+        'If Redis goes down it keeps answering, and each rule chooses to count locally, allow or deny',
+        'gRPC service with key, TLS and metrics; the tests look for data races',
+      ],
+    },
+    images: [img('dique', 1, 'La presa llena: con 40 peticiones por segundo y un límite de 10, pasan 10 y las demás rebotan', 'The full reservoir: at 40 requests per second with a limit of 10, 10 get through and the rest bounce off')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

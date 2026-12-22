@@ -35,10 +35,10 @@ export const CATEGORIES = [
     id: 'programadores',
     title: { es: 'Herramientas para programadores', en: 'Developer tools' },
     lead: {
-      es: 'Diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
-      en: 'Design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
+      es: 'Proteger una API del exceso de tráfico, diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
+      en: 'Protect an API from excess traffic, design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
-    projects: ['rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+    projects: ['dique', 'rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
   {
     id: 'productividad',
@@ -73,6 +73,7 @@ export const CATEGORIES = [
 export const TECH_FILTERS = [
   { id: 'js', label: 'TypeScript / JavaScript', match: ['TypeScript', 'JavaScript', 'React'] },
   { id: 'python', label: 'Python', match: ['Python', 'FastAPI', 'Django', 'Pyodide'] },
+  { id: 'go', label: 'Go', match: ['Go'] },
   { id: 'nube', label: 'AWS', match: ['AWS'] },
   { id: 'sql', label: 'PostgreSQL', match: ['PostgreSQL'] },
   { id: '3d', label: '3D', match: ['three.js', 'glTF', 'Blender'] },
