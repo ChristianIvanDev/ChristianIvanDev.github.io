@@ -732,6 +732,35 @@ export const PROJECTS = [
     images: [img('balanza', 1, 'Exportaciones e importaciones de México con Estados Unidos mes por mes, y los productos que más se comercian', 'Mexico’s monthly exports and imports with the United States, and the most traded products')],
   },
   {
+    id: 'rastro',
+    group: 'web',
+    featured: false,
+    release: '2026-12-21',
+    link: { href: `${PAGES}/rastro/`, kind: 'demo' },
+    code: `${GH}/rastro`,
+    stack: ['TypeScript', 'PostgreSQL', 'React'],
+    title: { es: 'Rastro', en: 'Rastro' },
+    summary: {
+      es: 'Lee el plan de ejecución de una consulta de PostgreSQL y señala qué paso la hace lenta, por qué y qué revisar. Todo corre en el navegador.',
+      en: 'Reads the execution plan of a PostgreSQL query and points out which step makes it slow, why, and what to check. Everything runs in the browser.',
+    },
+    features: {
+      es: [
+        'Lee el plan en texto o en JSON, tal como sale de psql',
+        'Calcula el tiempo real de cada paso, aun con procesos paralelos y consultas WITH',
+        'Propone un índice solo cuando el filtro permite deducirlo',
+        '99 pruebas con 17 planes sacados de una base real, y no da consejos a una consulta sana',
+      ],
+      en: [
+        'Reads the plan as text or JSON, straight from psql',
+        'Works out each step’s own time, even with parallel processes and WITH queries',
+        'Suggests an index only when the filter allows it',
+        '99 tests on 17 plans taken from a real database, and healthy queries get no advice',
+      ],
+    },
+    images: [img('rastro', 1, 'Una consulta de 742 ms con una subconsulta que se repite 20 veces, y el índice que se podría probar', 'A 742 ms query with a subquery that runs 20 times, and an index worth trying')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

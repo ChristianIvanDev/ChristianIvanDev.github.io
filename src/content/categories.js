@@ -38,7 +38,7 @@ export const CATEGORIES = [
       es: 'Diseñar y migrar esquemas SQL, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
       en: 'Design and migrate SQL schemas, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
-    projects: ['pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+    projects: ['rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
   {
     id: 'productividad',
