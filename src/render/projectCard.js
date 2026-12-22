@@ -36,7 +36,7 @@ export function media(project, lang, { eager }) {
   );
 }
 
-function projectLinks(project, lang) {
+export function projectLinks(project, lang) {
   if (!project.link) return null;
   return h('div', { class: 'project__links' },
     externalLink(project.link.href, t(lang, LINK_LABEL[project.link.kind]), t(lang, 'project.link.newtab'), {
@@ -82,6 +82,9 @@ export function renderBestCard(best, project, lang) {
       h('dl', { class: 'case' }, parts.map(([key, text]) =>
         h('div', {}, h('dt', {}, t(lang, `best.${key}`)), h('dd', {}, pick(text, lang))))),
       stackList(project, lang),
+      best.page
+        ? h('a', { class: 'text-link project__case', href: `./${best.page}${lang === 'es' ? '' : `?lang=${lang}`}` }, t(lang, 'case.read'))
+        : null,
       projectLinks(project, lang),
     ),
   );

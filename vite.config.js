@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         cv: resolve(__dirname, 'cv.html'),
+        'caso-glosa': resolve(__dirname, 'caso-glosa.html'),
       },
     },
   },

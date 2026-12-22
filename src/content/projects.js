@@ -341,13 +341,13 @@ export const PROJECTS = [
     features: {
       es: [
         'Motor de validación en Go compilado a WebAssembly, en un Web Worker',
-        'Revisa la estructura, los campos y 15 catálogos del Anexo 22',
+        'Revisa la estructura, los campos y 14 catálogos del Anexo 22',
         'Cruza partidas, fracciones, contribuciones, tipo de cambio y totales del registro 801',
         'Visor del archivo con cada campo marcado y el cuadro de liquidación del pedimento',
       ],
       en: [
         'Go validation engine compiled to WebAssembly, running in a Web Worker',
-        'Checks structure, fields and 15 Anexo 22 catalogs',
+        'Checks structure, fields and 14 Anexo 22 catalogs',
         'Cross-checks line items, tariff codes, duties, exchange rate and the 801 record totals',
         'File viewer with every field marked and the declaration’s tax breakdown',
       ],

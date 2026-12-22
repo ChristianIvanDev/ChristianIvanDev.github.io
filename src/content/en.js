@@ -95,6 +95,8 @@ export default {
   'best.decision': 'The decision',
   'best.result': 'How it was checked',
   'best.context': 'The work',
+  'case.read': 'Read the full case study',
+  'case.back': '← Back to the portfolio',
   'projects.more': 'Show {n} more',
   'projects.less': 'Show less',
   'project.details.open': 'Show details for {n}',

@@ -36,6 +36,7 @@ export const BEST = [
   },
   {
     id: 'glosa',
+    page: 'caso-glosa.html',
     problem: {
       es: 'Un error en el archivo de pedimentos detiene el trámite, y encontrarlo a mano entre cientos de campos es lento.',
       en: 'One mistake in a customs declaration file stops the process, and finding it by hand among hundreds of fields is slow.',
@@ -45,8 +46,8 @@ export const BEST = [
       en: 'I wrote the rules engine in Go and compiled it to WebAssembly: the same code runs in the terminal and in the browser, with no upload.',
     },
     result: {
-      es: 'Las reglas salen de los lineamientos oficiales y de 15 catálogos del Anexo 22. Tiene pruebas del motor en Go y del motor ya compilado.',
-      en: 'The rules come from the official guidelines and 15 Anexo 22 catalogs. Tests cover the Go engine and its compiled version.',
+      es: 'Las reglas salen de los lineamientos oficiales y de 14 catálogos del Anexo 22. Tiene pruebas del motor en Go y del motor ya compilado.',
+      en: 'The rules come from the official guidelines and 14 Anexo 22 catalogs. Tests cover the Go engine and its compiled version.',
     },
   },
   {

@@ -95,6 +95,8 @@ export default {
   'best.decision': 'La decisión',
   'best.result': 'Cómo se comprobó',
   'best.context': 'El trabajo',
+  'case.read': 'Leer el caso completo',
+  'case.back': '← Volver al portafolio',
   'projects.more': 'Ver {n} más',
   'projects.less': 'Ver menos',
   'project.details.open': 'Ver detalles de {n}',
