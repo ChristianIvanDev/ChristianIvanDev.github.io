@@ -1,5 +1,6 @@
 import { h, externalLink } from './dom.js';
 import { t, pick } from '../i18n.js';
+import { asset } from '../paths.js';
 import { isReleased } from '../content/projects.js';
 
 const LINK_LABEL = { roblox: 'project.play.roblox', steam: 'project.view.steam', demo: 'project.view.demo' };
@@ -13,6 +14,10 @@ async def consultar(folio: str, db=Depends(get_db)):
     if pedimento is None:
         raise HTTPException(404)
     return PedimentoOut.from_orm(pedimento)`;
+
+/** Icono del proyecto. Es decorativo: el nombre va siempre al lado. */
+export const projectIcon = (id) =>
+  h('img', { class: 'project__icon', src: asset(`assets/icons/${id}.svg`), alt: '', width: 64, height: 64, loading: 'lazy', decoding: 'async' });
 
 export function media(project, lang, { eager }) {
   const [first] = project.images;
@@ -54,7 +59,7 @@ export function renderBestCard(best, project, lang) {
   return h('article', { class: 'card card--flush project span-3', 'data-best': project.id, 'data-reveal': '', 'data-tilt': '' },
     media(project, lang, { eager: false }),
     h('div', { class: 'project__body' },
-      h('h3', { class: 'project__title' }, pick(project.title, lang)),
+      h('div', { class: 'project__head' }, projectIcon(project.id), h('h3', { class: 'project__title' }, pick(project.title, lang))),
       h('dl', { class: 'case' }, parts.map(([key, text]) =>
         h('div', {}, h('dt', {}, t(lang, `best.${key}`)), h('dd', {}, pick(text, lang))))),
       stackList(project, lang),
@@ -75,7 +80,7 @@ export function renderProjectCard(project, lang, { detailed = false, className =
 
   const body = h('div', { class: 'project__body' },
     badges,
-    h('h3', { class: 'project__title' }, pick(project.title, lang)),
+    h('div', { class: 'project__head' }, projectIcon(project.id), h('h3', { class: 'project__title' }, pick(project.title, lang))),
     h('p', { class: 'project__summary' }, pick(project.summary, lang)),
     detailed
       ? [

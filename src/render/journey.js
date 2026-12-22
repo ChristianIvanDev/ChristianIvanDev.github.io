@@ -2,13 +2,14 @@ import { h, externalLink } from './dom.js';
 import { t, pick } from '../i18n.js';
 import { JOURNEY } from '../content/journey.js';
 import { PROJECTS, isReleased } from '../content/projects.js';
+import { projectIcon } from './projectCard.js';
 import { sectionHead } from './shared.js';
 
 function tool(item, lang, now) {
   const p = PROJECTS.find((x) => x.id === item.id);
   if (!p) return null;
   const inner = [
-    h('img', { src: p.images[0].src, alt: '', loading: 'lazy', decoding: 'async' }),
+    projectIcon(p.id),
     h('span', { class: 'tool__text' }, h('strong', {}, pick(p.title, lang)), h('span', {}, pick(item.does, lang))),
   ];
   return h('li', {}, p.link && isReleased(p, now)

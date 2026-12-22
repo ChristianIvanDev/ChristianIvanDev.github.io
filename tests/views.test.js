@@ -45,7 +45,9 @@ describe('vista Profesor', () => {
   });
 
   test('todas las imágenes tienen alt y solo la foto carga sin lazy', () => {
-    for (const img of el.querySelectorAll('img')) {
+    // El icono va junto al nombre del proyecto: un alt lo repetiría
+    for (const img of el.querySelectorAll('.project__icon')) expect(img.getAttribute('alt')).toBe('');
+    for (const img of el.querySelectorAll('img:not(.project__icon)')) {
       expect(img.getAttribute('alt')).toBeTruthy();
       if (img.getAttribute('src') !== './assets/photo/christian.webp') expect(img.getAttribute('loading')).toBe('lazy');
     }
@@ -112,7 +114,7 @@ describe('tarjeta de proyecto', () => {
 
   test('la plataforma aduanera, sin imágenes, muestra un fragmento de código ilustrativo', () => {
     const el = renderProjectCard(byId('plataforma-aduanera'), 'es', {});
-    expect(el.querySelector('img')).toBeNull();
+    expect(el.querySelector('.project__media img')).toBeNull();
     expect(el.querySelector('pre code')).not.toBeNull();
   });
 });
