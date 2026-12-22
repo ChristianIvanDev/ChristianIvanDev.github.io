@@ -13,7 +13,7 @@ describe('CV', () => {
     expect(el.textContent).toContain('christianespinozagaytan@gmail.com');
     expect(el.textContent).toContain('+52 753 150 1861');
     expect(el.textContent).toContain('linkedin.com/in/christianieg');
-    expect(el.textContent).toContain('christianivandev.github.io');
+    expect(el.textContent).toContain('christianivandev.github.io/desarrollador');
   });
 
   test('tiene las secciones del CV', () => {

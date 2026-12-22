@@ -35,6 +35,7 @@ body {
 .cv-role { font-weight: 800; color: var(--c-bg); margin: 1mm 0 2mm; }
 .cv-summary { margin: 0; }
 
+.cv-contact a { color: inherit; text-decoration: none; }
 .cv-contact {
   list-style: none;
   padding: 0;

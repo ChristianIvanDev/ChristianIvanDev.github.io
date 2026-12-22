@@ -44,7 +44,7 @@ export function renderCV(lang) {
           h('li', {}, CONTACT.email),
           h('li', {}, `WhatsApp ${CONTACT.phoneDisplay}`),
           h('li', {}, 'linkedin.com/in/christianieg'),
-          h('li', {}, 'christianivandev.github.io'),
+          h('li', {}, h('a', { href: `https://christianivandev.github.io/desarrollador${lang === 'en' ? '.html?lang=en' : ''}` }, 'christianivandev.github.io/desarrollador')),
         ),
       ),
     ),
