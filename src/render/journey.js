@@ -21,7 +21,7 @@ function tool(item, lang, now) {
  * journey.js le pone la clase is-live y entonces cada tramo ocupa una pantalla sobre la escena 3D.
  */
 export function renderJourney(lang, now = new Date()) {
-  return h('section', { class: 'section journey', id: 'journey', 'aria-labelledby': 'journey-title', 'data-sign': t(lang, 'journey.sign') },
+  return h('section', { class: 'section journey', id: 'journey', 'aria-labelledby': 'journey-title', 'data-sign': t(lang, 'journey.sign'), 'data-place': t(lang, 'journey.place') },
     sectionHead(lang, { id: 'journey-title', titleKey: 'journey.title', leadKey: 'journey.lead' }),
     h('a', { class: 'text-link journey__skip', href: '#best-developer' }, t(lang, 'journey.skip')),
     h('div', { class: 'journey__track' },

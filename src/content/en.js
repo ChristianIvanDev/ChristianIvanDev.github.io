@@ -87,6 +87,7 @@ export default {
   'journey.tools': 'Tools I built for this step',
   'journey.tool': 'A tool I built for this step',
   'journey.cta': 'Let’s talk about your project',
+  'journey.place': 'PLANT',
   'journey.sign': 'CUSTOMS',
   'best.title': 'Best work',
   'best.lead': 'Six projects to start with: the problem they solve, the hard decision and how it was checked.',

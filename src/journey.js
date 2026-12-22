@@ -62,7 +62,7 @@ export function initJourney(root, { use3D, reduced = prefersReduced(), IO = wind
     try {
       const mod = await load();
       if (dead) return;
-      scene = mod.initJourneyScene(canvas, { read, paint, sign: section.dataset.sign });
+      scene = mod.initJourneyScene(canvas, { read, paint, sign: section.dataset.sign, place: section.dataset.place });
       section.classList.add('is-ready');
     } catch (err) {
       console.warn('[3d] no se pudo iniciar el recorrido', err);

@@ -87,6 +87,7 @@ export default {
   'journey.tools': 'Herramientas que hice para este paso',
   'journey.tool': 'Una herramienta que hice para este paso',
   'journey.cta': 'Hablemos de tu proyecto',
+  'journey.place': 'PLANTA',
   'journey.sign': 'ADUANA',
   'best.title': 'Lo mejor',
   'best.lead': 'Seis proyectos para empezar: qué problema resuelven, la decisión difícil y cómo se comprobó.',
