@@ -115,6 +115,7 @@ export default {
   'projects.group.roblox': 'Roblox',
   'projects.group.other': 'Other projects',
   'projects.group.web': 'Web app',
+  'projects.group.movil': 'Android app',
 
   'project.play.roblox': 'Play on Roblox',
   'project.view.steam': 'View on Steam Workshop',

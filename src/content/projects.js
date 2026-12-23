@@ -848,6 +848,36 @@ export const PROJECTS = [
     images: [img('llave', 1, 'Laboratorio de ataques: un perno de la cerradura detiene a quien copió el acceso de Ana', 'Attack lab: one pin of the lock stops whoever copied Ana’s access')],
   },
   {
+    id: 'ruta',
+    group: 'web',
+    chip: 'movil', // etiqueta de la tarjeta, cuando no es la del grupo
+    featured: false,
+    release: '2026-12-22',
+    link: { href: `${PAGES}/ruta/`, kind: 'demo' },
+    code: `${GH}/ruta`,
+    stack: ['React Native', 'TypeScript', 'SQLite', 'Node.js'],
+    title: { es: 'Ruta', en: 'Ruta' },
+    summary: {
+      es: 'Aplicación para choferes que entregan donde no hay señal: guarda la foto y la firma en el teléfono y las envía después. En la demostración cortas la señal y ves cómo se ponen de acuerdo el teléfono y la oficina. Es un proyecto de estudio.',
+      en: 'An app for drivers who deliver where there is no signal: it saves the photo and signature on the phone and sends them later. In the demo you cut the signal and watch the phone and the office get back in agreement. It is a study project.',
+    },
+    features: {
+      es: [
+        'Todo se guarda primero en el teléfono, y un reenvío nunca registra dos veces la misma entrega',
+        'Si el chofer y la oficina cambian lo mismo, el teléfono muestra las dos versiones y el chofer elige',
+        'Instalador para Android, probado en un teléfono virtual: foto, firma, corte de señal y cierre a la fuerza',
+        '3,000 jornadas al azar con fallas de red sin perder ni duplicar nada; quité 52 defensas, una por una, y las pruebas detectan las 52',
+      ],
+      en: [
+        'Everything is saved on the phone first, and a resend never records the same delivery twice',
+        'If the driver and the office change the same thing, the phone shows both versions and the driver chooses',
+        'Android installer, tested on a virtual phone: photo, signature, lost signal and forced shutdown',
+        '3,000 random workdays with network failures without losing or duplicating anything; I removed 52 defenses one at a time and the tests catch all 52',
+      ],
+    },
+    images: [img('ruta', 1, 'El chofer y la oficina cambiaron las mismas señas: el teléfono muestra las dos y el chofer elige', 'The driver and the office changed the same directions: the phone shows both and the driver chooses')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

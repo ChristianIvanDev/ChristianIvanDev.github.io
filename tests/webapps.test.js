@@ -10,7 +10,7 @@ const byId = (id) => PROJECTS.find((p) => p.id === id);
 
 describe('apps web', () => {
   test('son 36, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
-    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'rastro', 'buzon', 'dique', 'llave', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba']);
+    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'rastro', 'buzon', 'dique', 'llave', 'ruta', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba']);
     for (const p of web) {
       expect(p.code).toBe(`https://github.com/ChristianIvanDev/${p.id}`);
       expect(p.link.href).toBe(`https://christianivandev.github.io/${p.id}/`);
@@ -37,6 +37,11 @@ describe('apps web', () => {
     expect(links[0].textContent).toContain(en['project.view.demo']);
     expect(links[1].textContent).toContain(en['project.view.code']);
     expect(card.textContent).not.toContain(en['project.status.indev']);
+  });
+
+  test('Ruta se anuncia como app para Android y las demás como app web', () => {
+    const chip = (id, lang) => renderProjectCard(byId(id), lang, {}).querySelector('.chip').textContent;
+    expect([chip('ruta', 'es'), chip('ruta', 'en'), chip('buzon', 'es')]).toEqual(['App para Android', 'Android app', 'App web']);
   });
 
   test('los proyectos sin fecha siempre están publicados', () => {

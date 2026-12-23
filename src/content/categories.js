@@ -17,10 +17,10 @@ export const CATEGORIES = [
     id: 'finanzas',
     title: { es: 'Finanzas, nómina y negocio', en: 'Finance, payroll and business' },
     lead: {
-      es: 'Facturas, documentos, reservaciones, créditos, nómina, plazos legales e inventario. Lo fiscal y lo laboral es para México, con el fundamento de cada resultado.',
-      en: 'Invoices, documents, bookings, loans, payroll, legal deadlines and inventory. Tax and labor tools are for Mexico, every result backed by the rule it comes from.',
+      es: 'Facturas, documentos, entregas a domicilio, reservaciones, créditos, nómina, plazos legales e inventario. Lo fiscal y lo laboral es para México, con el fundamento de cada resultado.',
+      en: 'Invoices, documents, deliveries, bookings, loans, payroll, legal deadlines and inventory. Tax and labor tools are for Mexico, every result backed by the rule it comes from.',
     },
-    projects: ['buzon', 'folio', 'turno', 'concilia', 'activo', 'tasa', 'anual', 'quincena', 'finiquito', 'habil', 'anaquel'],
+    projects: ['buzon', 'ruta', 'folio', 'turno', 'concilia', 'activo', 'tasa', 'anual', 'quincena', 'finiquito', 'habil', 'anaquel'],
   },
   {
     id: 'educacion',
@@ -74,6 +74,7 @@ export const TECH_FILTERS = [
   { id: 'js', label: 'TypeScript / JavaScript', match: ['TypeScript', 'JavaScript', 'React'] },
   { id: 'python', label: 'Python', match: ['Python', 'FastAPI', 'Django', 'Pyodide'] },
   { id: 'go', label: 'Go', match: ['Go'] },
+  { id: 'movil', label: 'React Native', match: ['React Native'] },
   { id: 'nube', label: 'AWS', match: ['AWS'] },
   { id: 'sql', label: 'PostgreSQL', match: ['PostgreSQL'] },
   { id: '3d', label: '3D', match: ['three.js', 'glTF', 'Blender'] },
