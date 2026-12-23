@@ -1023,6 +1023,35 @@ export const PROJECTS = [
     images: [img('ronda', 1, 'El informe de 30 aplicaciones: 15 sin problemas y 15 con algo por corregir', 'The report for 30 applications: 15 have no issues and 15 have something to fix')],
   },
   {
+    id: 'bahia',
+    group: 'web',
+    featured: false,
+    release: '2026-12-23',
+    link: { href: `${PAGES}/bahia/`, kind: 'demo' },
+    code: `${GH}/bahia`,
+    stack: ['TypeScript', 'React', 'EDIFACT', 'Playwright'],
+    title: { es: 'Bahía', en: 'Bahía' },
+    summary: {
+      es: 'Abre el plano de estiba de un buque (BAPLIE), dibuja cada contenedor en su lugar y encuentra lo que no cuadra antes de cargar: posiciones encimadas, refrigerados sin toma y mercancía peligrosa demasiado cerca.',
+      en: 'Opens a ship’s stowage plan (BAPLIE), draws every container in its slot and finds what is wrong before loading: overlapping slots, reefers with no plug and dangerous goods stowed too close.',
+    },
+    features: {
+      es: [
+        'Separación de peligrosos según las tablas públicas de 49 CFR 176.83; orienta, no certifica',
+        'Remociones según el orden de puertos, que se cambia en pantalla',
+        'Si falta un dato del buque, responde «por confirmar» en lugar de suponer',
+        'El plano de ejemplo trae diez fallas a propósito: encuentra las diez y ninguna más',
+      ],
+      en: [
+        'Dangerous goods segregation from the public tables in 49 CFR 176.83; it guides, it does not certify',
+        'Restows based on the port rotation, which you can reorder on screen',
+        'When ship data is missing it answers “to be confirmed” instead of guessing',
+        'The sample plan has ten faults planted on purpose: it finds all ten and nothing else',
+      ],
+    },
+    images: [img('bahia', 1, 'Buque de costado, la bahía 06 con sus contenedores por puerto y la lista de hallazgos', 'Ship side view, bay 06 with its containers by port and the list of findings')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
