@@ -12,6 +12,8 @@ export default defineConfig({
         'caso-turno': resolve(__dirname, 'caso-turno.html'),
         'caso-rastro': resolve(__dirname, 'caso-rastro.html'),
         'caso-glosa': resolve(__dirname, 'caso-glosa.html'),
+        'caso-folio': resolve(__dirname, 'caso-folio.html'),
+        'caso-pacto': resolve(__dirname, 'caso-pacto.html'),
       },
     },
   },

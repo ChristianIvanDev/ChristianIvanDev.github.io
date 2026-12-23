@@ -53,6 +53,7 @@ export const BEST = [
   },
   {
     id: 'folio',
+    page: 'caso-folio.html',
     problem: {
       es: 'Una factura modificada después de firmarse se ve igual que una buena, y subirla a un sitio ajeno expone datos fiscales.',
       en: 'An invoice changed after signing looks just like a valid one, and uploading it to someone else’s site exposes tax data.',
@@ -68,6 +69,7 @@ export const BEST = [
   },
   {
     id: 'pacto',
+    page: 'caso-pacto.html',
     problem: {
       es: 'Un cambio que parece pequeño en una API puede romper a quien ya la usa, y suele notarse cuando ya está publicado.',
       en: 'A change that looks small in an API can break the people already using it, and it is often noticed after release.',

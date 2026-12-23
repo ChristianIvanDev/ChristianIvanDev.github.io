@@ -72,7 +72,47 @@ function plan(p, lang) {
   );
 }
 
-const PROBLEMS = { race, plan };
+/** Dos facturas que cuadran: solo la firma dice cuál cambió. */
+function seal(p, lang) {
+  const row = (label, value) => h('div', {}, h('dt', {}, pick(label, lang)), h('dd', {}, value));
+  const checks = p.invoices.map((x) =>
+    h('div', { class: `seal__check ${x.ok ? '' : 'is-wrong'}`.trim(), hidden: true },
+      h('dl', {}, row(p.signedLabel, h('code', {}, p.signed)), row(p.ownLabel, h('code', {}, x.own))),
+      h('p', {}, pick(x.ok ? p.valid : p.invalid, lang))));
+  const answer = h('p', { class: 'race__answer', id: 'seal-answer', hidden: true }, pick(p.answer, lang));
+  return h('div', { class: 'card spot' },
+    h('ul', { class: 'seal' }, p.invoices.map((x, i) =>
+      h('li', {}, h('strong', {}, pick(x.name, lang)), h('dl', {}, x.values.map((v, j) => row(p.rows[j], v))), checks[i]))),
+    h('p', { class: 'spot__ask' }, pick(p.ask, lang)),
+    answer,
+    revealButton(p, lang, 'seal-answer', (open) => { [...checks, answer].forEach((el) => { el.hidden = !open; }); }),
+  );
+}
+
+/** El mismo cambio visto desde los dos lados: rompe de uno y del otro no. */
+function sides(p, lang) {
+  const cells = [];
+  const cell = (c, i) => {
+    const verdict = h('strong', {}, pick(p.unknown, lang));
+    const why = h('span', { hidden: true }, pick(c.why[i], lang));
+    const dd = h('dd', {}, verdict, why);
+    cells.push((open) => {
+      verdict.textContent = pick(!open ? p.unknown : c.breaks[i] ? p.yes : p.no, lang);
+      dd.className = !open ? '' : c.breaks[i] ? 'is-break' : 'is-safe';
+      why.hidden = !open;
+    });
+    return h('div', {}, h('dt', {}, pick(p.sides[i], lang)), dd);
+  };
+  const answer = h('p', { class: 'race__answer', id: 'sides-answer', hidden: true }, pick(p.answer, lang));
+  return h('div', { class: 'card spot' },
+    h('ul', { class: 'sides' }, p.changes.map((c) => h('li', {}, h('p', {}, pick(c.name, lang)), h('dl', {}, cell(c, 0), cell(c, 1))))),
+    h('p', { class: 'spot__ask' }, pick(p.ask, lang)),
+    answer,
+    revealButton(p, lang, 'sides-answer', (open) => { cells.forEach((set) => set(open)); answer.hidden = !open; }),
+  );
+}
+
+const PROBLEMS = { race, plan, seal, sides };
 
 const node = (item, lang, className = '') =>
   h('div', { class: `flow-node ${className}`.trim() }, h('strong', {}, pick(item.title, lang)), h('span', {}, pick(item.text, lang)));

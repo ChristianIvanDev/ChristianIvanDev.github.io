@@ -9,7 +9,7 @@ export default {
   'nav.view.teacher': 'Profesor',
   'nav.view.developer': 'Desarrollador',
   'nav.lang.switch': 'EN',
-  'nav.lang.aria': 'Cambiar el idioma a inglés',
+  'nav.lang.aria': 'EN: Cambiar el idioma a inglés',
 
   'hero.teacher.eyebrow': 'Tutor privado · Clases en línea',
   'hero.teacher.title': 'Aprende a crear juegos, webs y diseño',

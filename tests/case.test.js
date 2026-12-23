@@ -12,7 +12,7 @@ function pairs(value, path = '') {
   return Object.entries(value).flatMap(([k, v]) => pairs(v, `${path}.${k}`));
 }
 
-const { glosa, turno, rastro } = CASES;
+const { glosa, turno, rastro, folio, pacto } = CASES;
 
 describe.each(Object.values(CASES))('caso completo de $id', (c) => {
   test('cada texto está en español y en inglés', () => {
@@ -62,6 +62,38 @@ describe('casos completos', () => {
     expect(visible()).toBe(3);
     button.click();
     expect(visible()).toBe(0);
+  });
+
+  test('en Folio las cuentas de las dos facturas cuadran y la firma descubre solo una', () => {
+    const n = (s) => Number(s.replace(/[$,]/g, ''));
+    for (const { values } of folio.problem.invoices) {
+      const [units, price, subtotal, tax, total] = values.map(n);
+      expect(units * price).toBeCloseTo(subtotal, 2);
+      expect(subtotal * 0.16).toBeCloseTo(tax, 2);
+      expect(subtotal + tax).toBeCloseTo(total, 2);
+    }
+    for (const x of folio.problem.invoices) expect(x.own === folio.problem.signed).toBe(x.ok);
+    const el = renderCase(folio, 'es');
+    const button = el.querySelector('.spot button');
+    expect(el.querySelectorAll('.seal__check:not([hidden])')).toHaveLength(0);
+    button.click();
+    expect(el.querySelectorAll('.seal__check:not([hidden])')).toHaveLength(2);
+    expect(el.querySelectorAll('.seal__check.is-wrong')).toHaveLength(1);
+    button.click();
+    expect(el.querySelectorAll('.seal__check:not([hidden])')).toHaveLength(0);
+  });
+
+  test('en Pacto cada cambio rompe de un solo lado, y se ve al tocar el botón', () => {
+    const el = renderCase(pacto, 'es');
+    const button = el.querySelector('.spot button');
+    expect(el.querySelectorAll('.is-break, .is-safe')).toHaveLength(0);
+    button.click();
+    for (const li of el.querySelectorAll('.sides li')) {
+      expect(li.querySelectorAll('.is-break')).toHaveLength(1);
+      expect(li.querySelectorAll('.is-safe')).toHaveLength(1);
+    }
+    button.click();
+    expect(el.querySelectorAll('.is-break, .is-safe, .sides span:not([hidden])')).toHaveLength(0);
   });
 
   test('los errores del renglón se descubren y se vuelven a esconder', () => {

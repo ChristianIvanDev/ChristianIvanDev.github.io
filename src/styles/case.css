@@ -63,6 +63,31 @@
 .plan__bar { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--c-card); overflow: hidden; }
 .plan__bar span { display: block; height: 100%; min-width: 3px; background: var(--c-pink); }
 
+/* Dos facturas iguales a la vista: la firma sale al tocar el botón */
+.seal { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.seal li { padding: 16px 20px; border-radius: 12px; background: var(--c-shadow); }
+.seal li > strong { font: 400 22px/1.2 var(--font-display); }
+.seal dl { margin: 10px 0 0; display: grid; gap: 4px; }
+.seal dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+.seal dt { color: var(--c-text-soft); }
+.seal dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.seal code { font: 700 17px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
+.seal__check { margin-top: 14px; padding-top: 4px; border-top: 2px dashed var(--c-border); }
+.seal__check[hidden] { display: none; }
+.seal__check p { margin-top: 10px; font-weight: 800; }
+.seal__check.is-wrong p { padding: 6px 12px; border-radius: 8px; background: var(--c-pink); color: var(--c-ink); }
+
+/* El mismo cambio, visto desde los dos lados */
+.sides { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 14px; }
+.sides li { padding: 16px 20px; border-radius: 12px; background: var(--c-shadow); }
+.sides li > p { font-weight: 800; font-size: 20px; }
+.sides dl { margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sides dl > div { display: grid; grid-template-rows: auto 1fr; gap: 6px; }
+.sides dt { color: var(--c-text-soft); font-size: 17px; }
+.sides dd { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--c-card); display: grid; gap: 2px; align-content: start; }
+.sides dd span[hidden] { display: none; }
+.sides dd.is-break { background: var(--c-pink); color: var(--c-ink); }
+
 .case-code { margin: 0 0 var(--space-5); }
 .case-code pre { margin: 0; padding: 18px 20px; border-radius: 12px; background: var(--c-shadow); overflow-x: auto; font: 17px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; }
 .case-code code { font: inherit; }
@@ -129,6 +154,8 @@
   .case-code pre { font-size: 15px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .race li { padding: 10px 12px; }
   .plan li { grid-template-columns: minmax(0, 1fr); margin-left: calc(var(--depth) * 10px); padding: 12px 14px; }
+  .seal, .sides dl { grid-template-columns: minmax(0, 1fr); }
+  .seal li, .sides li { padding: 14px; }
   .spot__line { font-size: 16px; padding: 14px; }
   .flow-map__here { padding: 16px 14px; }
   .flow-node { padding: 14px 12px; }

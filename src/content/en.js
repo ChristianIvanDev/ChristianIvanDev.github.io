@@ -9,7 +9,7 @@ export default {
   'nav.view.teacher': 'Teacher',
   'nav.view.developer': 'Developer',
   'nav.lang.switch': 'ES',
-  'nav.lang.aria': 'Switch the language to Spanish',
+  'nav.lang.aria': 'ES: Switch the language to Spanish',
 
   'hero.teacher.eyebrow': 'Private tutor · Online lessons',
   'hero.teacher.title': 'Learn to build games, websites and design',
