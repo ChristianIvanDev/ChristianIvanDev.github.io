@@ -36,7 +36,7 @@ export const TEACHING = [
   {
     org: 'Instituto Educativo Lázaro Cárdenas',
     role: { es: 'Maestro de Operador en Sistemas Ofimáticos', en: 'Office Systems Operator teacher' },
-    period: { es: 'feb 2023 – nov 2024', en: 'Feb 2023 – Nov 2024' },
+    period: { es: 'feb 2022 – nov 2024', en: 'Feb 2022 – Nov 2024' },
     detail: {
       es: 'Enseñé Word, Excel, PowerPoint y otras herramientas de productividad, aplicadas a situaciones reales de trabajo y estudio.',
       en: 'Taught Word, Excel, PowerPoint and other productivity tools, applied to real work and study situations.',
