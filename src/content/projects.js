@@ -1052,6 +1052,35 @@ export const PROJECTS = [
     images: [img('bahia', 1, 'Buque de costado, la bahía 06 con sus contenedores por puerto y la lista de hallazgos', 'Ship side view, bay 06 with its containers by port and the list of findings')],
   },
   {
+    id: 'clavija',
+    group: 'web',
+    featured: false,
+    release: '2026-12-23',
+    link: { href: `${PAGES}/clavija/`, kind: 'demo' },
+    code: `${GH}/clavija`,
+    stack: ['Python', 'TypeScript', 'Playwright'],
+    title: { es: 'Clavija', en: 'Clavija' },
+    summary: {
+      es: 'Biblioteca para Python y JavaScript que revisa RFC, CURP, CLABE y NSS, dice qué parte está mal y sugiere la corrección. También cuenta días hábiles para el trabajo, el SAT o los bancos.',
+      en: 'A Python and JavaScript library that checks Mexican tax, population, bank and social security numbers, shows which part is wrong and suggests the fix. It also counts business days for labor, tax or banking.',
+    },
+    features: {
+      es: [
+        'Responde «dudosa» cuando algo no cuadra pero hay casos reales así, para no rechazar a un cliente',
+        'Las dos versiones contestan idéntico en 100,000 preguntas al azar, en cada cambio',
+        'Cada día inhábil trae su fundamento; fuera de los años publicados avisa en lugar de suponer',
+        'Sin dependencias ni conexión: no consulta a ninguna autoridad',
+      ],
+      en: [
+        'Answers “doubtful” when something does not match but real cases like it exist, so no customer is turned away',
+        'Both versions give identical answers to 100,000 random questions on every change',
+        'Every non-business day cites its legal basis; outside the published years it warns instead of guessing',
+        'No dependencies and no network: it does not query any authority',
+      ],
+    },
+    images: [img('clavija', 1, 'Un RFC con la fecha señalada en rojo y un botón que propone la corrección', 'A tax ID with its date marked in red and a button suggesting the fix')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
