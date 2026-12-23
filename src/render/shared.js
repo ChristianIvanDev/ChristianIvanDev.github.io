@@ -43,7 +43,7 @@ export function studentsNote(lang, view) {
 /** Proyectos en bento: destacados grandes, el resto en tarjetas pequeñas. */
 export function projectsGrid(lang, { detailed }) {
   // Las apps web son para la vista de desarrollador; la de profesor se centra en lo que aprenden los niños.
-  const list = detailed ? PROJECTS : PROJECTS.filter((p) => p.group !== 'web');
+  const list = detailed ? PROJECTS : PROJECTS.filter((p) => p.group !== 'web' && !p.devOnly);
   return h('div', { class: 'bento projects' },
     list.map((p) => {
       let size;

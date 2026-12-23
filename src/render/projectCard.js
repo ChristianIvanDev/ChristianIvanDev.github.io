@@ -37,11 +37,14 @@ export function media(project, lang, { eager }) {
 }
 
 export function projectLinks(project, lang) {
-  if (!project.link) return null;
+  // Un proyecto de servidor puede tener código y no tener demostración.
+  if (!project.link && !project.code) return null;
   return h('div', { class: 'project__links' },
-    externalLink(project.link.href, t(lang, LINK_LABEL[project.link.kind]), t(lang, 'project.link.newtab'), {
-      class: `btn btn--light project__link project__link--${project.link.kind}`,
-    }),
+    project.link
+      ? externalLink(project.link.href, t(lang, LINK_LABEL[project.link.kind]), t(lang, 'project.link.newtab'), {
+          class: `btn btn--light project__link project__link--${project.link.kind}`,
+        })
+      : null,
     project.code
       ? externalLink(project.code, t(lang, 'project.view.code'), t(lang, 'project.link.newtab'), {
           class: 'btn btn--light project__link project__link--code',

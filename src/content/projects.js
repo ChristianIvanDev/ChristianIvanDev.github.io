@@ -1321,6 +1321,34 @@ export const PROJECTS = [
     images: [img('armero-blender', 1, 'Panel de modding del plugin dentro de Blender', "The plugin's modding panel inside Blender")],
   },
   {
+    id: 'maniobra',
+    devOnly: true, // de programación: no sale en la vista de profesor
+    group: 'other',
+    featured: false,
+    code: `${GH}/maniobra`,
+    stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'Tailwind CSS'],
+    title: { es: 'Maniobra', en: 'Maniobra' },
+    summary: {
+      es: 'Una agencia aduanal pide un servicio para un contenedor y el operador del puerto lo acepta, lo ejecuta y lo cierra, con historial de cada cambio. Es un proyecto de estudio con datos inventados.',
+      en: 'A customs broker requests a service for a container and the port operator accepts, runs and closes it, with a history of every change. It is a study project with made-up data.',
+    },
+    features: {
+      es: [
+        'La base de datos impide apartar dos veces el mismo contenedor el mismo día',
+        'Cada agencia ve solo lo suyo, en la web y en la API',
+        'Cambios de estado con reglas por rol y la fila bloqueada mientras se decide',
+        '40 pruebas contra PostgreSQL real e integración continua que también levanta el contenedor de Docker',
+      ],
+      en: [
+        'The database prevents booking the same container twice on the same day',
+        'Each broker only sees its own records, on the web and in the API',
+        'Role-based state changes, with the row locked while the decision is made',
+        '40 tests against a real PostgreSQL and continuous integration that also starts the Docker container',
+      ],
+    },
+    images: [img('maniobra', 1, 'Panel del operador: solicitudes de dos agencias con su estado', 'Operator view: requests from two brokers with their status')],
+  },
+  {
     id: 'agenda-docente',
     group: 'other',
     featured: false,

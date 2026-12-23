@@ -32,7 +32,9 @@ function jobs(list, lang) {
 }
 
 export function renderCV(lang) {
-  const projects = BEST_IDS.map((id) => PROJECTS.find((p) => p.id === id));
+  // Maniobra no tiene historia en «Lo mejor», pero en el currículum pesa más que Rastro (Django).
+  const ids = BEST_IDS.map((id) => (id === 'rastro' ? 'maniobra' : id));
+  const projects = ids.map((id) => PROJECTS.find((p) => p.id === id));
   return h('article', { class: 'cv' },
     h('header', { class: 'cv-head' },
       h('img', { src: asset('assets/photo/christian.webp'), alt: t(lang, 'hero.photo.alt'), width: 900, height: 1125 }),

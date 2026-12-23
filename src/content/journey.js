@@ -39,7 +39,7 @@ export const JOURNEY = [
       en: 'Then I moved on to the screens used to manage port services. Every extra day costs money here, which is why I built Demora.',
     },
     job: DEV_JOBS[0],
-    tools: [{ id: 'demora', does: { es: 'Calcula almacenaje, demoras y abandono', en: 'Works out storage, demurrage and abandonment' } }],
+    tools: [{ id: 'maniobra', does: { es: 'Pide y sigue las maniobras del contenedor', en: 'Requests and tracks container handling' } }, { id: 'demora', does: { es: 'Calcula almacenaje, demoras y abandono', en: 'Works out storage, demurrage and abandonment' } }],
   },
   {
     id: 'aduana',
