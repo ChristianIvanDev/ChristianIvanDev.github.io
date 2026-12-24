@@ -1722,6 +1722,34 @@ export const PROJECTS = [
     images: [img('resguardo', 1, 'Segunda copia sin cambios: cero bytes nuevos', 'Second backup with no changes: zero new bytes')],
   },
   {
+    id: 'compuerta',
+    devOnly: true,
+    group: 'other',
+    featured: false,
+    code: `${GH}/compuerta`,
+    stack: ['Python'],
+    title: { es: 'Compuerta', en: 'Compuerta' },
+    summary: {
+      es: 'Puerta de entrada para APIs: decide qué peticiones pasan y deja de llamar al servicio cuando empieza a fallar. Es un proyecto de estudio.',
+      en: 'An API gateway: it decides which requests get through and stops calling a service when it starts failing. It is a study project.',
+    },
+    features: {
+      es: [
+        'Llaves de acceso y límite de peticiones por cliente',
+        'Cortacircuitos: tras varias fallas espera y prueba con una sola petición',
+        'Rechaza peticiones ambiguas y no cree la identidad que declara el cliente',
+        '17 pruebas, en Linux y Windows; no maneja HTTPS',
+      ],
+      en: [
+        'API keys and per-client rate limiting',
+        'Circuit breaker: after repeated failures it waits and probes with a single request',
+        'Rejects ambiguous requests and ignores the identity claimed by the client',
+        '17 tests, on Linux and Windows; no HTTPS',
+      ],
+    },
+    images: [img('compuerta', 1, 'Límite alcanzado, camino tramposo rechazado y estado', 'Rate limit hit, tricky path rejected and status')],
+  },
+  {
     id: 'agenda-docente',
     group: 'other',
     featured: false,
