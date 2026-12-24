@@ -1081,6 +1081,35 @@ export const PROJECTS = [
     images: [img('clavija', 1, 'Un RFC con la fecha señalada en rojo y un botón que propone la corrección', 'A tax ID with its date marked in red and a button suggesting the fix')],
   },
   {
+    id: 'cerrojo',
+    group: 'web',
+    featured: false,
+    release: '2026-12-23',
+    link: { href: `${PAGES}/cerrojo/`, kind: 'demo' },
+    code: `${GH}/cerrojo`,
+    stack: ['Python', 'FastAPI', 'Pyodide', 'Playwright'],
+    title: { es: 'Cerrojo', en: 'Cerrojo' },
+    summary: {
+      es: 'Laboratorio de seguridad con las diez fallas más importantes en una API, según OWASP. Lanzas el ataque, pones el arreglo y compruebas que ya no entra. La API corre completa en el navegador.',
+      en: 'A security lab with the ten most critical API flaws, according to OWASP. You launch the attack, apply the fix and check that it no longer gets in. The whole API runs in the browser.',
+    },
+    features: {
+      es: [
+        'Cada arreglo se prueba solo: detiene su ataque y el uso normal sigue funcionando',
+        'Aguanta 18 tokens falsos, 24 direcciones engañosas y peticiones simultáneas',
+        'Muestra el código abierto y el cerrado, con los renglones que cambian',
+        'También corre en tu computadora, para atacarla con curl, Burp o ZAP',
+      ],
+      en: [
+        'Each fix is tested on its own: it stops its attack and normal use keeps working',
+        'Holds up against 18 forged tokens, 24 misleading addresses and simultaneous requests',
+        'Shows the open and the fixed code, with the changed lines marked',
+        'It also runs on your computer, so you can attack it with curl, Burp or ZAP',
+      ],
+    },
+    images: [img('cerrojo', 1, 'Lista de diez cerrojos, tres puestos, y un ataque que leyó el envío de otra persona', 'List of ten locks, three of them closed, and an attack that read another person’s shipment')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

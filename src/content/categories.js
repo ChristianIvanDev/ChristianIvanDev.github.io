@@ -35,10 +35,10 @@ export const CATEGORIES = [
     id: 'programadores',
     title: { es: 'Herramientas para programadores', en: 'Developer tools' },
     lead: {
-      es: 'Proteger una API del exceso de tráfico, unir el inicio de sesión de varias aplicaciones, validar claves mexicanas, revisar que funcione lo publicado, diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
-      en: 'Protect an API from excess traffic, share one sign-in across applications, validate Mexican ID numbers, check that published apps work, design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
+      es: 'Proteger una API del exceso de tráfico, unir el inicio de sesión de varias aplicaciones, practicar la seguridad de una API, validar claves mexicanas, revisar que funcione lo publicado, diseñar y migrar esquemas SQL, explicar consultas lentas, detectar cambios que rompen una API, analizar código Luau, comparar respuestas de APIs, probar expresiones regulares, leer la historia de un repositorio y vigilar sitios.',
+      en: 'Protect an API from excess traffic, share one sign-in across applications, practice API security, validate Mexican ID numbers, check that published apps work, design and migrate SQL schemas, explain slow queries, catch breaking API changes, analyze Luau code, compare API responses, test regular expressions, read a repository’s history and monitor sites.',
     },
-    projects: ['tanda', 'traspaso', 'resguardo', 'sonda', 'dique', 'llave', 'clavija', 'ronda', 'rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
+    projects: ['tanda', 'traspaso', 'resguardo', 'sonda', 'dique', 'llave', 'cerrojo', 'clavija', 'ronda', 'rastro', 'pacto', 'esquema', 'migra', 'lupa', 'cotejo', 'criba', 'ramaje', 'latido'],
   },
   {
     id: 'productividad',
