@@ -1110,6 +1110,35 @@ export const PROJECTS = [
     images: [img('cerrojo', 1, 'Lista de diez cerrojos, tres puestos, y un ataque que leyó el envío de otra persona', 'List of ten locks, three of them closed, and an attack that read another person’s shipment')],
   },
   {
+    id: 'muda',
+    group: 'web',
+    featured: false,
+    release: '2026-12-24',
+    link: { href: `${PAGES}/muda/`, kind: 'demo' },
+    code: `${GH}/muda`,
+    stack: ['PHP', 'Python', 'FastAPI', 'SQLite', 'Playwright'],
+    title: { es: 'Muda', en: 'Muda' },
+    summary: {
+      es: 'Cambia un sistema de PHP a FastAPI sin apagarlo. Los dos contestan a la vez, se comparan, y cada ruta pasa a Python solo cuando ya contesta igual. PHP y Python corren juntos en el navegador.',
+      en: 'Moves a system from PHP to FastAPI without shutting it down. Both answer at once and are compared, and each route switches to Python only when its answers match. PHP and Python run together in the browser.',
+    },
+    features: {
+      es: [
+        'Compara la respuesta y también lo que quedó guardado en la base de datos',
+        'El código nuevo se ensaya en una transacción que se deshace, así que nada se guarda dos veces',
+        'Si Python falla contesta PHP, y a las tres fallas seguidas la ruta regresa sola',
+        'Probado contra PHP 8.4 con mil peticiones y miles de números y textos',
+      ],
+      en: [
+        'Compares the response and also what was stored in the database',
+        'New code is rehearsed in a transaction that is rolled back, so nothing is saved twice',
+        'If Python fails, PHP answers, and after three failures in a row the route switches back by itself',
+        'Tested against PHP 8.4 with a thousand requests and thousands of numbers and strings',
+      ],
+    },
+    images: [img('muda', 1, 'Tablero con cinco rutas: dos ya contestan en Python, dos se comparan en sombra y una sigue en PHP', 'Board with five routes: two already answered by Python, two compared in shadow mode and one still on PHP')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
