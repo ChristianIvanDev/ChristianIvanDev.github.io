@@ -9,8 +9,8 @@ const web = PROJECTS.filter((p) => p.group === 'web');
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 
 describe('apps web', () => {
-  test('son 52, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
-    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'rastro', 'buzon', 'dique', 'llave', 'ruta', 'arqueo', 'puja', 'tramite', 'taller', 'ronda', 'bahia', 'clavija', 'cerrojo', 'muda', 'lastre', 'vecindad', 'hilo', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba']);
+  test('son 53, cada una con demo en GitHub Pages, código en GitHub y fecha de publicación', () => {
+    expect(web.map((p) => p.id)).toEqual(['franja', 'sinnube', 'lupa', 'arancel', 'tronco', 'malla', 'folio', 'tasa', 'fraccion', 'estiba', 'anual', 'glosa', 'origen', 'costeo', 'retorno', 'concilia', 'activo', 'esquema', 'porte', 'demora', 'migra', 'finiquito', 'turno', 'pacto', 'balanza', 'rastro', 'buzon', 'dique', 'llave', 'ruta', 'arqueo', 'puja', 'tramite', 'taller', 'ronda', 'bahia', 'clavija', 'cerrojo', 'muda', 'lastre', 'vecindad', 'hilo', 'acuse', 'ramaje', 'aguante', 'palomita', 'habil', 'quincena', 'grano', 'traza', 'campana', 'chispa', 'criba']);
     for (const p of web) {
       expect(p.code).toBe(`https://github.com/ChristianIvanDev/${p.id}`);
       expect(p.link.href).toBe(`https://christianivandev.github.io/${p.id}/`);

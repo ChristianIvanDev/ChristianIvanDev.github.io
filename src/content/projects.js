@@ -1226,6 +1226,35 @@ export const PROJECTS = [
     images: [img('hilo', 1, 'Una compra de 666 milisegundos: el banco falló dos veces, pagos insistió y ahí se fueron 619', 'A 666-millisecond purchase: the bank failed twice, payments kept retrying and that took 619 of them')],
   },
   {
+    id: 'acuse',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/acuse/`, kind: 'demo' },
+    code: `${GH}/acuse`,
+    stack: ['C#', '.NET', 'Blazor', 'EDIFACT', 'WebAssembly'],
+    title: { es: 'Acuse', en: 'Acuse' },
+    summary: {
+      es: 'Lee los mensajes EDIFACT con que patios, navieras y aduanas se avisan de cada contenedor, los explica renglón por renglón y escribe la respuesta: lo acepta, o lo rechaza y dice dónde está el error.',
+      en: 'Reads the EDIFACT messages that yards, shipping lines and customs send each other about every container, explains them line by line and writes the reply: accepted, or rejected with the exact error.',
+    },
+    features: {
+      es: [
+        'Separa lo mal escrito (CONTRL) de lo que no puede ser cierto (APERAK), como un número de contenedor cuyo dígito no cuadra',
+        'Conoce los avisos CODECO, COARRI y COPRAR y el manifiesto CUSCAR, con sus reglas generales; las propias de cada empresa no las incluye',
+        'También arma el aviso de entrada o salida de un contenedor a partir de los datos del camión',
+        'Las pruebas dañan 20,000 mensajes al azar en cada cambio; el mensaje que pegas no sale de tu navegador',
+      ],
+      en: [
+        'Tells badly written messages (CONTRL) from ones that cannot be true (APERAK), like a container number whose check digit is wrong',
+        'Knows the CODECO, COARRI and COPRAR notices and the CUSCAR manifest with their general rules; company-specific rules are not included',
+        'It also writes the gate-in or gate-out notice for a container from the truck’s details',
+        'The tests damage 20,000 messages at random on every change; the message you paste never leaves your browser',
+      ],
+    },
+    images: [img('acuse', 1, 'Un aviso bien escrito que se rechaza: el dígito verificador del contenedor debería ser 0', 'A well-written notice that gets rejected: the container’s check digit should be 0')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
