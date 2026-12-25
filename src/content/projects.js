@@ -1168,6 +1168,35 @@ export const PROJECTS = [
     images: [img('lastre', 1, 'Lista de nueve consultas con su tiempo antes y después; la más lenta pasa de 3 minutos 33 segundos a 49 milisegundos', 'List of nine queries with before and after times; the slowest goes from 3 minutes 33 seconds to 49 milliseconds')],
   },
   {
+    id: 'vecindad',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/vecindad/`, kind: 'demo' },
+    code: `${GH}/vecindad`,
+    stack: ['PostgreSQL', 'Python', 'FastAPI', 'React', 'TypeScript'],
+    title: { es: 'Vecindad', en: 'Vecindad' },
+    summary: {
+      es: 'Varias empresas comparten una base de datos y ninguna ve lo de otra. Lanzas nueve ataques contra dos versiones: en la que tiene descuidos pasan todos y en la protegida ninguno. También puedes intentarlo con tu propio SQL.',
+      en: 'Several companies share one database and none can see another’s data. You launch nine attacks against two versions: all of them get through the careless one and none get through the protected one. You can also try with your own SQL.',
+    },
+    features: {
+      es: [
+        'La base decide qué renglones ve cada empresa, aunque la aplicación olvide filtrar',
+        'Un revisor que busca doce descuidos en cualquier base de PostgreSQL',
+        'Al quitar cada defensa, las pruebas comprueban que su ataque vuelve a pasar',
+        'PostgreSQL corre en el navegador; las empresas y los datos son inventados',
+      ],
+      en: [
+        'The database decides which rows each company sees, even if the application forgets to filter',
+        'A checker that looks for twelve mistakes in any PostgreSQL database',
+        'The tests remove each defense and confirm that its attack works again',
+        'PostgreSQL runs in the browser; the companies and data are made up',
+      ],
+    },
+    images: [img('vecindad', 1, 'Dos versiones de la misma base atacadas a la vez: en una quedan a la vista 24 facturas de las empresas vecinas y en la otra ninguna', 'Two versions of the same database under the same attack: one exposes 24 invoices from the neighboring companies and the other exposes none')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
