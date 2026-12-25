@@ -1197,6 +1197,35 @@ export const PROJECTS = [
     images: [img('vecindad', 1, 'Dos versiones de la misma base atacadas a la vez: en una quedan a la vista 24 facturas de las empresas vecinas y en la otra ninguna', 'Two versions of the same database under the same attack: one exposes 24 invoices from the neighboring companies and the other exposes none')],
   },
   {
+    id: 'hilo',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/hilo/`, kind: 'demo' },
+    code: `${GH}/hilo`,
+    stack: ['Go', 'Python', 'OpenTelemetry', 'FastAPI', 'WebAssembly'],
+    title: { es: 'Hilo', en: 'Hilo' },
+    summary: {
+      es: 'Una compra pasa por cinco servicios y tarda o falla. Tú señalas al culpable y Hilo te dice si acertaste, dónde se fue el tiempo y por qué. También abre las trazas de tus propios servicios.',
+      en: 'A purchase goes through five services and turns out slow or fails. You point to the culprit and Hilo tells you if you got it right, where the time went and why. It also opens traces from your own services.',
+    },
+    features: {
+      es: [
+        'Siete fallas provocadas en servicios reales de Go y Python, grabadas con OpenTelemetry',
+        'Reparte el tiempo entre los servicios y las partes suman justo lo que tardó la petición',
+        'En cada cambio, las pruebas vuelven a provocar las siete fallas y exigen encontrar al culpable',
+        'También corre en la terminal y explica las peticiones conforme llegan; el banco y los correos de la tienda son simulados',
+      ],
+      en: [
+        'Seven failures triggered in real Go and Python services, recorded with OpenTelemetry',
+        'Splits the time among the services, and the parts add up to exactly what the request took',
+        'On every change, the tests trigger the seven failures again and must find each culprit',
+        'It also runs in the terminal and explains requests as they arrive; the shop’s bank and emails are simulated',
+      ],
+    },
+    images: [img('hilo', 1, 'Una compra de 666 milisegundos: el banco falló dos veces, pagos insistió y ahí se fueron 619', 'A 666-millisecond purchase: the bank failed twice, payments kept retrying and that took 619 of them')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
