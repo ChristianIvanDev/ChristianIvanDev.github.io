@@ -1139,6 +1139,35 @@ export const PROJECTS = [
     images: [img('muda', 1, 'Tablero con cinco rutas: dos ya contestan en Python, dos se comparan en sombra y una sigue en PHP', 'Board with five routes: two already answered by Python, two compared in shadow mode and one still on PHP')],
   },
   {
+    id: 'lastre',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/lastre/`, kind: 'demo' },
+    code: `${GH}/lastre`,
+    stack: ['PostgreSQL', 'SQL', 'Python', 'WebAssembly'],
+    title: { es: 'Lastre', en: 'Lastre' },
+    summary: {
+      es: 'Nueve consultas lentas de PostgreSQL, sobre siete millones de renglones, corregidas y medidas una por una. La peor bajó de tres minutos y medio a 49 milisegundos. Puedes correr las nueve en el navegador.',
+      en: 'Nine slow PostgreSQL queries over seven million rows, fixed and measured one by one. The worst went from three and a half minutes to 49 milliseconds. You can run all nine in the browser.',
+    },
+    features: {
+      es: [
+        'Índices compuestos, parciales y de trigramas, y consultas escritas de otra forma',
+        'Comprueba que cada arreglo devuelva exactamente la misma respuesta',
+        'Mide también lo que cuesta: espacio y tiempo al guardar',
+        'Datos inventados; la medición se repite en GitHub con cada cambio',
+      ],
+      en: [
+        'Composite, partial and trigram indexes, plus rewritten queries',
+        'Checks that every fix returns exactly the same answer',
+        'Also measures the cost: disk space and write time',
+        'Made-up data; the measurements run again on GitHub with every change',
+      ],
+    },
+    images: [img('lastre', 1, 'Lista de nueve consultas con su tiempo antes y después; la más lenta pasa de 3 minutos 33 segundos a 49 milisegundos', 'List of nine queries with before and after times; the slowest goes from 3 minutes 33 seconds to 49 milliseconds')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
