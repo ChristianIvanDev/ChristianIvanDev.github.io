@@ -1313,6 +1313,35 @@ export const PROJECTS = [
     images: [img('piezas', 1, 'El pedido hecho con teclado: la lista de ciudades abierta en Colima y, al lado, las frases que diría un lector de pantalla', 'The order made by keyboard: the city list open at Colima and, beside it, what a screen reader would say')],
   },
   {
+    id: 'corte',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/corte/`, kind: 'demo' },
+    code: `${GH}/corte`,
+    stack: ['Java', 'Spring Batch', 'Oracle', 'PL/SQL'],
+    title: { es: 'Corte', en: 'Corte' },
+    summary: {
+      es: 'El cierre nocturno de un banco que se puede interrumpir a la mitad sin pagar dos veces. En la página le cortas la luz a tres programas que pagan la misma lista y ves cuál repite pagos.',
+      en: 'A nightly bank settlement that can be interrupted halfway without paying twice. On the page you cut the power to three programs paying the same list and see which ones repeat payments.',
+    },
+    features: {
+      es: [
+        'Guarda cada lote de pagos y la nota de que ya se hicieron en una sola transacción: quedan las dos cosas o ninguna',
+        'Antes de cerrar el día comprueba que no sobre ni falte un centavo; si algo no cuadra, dice qué',
+        'Las pruebas matan el programa una y otra vez, en momentos al azar, mientras procesa 20,000 pagos en Oracle',
+        'Probarlo con Oracle real mostró dos problemas al perder la conexión, ya corregidos',
+      ],
+      en: [
+        'Saves each batch of payments and the note that they were made in a single transaction: both are kept or neither is',
+        'Before closing the day it checks that not a cent is missing or left over; if something does not add up, it says what',
+        'The tests kill the program again and again, at random moments, while it processes 20,000 payments in Oracle',
+        'Testing against a real Oracle database revealed two problems when the connection drops, now fixed',
+      ],
+    },
+    images: [img('corte', 1, 'Los tres programas al terminar, después de tres apagones: dos pagaron de más, con los pagos repetidos en rojo, y Corte cuadra', 'The three programs at the end, after three power cuts: two overpaid, with repeated payments in red, and Corte adds up')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
