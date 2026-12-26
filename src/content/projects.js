@@ -1284,6 +1284,35 @@ export const PROJECTS = [
     images: [img('atina', 1, 'La búsqueda «auriculares blutetooth» en los dos buscadores: el recién instalado acierta 3 de 10 y Atina 7', 'The misspelled search “auriculares blutetooth” on both engines: the fresh install gets 3 out of 10 right and Atina gets 7')],
   },
   {
+    id: 'piezas',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/piezas/`, kind: 'demo' },
+    code: `${GH}/piezas`,
+    stack: ['React', 'TypeScript', 'CSS', 'Playwright'],
+    title: { es: 'Piezas', en: 'Piezas' },
+    summary: {
+      es: 'Nueve componentes para React que también se pueden usar con teclado o lector de pantalla. La página te reta a pedir un pastel sin ratón en dos formularios: uno de los de siempre, que se atora, y uno hecho con Piezas.',
+      en: 'Nine React components that also work with a keyboard or a screen reader. The page challenges you to order a cake without a mouse on two forms: a typical one, which gets you stuck, and one made with Piezas.',
+    },
+    features: {
+      es: [
+        'Al lado aparece, aproximado, lo que diría un lector de pantalla; puedes apagar la pantalla y guiarte solo por eso',
+        'Combo, menú, diálogo, pestañas, avisos y cuatro controles de formulario, cada uno con sus teclas y su código',
+        'Sin dependencias: unos 7 KB comprimidos con todo y estilos',
+        'Probado con teclado en Chrome, Firefox y Safari; todavía no con lectores de pantalla reales',
+      ],
+      en: [
+        'A side panel shows roughly what a screen reader would say; you can turn the screen off and rely on that alone',
+        'Combobox, menu, dialog, tabs, notices and four form controls, each with its keys and code',
+        'No dependencies: about 7 KB compressed, styles included',
+        'Tested by keyboard in Chrome, Firefox and Safari; not yet with real screen readers',
+      ],
+    },
+    images: [img('piezas', 1, 'El pedido hecho con teclado: la lista de ciudades abierta en Colima y, al lado, las frases que diría un lector de pantalla', 'The order made by keyboard: the city list open at Colima and, beside it, what a screen reader would say')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
