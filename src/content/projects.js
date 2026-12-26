@@ -1255,6 +1255,35 @@ export const PROJECTS = [
     images: [img('acuse', 1, 'Un aviso bien escrito que se rechaza: el dígito verificador del contenedor debería ser 0', 'A well-written notice that gets rejected: the container’s check digit should be 0')],
   },
   {
+    id: 'atina',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/atina/`, kind: 'demo' },
+    code: `${GH}/atina`,
+    stack: ['Python', 'OpenSearch', 'TypeScript', 'React'],
+    title: { es: 'Atina', en: 'Atina' },
+    summary: {
+      es: 'Un buscador de productos en español hecho con OpenSearch. Haces la misma búsqueda en uno recién instalado y en Atina, y ves cuál trae más de lo que buscabas, según lo que calificaron personas.',
+      en: 'A product search engine for Spanish, built with OpenSearch. Run the same search on a fresh install and on Atina, and see which one finds more of what you wanted, according to ratings made by people.',
+    },
+    features: {
+      es: [
+        'De cada 100 búsquedas, las que no traían nada bueno entre los diez primeros resultados bajaron de 31 a 22',
+        'Cada cambio se midió por separado, con 260,011 productos y 2,417 búsquedas apartadas como examen',
+        'Tres consejos comunes empeoraron los resultados y quedaron fuera; la página enseña cuánto',
+        'La página busca dentro del navegador, y las pruebas comparan sus respuestas con las de OpenSearch',
+      ],
+      en: [
+        'Out of every 100 searches, those with nothing good in the top ten results dropped from 31 to 22',
+        'Each change was measured on its own, with 260,011 products and 2,417 searches set aside as an exam',
+        'Three common tips made results worse and were left out; the page shows by how much',
+        'The page searches inside the browser, and tests compare its answers with those from OpenSearch',
+      ],
+    },
+    images: [img('atina', 1, 'La búsqueda «auriculares blutetooth» en los dos buscadores: el recién instalado acierta 3 de 10 y Atina 7', 'The misspelled search “auriculares blutetooth” on both engines: the fresh install gets 3 out of 10 right and Atina gets 7')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
