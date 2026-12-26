@@ -1342,6 +1342,35 @@ export const PROJECTS = [
     images: [img('corte', 1, 'Los tres programas al terminar, después de tres apagones: dos pagaron de más, con los pagos repetidos en rojo, y Corte cuadra', 'The three programs at the end, after three power cuts: two overpaid, with repeated payments in red, and Corte adds up')],
   },
   {
+    id: 'trenza',
+    group: 'web',
+    featured: false,
+    release: '2026-12-25',
+    link: { href: `${PAGES}/trenza/`, kind: 'demo' },
+    code: `${GH}/trenza`,
+    stack: ['TypeScript', 'CRDT', 'Canvas', 'Playwright'],
+    title: { es: 'Trenza', en: 'Trenza' },
+    summary: {
+      es: 'Una biblioteca para que varias personas editen el mismo texto, aunque estén sin conexión, y se junte sin perder nada. En la página desconectas a dos personas, cambias sus textos y ves cómo se unen al volver.',
+      en: 'A library that lets several people edit the same text, even offline, and merges it without losing anything. On the page you disconnect two people, change their texts and watch them come together when they reconnect.',
+    },
+    features: {
+      es: [
+        'Los cambios pueden llegar tarde, repetidos o en desorden: todas las copias terminan con el mismo texto',
+        'Deshacer quita solo lo que escribiste tú, nunca lo de la otra persona',
+        'Las pruebas repiten 2,000 sesiones de edición al azar y comparan cada resultado con una segunda versión del algoritmo, escrita aparte',
+        'En un texto de 54,000 letras, cada tecla tarda cerca de 0.1 milisegundos; no usa ninguna dependencia',
+      ],
+      en: [
+        'Changes can arrive late, repeated or out of order: every copy ends up with the same text',
+        'Undo removes only what you wrote, never the other person’s work',
+        'The tests make 2,000 random editing sessions and compare each result with a second version of the algorithm, written separately',
+        'In a text of 54,000 characters, each keystroke takes about 0.1 milliseconds; it has no dependencies',
+      ],
+    },
+    images: [img('trenza', 1, 'Las notas de Ana y de Beto con el mismo texto y lo que escribió cada quien en su color; arriba, sus hilos se separan sin conexión y se vuelven a trenzar', 'Ana’s and Beto’s notes with the same text and each person’s writing in their own color; above, their threads split while offline and braid together again')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
