@@ -8,10 +8,10 @@ export const CATEGORIES = [
     id: 'aduanas',
     title: { es: 'Aduanas y comercio exterior', en: 'Customs and foreign trade' },
     lead: {
-      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y herramientas con los datos oficiales: la Tarifa, el archivo de pedimentos, la Carta Porte, las reglas de origen, el costo puesto en destino, las demoras en puerto, el plano de estiba del buque, los mensajes entre navieras y puertos y el acomodo de contenedores.',
-      en: 'Professional work for customs brokers and port services, plus tools built on official data: the customs tariff, declaration files, the Carta Porte waybill, rules of origin, landed cost, port demurrage, ship stowage plans, messages between carriers and ports, and container loading.',
+      es: 'Trabajo profesional para agentes aduanales y servicios portuarios, y herramientas con los datos oficiales: la Tarifa, el archivo de pedimentos, la Carta Porte, las reglas de origen, el costo puesto en destino, las demoras en puerto, el plano de estiba del buque, los mensajes entre navieras y puertos, la temperatura de los contenedores refrigerados y el acomodo de la carga.',
+      en: 'Professional work for customs brokers and port services, plus tools built on official data: the customs tariff, declaration files, the Carta Porte waybill, rules of origin, landed cost, port demurrage, ship stowage plans, messages between carriers and ports, refrigerated container temperature, and container loading.',
     },
-    projects: ['plataforma-aduanera', 'maniobra', 'fraccion', 'glosa', 'bahia', 'acuse', 'porte', 'origen', 'costeo', 'retorno', 'demora', 'estiba', 'arancel'],
+    projects: ['plataforma-aduanera', 'maniobra', 'fraccion', 'glosa', 'bahia', 'acuse', 'escarcha', 'porte', 'origen', 'costeo', 'retorno', 'demora', 'estiba', 'arancel'],
   },
   {
     id: 'finanzas',
@@ -78,7 +78,7 @@ export const TECH_FILTERS = [
   { id: 'movil', label: 'React Native', match: ['React Native'] },
   { id: 'nube', label: 'AWS / Azure', match: ['AWS', 'Azure Functions'] },
   { id: 'net', label: 'C# / .NET', match: ['C#', '.NET'] },
-  { id: 'sql', label: 'PostgreSQL / MySQL / Oracle', match: ['PostgreSQL', 'MySQL', 'Oracle'] },
+  { id: 'sql', label: 'PostgreSQL / MySQL / Oracle', match: ['PostgreSQL', 'TimescaleDB', 'MySQL', 'Oracle'] },
   { id: '3d', label: '3D', match: ['three.js', 'glTF', 'Blender'] },
   { id: 'lua', label: 'Luau / Lua', match: ['Luau', 'Lua'] },
   { id: 'graficos2d', label: 'Canvas / SVG', match: ['Canvas', 'SVG'] },

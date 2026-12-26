@@ -1400,6 +1400,35 @@ export const PROJECTS = [
     images: [img('marea', 1, 'Cuatro tanques con la gente que espera en cada versión de la API: el de la original está lleno y el de cuatro procesos, casi vacío', 'Four tanks showing the people waiting in each version of the API: the original one is full and the four-process one is almost empty')],
   },
   {
+    id: 'escarcha',
+    group: 'web',
+    featured: false,
+    release: '2026-12-26',
+    link: { href: `${PAGES}/escarcha/`, kind: 'demo' },
+    code: `${GH}/escarcha`,
+    stack: ['Go', 'MQTT', 'TimescaleDB', 'Grafana'],
+    title: { es: 'Escarcha', en: 'Escarcha' },
+    summary: {
+      es: 'Vigila la temperatura de contenedores refrigerados que pasan horas o semanas sin señal. Mientras no llegan lecturas no supone que todo va bien: dice cuánto tiempo pudo estar la carga fuera de rango, y lo precisa al recibir los datos atrasados.',
+      en: 'Monitors the temperature of refrigerated containers that go hours or weeks without a signal. While readings are missing it does not assume all is well: it says how long the cargo may have been out of range, and narrows that down when the late data arrives.',
+    },
+    features: {
+      es: [
+        'La caja guarda cada lectura en disco y solo la libera cuando la base confirma que ya la tiene',
+        'Probado con tres cajas y 4,500 lecturas mientras se cortaban la señal, el servidor MQTT y el receptor: llegaron todas, una sola vez',
+        'Cada aviso dice cuándo pasó y cuándo se supo, y los deshielos del equipo no molestan a nadie',
+        'En la página cortas la señal o apagas el frío y comparas lo que pasa con lo que sabe la oficina',
+      ],
+      en: [
+        'The device stores every reading on disk and only frees it once the database confirms it has it',
+        'Tested with three devices and 4,500 readings while the signal, the MQTT server and the receiver kept failing: all of them arrived, exactly once',
+        'Every alert says when it happened and when it was known, and routine defrosts bother no one',
+        'On the page you cut the signal or turn off the cooling and compare what happens with what the office knows',
+      ],
+    },
+    images: [img('escarcha', 1, 'Dos discos registradores de temperatura: en el de la oficina, las horas sin señal están cubiertas de hielo; en el del contenedor se ve que la temperatura subió', 'Two circular temperature recorders: on the office one, the hours without signal are covered in frost; the container one shows the temperature went up')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

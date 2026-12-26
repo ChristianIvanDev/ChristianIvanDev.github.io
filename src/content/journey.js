@@ -65,6 +65,7 @@ export const JOURNEY = [
     tools: [
       { id: 'porte', does: { es: 'Revisa la Carta Porte antes del timbrado', en: 'Checks the waybill before it is certified' } },
       { id: 'estiba', does: { es: 'Acomoda la carga en 3D', en: 'Plans the load in 3D' } },
+      { id: 'escarcha', does: { es: 'Vigila la temperatura aunque no haya señal', en: 'Watches the temperature even without a signal' } },
     ],
   },
   {
