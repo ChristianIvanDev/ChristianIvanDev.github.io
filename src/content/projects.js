@@ -1371,6 +1371,35 @@ export const PROJECTS = [
     images: [img('trenza', 1, 'Las notas de Ana y de Beto con el mismo texto y lo que escribió cada quien en su color; arriba, sus hilos se separan sin conexión y se vuelven a trenzar', 'Ana’s and Beto’s notes with the same text and each person’s writing in their own color; above, their threads split while offline and braid together again')],
   },
   {
+    id: 'marea',
+    group: 'web',
+    featured: false,
+    release: '2026-12-26',
+    link: { href: `${PAGES}/marea/`, kind: 'demo' },
+    code: `${GH}/marea`,
+    stack: ['k6', 'Python', 'PostgreSQL', 'TypeScript'],
+    title: { es: 'Marea', en: 'Marea' },
+    summary: {
+      es: 'Una prueba de carga a Turno, mi API de citas: le mandé cada vez más gente hasta que se trabó, encontré por qué y la arreglé. Pasó de aguantar 80 a 160 personas nuevas por segundo. En la página subes el ritmo y ves qué versión se llena.',
+      en: 'A load test of Turno, my booking API: I sent it more and more people until it choked, found out why and fixed it. It went from handling 80 to 160 new people per second. On the page you raise the rate and see which version fills up.',
+    },
+    features: {
+      es: [
+        'Lo primero que se rompía era el procesador de la API, no la base de datos',
+        'Con el doble de gente de la que aguantaba, la versión original atendía bien a 4 de cada 100; la nueva, a todas',
+        'En 132 corridas llegaron más de 250,000 personas simuladas: ninguna cita encimada y ninguna confirmada perdida',
+        'Se midió tres veces en máquinas distintas y siempre se muestra la peor',
+      ],
+      en: [
+        'The first thing to break was the API’s processor, not the database',
+        'With twice as many people as it could handle, the original version served 4 out of 100 well; the new one, all of them',
+        'Over 250,000 simulated people arrived in 132 runs: no overlapping bookings and no confirmed booking lost',
+        'Measured three times on different machines, always showing the worst result',
+      ],
+    },
+    images: [img('marea', 1, 'Cuatro tanques con la gente que espera en cada versión de la API: el de la original está lleno y el de cuatro procesos, casi vacío', 'Four tanks showing the people waiting in each version of the API: the original one is full and the four-process one is almost empty')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
