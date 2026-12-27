@@ -76,7 +76,10 @@ export const JOURNEY = [
       es: 'Si entró como importación temporal, el plazo ya está corriendo: hay que saber qué se usó, qué se exportó y qué está por vencer.',
       en: 'If it came in as a temporary import, the clock is already running: you need to know what was used, exported and about to expire.',
     },
-    tools: [{ id: 'retorno', does: { es: 'Controla los saldos IMMEX', en: 'Tracks IMMEX balances' } }],
+    tools: [
+      { id: 'cerca', does: { es: 'Mide cuánto esperó el camión en cada lugar', en: 'Measures how long the truck waited at each stop' } },
+      { id: 'retorno', does: { es: 'Controla los saldos IMMEX', en: 'Tracks IMMEX balances' } },
+    ],
     last: true,
   },
 ];

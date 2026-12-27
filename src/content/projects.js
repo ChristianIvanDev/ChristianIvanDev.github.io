@@ -1429,6 +1429,35 @@ export const PROJECTS = [
     images: [img('escarcha', 1, 'Dos discos registradores de temperatura: en el de la oficina, las horas sin señal están cubiertas de hielo; en el del contenedor se ve que la temperatura subió', 'Two circular temperature recorders: on the office one, the hours without signal are covered in frost; the container one shows the temperature went up')],
   },
   {
+    id: 'cerca',
+    group: 'web',
+    featured: false,
+    release: '2026-12-26',
+    link: { href: `${PAGES}/cerca/`, kind: 'demo' },
+    code: `${GH}/cerca`,
+    stack: ['Python', 'PostGIS', 'FastAPI', 'MapLibre'],
+    title: { es: 'Cerca', en: 'Cerca' },
+    summary: {
+      es: 'Calcula cuánto esperó de verdad un camión en la terminal, la aduana y la planta con un GPS que brinca o se queda sin señal. Junto a cada espera dice entre qué tiempos pudo estar.',
+      en: 'Works out how long a truck really waited at the terminal, customs and the plant from a GPS that jumps or loses signal. Next to each wait it says the range the real time could fall in.',
+    },
+    features: {
+      es: [
+        'En mil viajes simulados sobre las calles de Manzanillo se comparó con contar punto por punto y con la regla de esperar 5 minutos',
+        'Con un GPS normal, 95 de cada 100 esperas quedan a menos de 3 minutos de la real; con la regla de 5 minutos, a menos de 8',
+        'Distingue estar en la aduana de pasar por la calle de al lado, y los puntos pueden llegar tarde, repetidos o en desorden',
+        'En la página le echas errores al GPS y ves en el mapa cuándo cada forma de contar se equivoca',
+      ],
+      en: [
+        'Compared over a thousand simulated trips on the streets of Manzanillo against counting point by point and against a 5-minute rule',
+        'With a normal GPS, 95 out of 100 waits land within 3 minutes of the real one; with the 5-minute rule, within 8',
+        'It tells being at customs from driving past on the next street, and points can arrive late, repeated or out of order',
+        'On the page you add errors to the GPS and see on the map when each way of counting gets it wrong',
+      ],
+    },
+    images: [img('cerca', 1, 'Mapa del puerto de Manzanillo con el recorrido de un camión y un letrero verde de carretera con lo que esperó en la terminal, la aduana y la planta', 'Map of the port of Manzanillo with a truck’s route and a green road sign showing how long it waited at the terminal, customs and the plant')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
