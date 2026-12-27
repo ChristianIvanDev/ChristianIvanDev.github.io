@@ -1458,6 +1458,35 @@ export const PROJECTS = [
     images: [img('cerca', 1, 'Mapa del puerto de Manzanillo con el recorrido de un camión y un letrero verde de carretera con lo que esperó en la terminal, la aduana y la planta', 'Map of the port of Manzanillo with a truck’s route and a green road sign showing how long it waited at the terminal, customs and the plant')],
   },
   {
+    id: 'rescate',
+    group: 'web',
+    featured: false,
+    release: '2026-12-27',
+    link: { href: `${PAGES}/rescate/`, kind: 'demo' },
+    code: `${GH}/rescate`,
+    stack: ['PostgreSQL', 'pgBackRest', 'Ansible', 'Python'],
+    title: { es: 'Rescate', en: 'Rescate' },
+    summary: {
+      es: 'Recupera una base de datos a justo antes del error y cuenta cuántas ventas se perdieron. Provoca desastres de verdad en un laboratorio y mide cada forma de salir de ellos.',
+      en: 'Recovers a database to just before the mistake and counts how many sales were lost. It causes real disasters in a lab and measures each way out of them.',
+    },
+    features: {
+      es: [
+        'Alguien borró todos los pedidos: regresar 10 segundos antes perdió 3,433 ventas; devolver solo lo dañado, ninguna, y en 6 segundos',
+        'Encuentra en la bitácora de PostgreSQL la transacción que hizo el daño, sin que nadie recuerde a qué hora fue',
+        'También ensaya una tabla eliminada, un disco perdido y una copia de seguridad dañada que nadie había notado',
+        'En la página arrastras un salvavidas sobre las ventas registradas y ves cuáles se quedan y cuáles se pierden',
+      ],
+      en: [
+        'Someone deleted every order: going back 10 seconds lost 3,433 sales; restoring only the damaged rows lost none, in 6 seconds',
+        'It finds the transaction that did the damage in the PostgreSQL log, so nobody has to remember when it happened',
+        'It also rehearses a dropped table, a lost disk and a damaged backup nobody had noticed',
+        'On the page you drag a lifebuoy over the recorded sales and see which ones stay and which are lost',
+      ],
+    },
+    images: [img('rescate', 1, 'Una cinta con las ventas de una tienda, partida por un salvavidas: en azul las que se quedan y en naranja las que se pierden', 'A strip of a store’s sales split by a lifebuoy: the ones that stay in blue and the ones that are lost in orange')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,
