@@ -1487,6 +1487,35 @@ export const PROJECTS = [
     images: [img('rescate', 1, 'Una cinta con las ventas de una tienda, partida por un salvavidas: en azul las que se quedan y en naranja las que se pierden', 'A strip of a store’s sales split by a lifebuoy: the ones that stay in blue and the ones that are lost in orange')],
   },
   {
+    id: 'rubrica',
+    group: 'web',
+    featured: false,
+    release: '2026-12-27',
+    link: { href: `${PAGES}/rubrica/`, kind: 'demo' },
+    code: `${GH}/rubrica`,
+    stack: ['C#', '.NET', 'WebAssembly', 'PDF'],
+    title: { es: 'Rúbrica', en: 'Rúbrica' },
+    summary: {
+      es: 'Dice si un PDF firmado sigue siendo el que se firmó, quién lo firmó y qué le cambiaron después. Recupera la versión original y la pone debajo de la de hoy.',
+      en: 'Tells you whether a signed PDF is still the one that was signed, who signed it and what changed afterwards. It recovers the original version and places it under today’s.',
+    },
+    features: {
+      es: [
+        'Levantas la hoja de un contrato que hoy pide $81,500 de renta y abajo aparecen los $18,500 que se firmaron',
+        'Reconoce precios tapados con un parche, tipografías que dibujan un 1 como 9, firmas que esconden texto y certificados de impostores',
+        'Revisa la cadena de certificados, las cancelaciones guardadas en el PDF y los sellos de tiempo, sin subir el archivo a ningún lado',
+        'Los 27 documentos dañados o con trampas salieron en rojo, y nunca dio por bueno uno que pyHanko, otra herramienta, rechazara',
+      ],
+      en: [
+        'Lift the page of a contract that asks for $81,500 in rent today and see the $18,500 that was signed underneath',
+        'It spots prices covered by a patch, fonts that draw a 1 as a 9, signatures that hide text and impostor certificates',
+        'It checks the certificate chain, the revocations stored in the PDF and the timestamps, without uploading the file anywhere',
+        'All 27 damaged or tampered documents came out red, and it never approved one that pyHanko, another tool, rejected',
+      ],
+    },
+    images: [img('rubrica', 1, 'Un contrato con la hoja a medio levantar: la de hoy pide $81,500 y al lado el resultado dice que ya no es el que se firmó', 'A contract with its page half lifted: today’s asks for $81,500, and next to it the result says it is no longer the one that was signed')],
+  },
+  {
     id: 'ramaje',
     group: 'web',
     featured: false,

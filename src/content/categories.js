@@ -44,10 +44,10 @@ export const CATEGORIES = [
     id: 'productividad',
     title: { es: 'Productividad, privacidad y datos públicos', en: 'Productivity, privacy and public data' },
     lead: {
-      es: 'Utilidades del día a día que no suben tus archivos a ningún servidor, y datos de INEGI fáciles de leer: el censo y el comercio exterior.',
-      en: 'Everyday tools that never upload your files to a server, and Mexican census and foreign trade data made easy to read.',
+      es: 'Utilidades del día a día que no suben tus archivos a ningún servidor, como revisar si un PDF firmado fue alterado, y datos de INEGI fáciles de leer: el censo y el comercio exterior.',
+      en: 'Everyday tools that never upload your files to a server, such as checking whether a signed PDF was altered, and Mexican census and foreign trade data made easy to read.',
     },
-    projects: ['balanza', 'sinnube', 'franja', 'retrato'],
+    projects: ['rubrica', 'balanza', 'sinnube', 'franja', 'retrato'],
   },
   {
     id: 'graficos',
